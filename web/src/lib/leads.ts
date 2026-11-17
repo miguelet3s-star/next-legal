@@ -103,7 +103,7 @@ export async function sendLead(lead: Lead): Promise<{ folio: string; count: numb
     })
     clearTimeout(t)
     const d = (await r.json()) as { status?: string; folio?: string; count?: number }
-    return d.folio && typeof d.count === 'number' ? { folio: d.folio, count: d.count } : null
+    return d.folio && typeof d.count === 'number' ? { folio: String(d.folio).padStart(4, '0'), count: d.count } : null
   } catch { return null /* sin conexión: queda guardado en el dispositivo */ }
 }
 
