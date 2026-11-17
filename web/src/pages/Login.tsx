@@ -7,7 +7,7 @@ import { LiveLines } from '../components/LiveLines'
 import { AppleMark, GoogleG } from '../components/AuthLogos'
 import { isEmail } from '../lib/leads'
 import type { Role } from '../lib/session'
-import { DEMO_LOGIN, HOME, signIn } from '../lib/session'
+import { HOME, demoRoleFor, signIn } from '../lib/session'
 import '../landing.css'
 
 /**
@@ -24,9 +24,8 @@ export default function Login() {
   const [errors, setErrors] = useState<{ email?: string; pass?: string }>({})
   const [loading, setLoading] = useState(false)
 
-  const enter = () => navigate(HOME[signIn(role).role], { replace: true })
-
-  const demo = (r: Role) => { setLoading(true); setTimeout(() => navigate(HOME[signIn(r).role], { replace: true }), 500) }
+  // Solo las cuentas de demostración abren la app; cualquier otro intento queda en la pantalla de espera.
+  const enter = () => navigate('/espera')
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -36,7 +35,11 @@ export default function Login() {
     setErrors(errs)
     if (Object.keys(errs).length) return
     setLoading(true)
-    setTimeout(() => enter(), 900)
+    setTimeout(() => {
+      const demoRole = demoRoleFor(email, pass)
+      if (demoRole) navigate(HOME[signIn(demoRole).role], { replace: true })
+      else enter()
+    }, 900)
   }
 
   return (
@@ -89,15 +92,6 @@ export default function Login() {
           <div className="ln-social">
             <button type="button" className="ln-google" onClick={enter}><GoogleG size={20} /> Continuar con Google</button>
             <button type="button" className="ln-apple" onClick={enter}><AppleMark size={20} /> Continuar con Apple</button>
-          </div>
-
-          <div className="ln-demo">
-            <b>Probar la plataforma ahora</b>
-            <p>Cuentas de demostración, sin registro. Contraseña: <code>{DEMO_LOGIN.cliente.pass}</code></p>
-            <div className="ln-demo-btns">
-              <button type="button" onClick={() => demo('cliente')}><UserCheck weight="fill" size={18} /> Entrar como cliente<small>{DEMO_LOGIN.cliente.email}</small></button>
-              <button type="button" onClick={() => demo('abogado')}><Briefcase weight="fill" size={18} /> Entrar como abogado<small>{DEMO_LOGIN.abogado.email}</small></button>
-            </div>
           </div>
 
           <p className="ln-new">¿Aún no tiene cuenta? <Link to="/#unete">Crear cuenta</Link></p>

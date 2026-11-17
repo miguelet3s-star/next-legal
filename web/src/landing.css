@@ -1178,18 +1178,20 @@ html { scroll-padding-top: 84px; }
 .lx-strip-text { font-size: 14.5px; line-height: 1.35; color: #d7e1fb; max-width: 24ch; }
 .lx-strip-text b { color: #fff; }
 
-/* Cuentas de demostración en /entrar */
-.ln-demo { margin-top: 22px; padding: 16px; border-radius: 14px; background: #f1f6ff; border: 1px dashed #9db8ff; }
-.ln-demo b { display: block; color: #0e1f47; font-size: 15px; }
-.ln-demo p { margin: 4px 0 12px; font-size: 13px; color: #4b5877; }
-.ln-demo code { background: #fff; padding: 1px 7px; border-radius: 6px; font-weight: 800; color: #1e5bff; }
-.ln-demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.ln-demo-btns button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 12px; border-radius: 10px; border: 1px solid #c8d6f5; background: #fff; color: #0e1f47; font: 800 14px/1.2 inherit; cursor: pointer; text-align: left; }
-.ln-demo-btns button small { font-weight: 500; font-size: 11.5px; color: #6a7898; }
-.ln-demo-btns button:hover { border-color: #1e5bff; }
-@media (max-width: 480px) { .ln-demo-btns { grid-template-columns: 1fr; } }
 
 /* Hero con foto de rostro (equipo sin recorte de cuerpo) */
 .lx-arch .lx-hero-person.face { left: 0; right: 0; transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: none; }
 
 .lx-arch .lx-hero-person.face { top: 70px; bottom: auto; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+
+/* Pantalla de espera */
+.es { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: radial-gradient(ellipse at 70% 20%, #17378c 0%, #0e1f47 58%, #0a1736 100%); color: #fff; text-align: center; position: relative; overflow: hidden; }
+.es-card { position: relative; z-index: 1; max-width: 640px; }
+.es-logo { height: 64px; margin: 0 auto 34px; display: block; }
+.es h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -.015em; }
+.es h1 em { font-style: normal; color: #5fd4ee; }
+.es p { margin: 18px auto 0; font-size: 19px; line-height: 1.5; color: #c5d2f0; max-width: 520px; }
+.es-days { margin: 30px auto 0; display: inline-flex; flex-direction: column; align-items: center; padding: 18px 34px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
+.es-days b { font-size: 56px; line-height: 1; font-weight: 800; color: #fff; }
+.es-days span { margin-top: 6px; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #9fd8ea; font-weight: 700; }
+.es-actions { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }

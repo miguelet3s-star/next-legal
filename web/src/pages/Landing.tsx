@@ -520,7 +520,6 @@ export default function Landing() {
         <div className="lx-nav-links">
           <a href="#equipo">Equipo</a>
           <a href="#abogados">Abogados</a>
-          <Link to="/entrar">Probar demo</Link>
           <a href="#para-abogados">Soy abogado</a>
           {launched
             ? <Link to="/entrar" className="lx-btn lx-btn-sm"><SignIn weight="fill" size={18} /> Iniciar sesión</Link>

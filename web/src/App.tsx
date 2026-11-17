@@ -7,7 +7,7 @@ import Booking from './pages/Booking'
 import { CaseDetail, CaseList } from './pages/Cases'
 import Consultas from './pages/Consultas'
 import CorreoPreview from './pages/CorreoPreview'
-import Demo from './pages/Demo'
+import Espera from './pages/Espera'
 import Documentos from './pages/Documentos'
 import Home from './pages/Home'
 import KioskLeads from './pages/KioskLeads'
@@ -68,7 +68,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/entrar" element={<Login />} />
-        <Route path="/demo/:rol" element={<Demo />} />
+        <Route path="/espera" element={<Espera />} />
         <Route path="/kiosko/registros" element={<KioskLeads />} />
         <Route path="/correo" element={<CorreoPreview />} />
 

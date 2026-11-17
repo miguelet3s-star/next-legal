@@ -12,10 +12,17 @@ export interface Session {
 /** Cuentas con las que entra el prototipo según el tipo de cuenta elegido. */
 export const DEMO_USER: Record<Role, string> = { cliente: 'juan-perez', abogado: 'andrea-castillo' }
 
-/** Credenciales fijas de demostración (se muestran en /entrar y también abren con /demo/cliente y /demo/abogado). */
+/** Credenciales fijas de demostración: solo estas abren la app; cualquier otra va a la pantalla de espera. No se muestran en la web. */
 export const DEMO_LOGIN: Record<Role, { email: string; pass: string; nombre: string }> = {
   cliente: { email: 'cliente@nextlegal.hn', pass: 'NextLegal2026', nombre: 'Juan Pérez' },
   abogado: { email: 'abogado@nextlegal.hn', pass: 'NextLegal2026', nombre: 'Andrea Castillo' },
+}
+
+/** A qué cuenta de demostración corresponde un correo y contraseña; null si no es ninguna. */
+export function demoRoleFor(email: string, pass: string): Role | null {
+  const e = email.trim().toLowerCase()
+  for (const r of ['cliente', 'abogado'] as const) if (e === DEMO_LOGIN[r].email && pass === DEMO_LOGIN[r].pass) return r
+  return null
 }
 
 export const HOME: Record<Role, string> = { cliente: '/inicio', abogado: '/despacho' }
