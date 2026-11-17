@@ -20,7 +20,7 @@ function doPost(e) {
     if (nombre.length < 3) return salida('nombre')
     const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet()
+    const ss = SpreadsheetApp.openById('17UqY9dDoXSstbx9UaCM739OvvlJXDQIl6SPihRLRuF8')
     const hoja = ss.getSheetByName(HOJA) || ss.insertSheet(HOJA)
     if (hoja.getLastRow() === 0) hoja.appendRow(['Folio', 'Fecha', 'Nombre', 'Correo', 'Teléfono', 'Tipo', 'Necesidad', 'Vía', 'Correo enviado'])
 
