@@ -3,7 +3,7 @@ entre cada zona explicativa. Uso (desde web/): python3 scripts/stand/unir.py"""
 import os, subprocess, sys
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../marca/stand')
 D = os.path.normpath(D)
-F = 0.7          # segundos de fundido
+F = 0.8          # segundos de fundido (por negro: evita que se encimen dos logos en posiciones distintas)
 STING = (3, 3)   # logo estable de video-logo-bucle-tinta.mp4: desde el segundo 3, durante 3 s
 def dur(f):
     return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',os.path.join(D,f)]).decode())
@@ -24,7 +24,7 @@ prev, acc = 'v0', ds[0]
 for k in range(1, len(clips)):
     off = acc - F
     out = f'x{k}'
-    fil.append(f'[{prev}][v{k}]xfade=transition=fade:duration={F}:offset={off:.3f}[{out}]')
+    fil.append(f'[{prev}][v{k}]xfade=transition=fadeblack:duration={F}:offset={off:.3f}[{out}]')
     prev, acc = out, acc + ds[k] - F
 salida = os.path.join(D, 'video-monitor-completo.mp4')
 tmp = salida + '.tmp.mp4'
