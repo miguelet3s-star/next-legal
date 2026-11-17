@@ -550,8 +550,8 @@ export default function Landing() {
       <TeamSection />
 
       {/* Instituciones en bucle */}
-      <section className="lx-allies" aria-label="El ecosistema legal y empresarial de Honduras">
-        <p>Next Legal nace dentro del ecosistema legal y empresarial de Honduras</p>
+      <section className="lx-allies" aria-label="Instituciones del sector legal y empresarial de Honduras">
+        <p>Instituciones del sector legal y empresarial de Honduras</p>
         <div className="lx-marquee">
           <div className="lx-marquee-track">
             {[...allies, ...allies].map((a, i) => (
@@ -561,7 +561,7 @@ export default function Landing() {
             ))}
           </div>
         </div>
-        <small className="lx-allies-note">Referencia del sector. Los logos pertenecen a sus titulares y no implican alianza ni respaldo.</small>
+        <small className="lx-allies-note">Los logos pertenecen a sus titulares.</small>
       </section>
 
       <AboutSection />

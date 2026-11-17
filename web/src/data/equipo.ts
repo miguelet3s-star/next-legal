@@ -10,10 +10,10 @@ export interface Miembro {
 }
 
 export const equipo: Miembro[] = [
-  { name: 'Miguel Reyes', role: 'Analista de Datos', does: 'Convierte lo que pasa en la plataforma en decisiones claras.', photo: asset('/img/equipo/miguel-reyes.jpg') },
-  { name: 'Andrés Mora', role: 'Analista de Producto', does: 'Cuida que cada pantalla sea sencilla y resuelva el problema de la persona.' },
-  { name: 'Fernanda Rodas', role: 'Asesora de Alianzas', does: 'Suma colegios, instituciones y aliados que respaldan a la red.' },
-  { name: 'Marcela Mejía', role: 'Relaciones Públicas', does: 'Da a conocer Next Legal y mantiene la relación con la comunidad.', photo: asset('/img/equipo/marcela-mejia.jpg') },
+  { name: 'Miguel Reyes', role: 'Desarrollador de la app', does: 'Programó la app junto al equipo.', photo: asset('/img/equipo/miguel-reyes.jpg') },
+  { name: 'Andrés Mora', role: 'Programador de la app', does: 'Programó la app junto al equipo.' },
+  { name: 'Fernanda Rodas', role: 'Relaciones Públicas', does: 'Se encarga de la comunicación y la imagen de Next Legal.' },
+  { name: 'Marcela Mejía', role: 'Asesora de Alianzas', does: 'Se encarga de acercar a Next Legal con otras instituciones.', photo: asset('/img/equipo/marcela-mejia.jpg') },
 ]
 
 /** Enlaces públicos de Next Legal (los mismos que llevan los QR de acrílicos, flyer y video). */
