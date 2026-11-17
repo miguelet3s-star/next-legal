@@ -1,6 +1,7 @@
 # Stand · todo en esta carpeta
 - `acrilico-carta.docx` / `.pdf`: acrílico sku 30096 (28 × 9.5 × 8.5 cm). Una hoja carta horizontal con las dos caras: la de arriba (Instagram) va girada 180° y la de abajo (web) normal. Imprimir en bond carta, **doblar por la mitad** (línea punteada del centro) y meter en el acrílico: cada lado queda derecho. El Word tiene las caras como imágenes de 27.9 × 9.5 cm, sin márgenes.
 - `acrilico-carta-sin-aliados.docx` / `.pdf`: lo mismo sin logos de terceros (usar si las instituciones no han autorizado).
+- `acrilico-carta-solo-logo.docx` / `.pdf`: mismo formato (hoja carta que se dobla, cara de arriba girada 180°) pero solo con el logo de Next Legal, sin QR ni otras marcas.
 - `flyer-carta.pdf` / `.png`: flyer con los tres QR.
 - `qr-web`, `qr-instagram`, `qr-encuesta` (`.svg` y `.png`).
 - `video-*.mp4`: para el monitor. `video-monitor-completo` (los 6 del stand + cierre con QR), `video-qr-lento` (un QR grande por vez, 18 s cada uno, para escanear con calma), `video-cta-qr` (cierre con los 3 QR), `video-stand-01…06` y `video-logo-bucle-*`.

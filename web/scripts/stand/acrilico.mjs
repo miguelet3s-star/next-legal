@@ -44,6 +44,7 @@ h1 em{font-style:normal;color:#1E5BFF}
 .qrc::before{left:-.2cm;top:-.2cm;border-right:0;border-bottom:0;border-radius:.35cm 0 0 0}
 .qrc::after{right:-.2cm;bottom:-.2cm;border-left:0;border-top:0;border-radius:0 0 .35cm 0}
 .qrc svg{width:100%;height:100%;display:block}
+.panel.solo{display:flex;align-items:center;justify-content:center;padding:1cm}.panel.solo img{height:6.4cm;width:auto}
 .banda{grid-column:1/3;background:${TINTA};border-radius:.35cm;display:flex;align-items:center;justify-content:space-between;padding:0 .6cm;gap:.3cm}
 .banda img{height:.7cm;width:auto}
 .banda .nl{height:.8cm}
@@ -53,7 +54,8 @@ const logos = (sinAliados) => sinAliados
   ? `<p>TECNOLOGÍA LEGAL HECHA EN HONDURAS · MUY PRONTO</p>`
   : ALIADOS.map((a) => `<img src="${f(`public/aliados/${a}.png`)}" alt="">`).join('')
 
-const cara = (c, sinAliados) => `<div><div class="rot">${c.rot}</div><div class="panel">
+const SOLO = `<div><div class="rot">Solo logo</div><div class="panel solo"><img src="${f('../marca/identidad/nextlegal-logo-color.png')}"></div></div>`
+const cara = (c, sinAliados) => sinAliados === 'logo' ? SOLO : `<div><div class="rot">${c.rot}</div><div class="panel">
  <div class="info"><div class="marca"><img src="${f('../marca/identidad/nextlegal-logo-color.png')}"><i></i><span>${c.kick}</span></div>
  <h1>${c.h1}</h1><p class="sub">${c.sub}</p></div>
  <div class="qrc">${qr(c.qr)}</div>
@@ -72,7 +74,7 @@ mkdirSync(OUT, { recursive: true })
 const nav = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files'] })
 const pagina = async (file) => { const p = await nav.newPage(); await p.goto(pathToFileURL(file).href, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); return p }
 const px = (cm) => Math.round(cm / 2.54 * 96)
-for (const [sufijo, s] of [['', false], ['-sin-aliados', true]]) {
+for (const [sufijo, s] of [['', false], ['-sin-aliados', true], ['-solo-logo', 'logo']]) {
   // PDF carta horizontal, lista para imprimir
   const file = join(TMP, `acrilico-carta${sufijo}.html`)
   writeFileSync(file, doc(hoja(s), 'letter landscape'))
