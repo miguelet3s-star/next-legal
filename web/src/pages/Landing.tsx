@@ -384,7 +384,7 @@ const sedes = [
   { city: 'San Pedro Sula', detail: 'Con cita previa' },
 ]
 
-const pros = ['andrea-castillo', 'roberto-zelaya', 'valeria-paz', 'daniel-rivera', 'javier-sanchez', 'kenneth-veroy', 'megan-martell'].map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
+const pros = [...ABOGADOS_EQUIPO, 'andrea-castillo', 'roberto-zelaya', 'valeria-paz', 'daniel-rivera'].map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
 const minPrice = Math.min(...pros.map((l) => l.consultationPrice))
 
 /** Abre el registro con el método de contacto elegido. */
