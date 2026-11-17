@@ -7,6 +7,7 @@ const HOJA = 'Registros'
 const BASE_FOLIO = 327            // igual que WAITLIST_BASE en la web
 const MAX_CORREOS_POR_DIA = 80    // tope de seguridad (el límite gratis de Gmail es 100)
 const WEB = 'https://nextlegalhn.github.io'
+// Fuente única: la web lee esta fecha (GET) y el correo la usa, así los días siempre coinciden.
 const LANZAMIENTO = new Date('2026-12-03T09:00:00-06:00')
 
 function doPost(e) {
@@ -17,7 +18,7 @@ function doPost(e) {
     const nombre = String(d.name || '').trim().replace(/\s+/g, ' ').slice(0, 80)
     const correo = String(d.email || '').trim().toLowerCase().slice(0, 120)
     const rol = d.role === 'abogado' ? 'abogado' : 'cliente'
-    if (nombre.length < 3) return salida('nombre')
+    if (nombre.length < 3) return json({ status: 'nombre' })
     const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)
 
     const ss = SpreadsheetApp.openById('17UqY9dDoXSstbx9UaCM739OvvlJXDQIl6SPihRLRuF8')
@@ -26,7 +27,8 @@ function doPost(e) {
 
     // Un mismo correo y tipo no se registra ni se escribe dos veces.
     const filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, 9).getValues() : []
-    if (correoValido && filas.some(f => String(f[3]).toLowerCase() === correo && f[5] === rol)) return salida('repetido')
+    const previo = correoValido ? filas.find(f => String(f[3]).toLowerCase() === correo && f[5] === rol) : null
+    if (previo) return json({ status: 'repetido', folio: String(previo[0]), count: BASE_FOLIO + filas.length })
 
     const folio = String(BASE_FOLIO + filas.length + 1).padStart(4, '0')
     const hoy = Utilities.formatDate(new Date(), 'America/Tegucigalpa', 'yyyy-MM-dd')
@@ -40,20 +42,25 @@ function doPost(e) {
 
     // Aviso al equipo (a la cuenta que publicó el script).
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Nuevo registro N.º ' + folio + ': ' + nombre + ' (' + rol + ')', nombre + '\n' + correo + '\n' + rol + (d.need ? '\nInterés: ' + d.need : '') + '\n\nHoja: ' + ss.getUrl())
-    return salida('ok')
+    return json({ status: 'ok', folio: folio, count: BASE_FOLIO + filas.length + 1 })
   } catch (err) {
-    return salida('error')
+    return json({ status: 'error' })
   } finally {
     lock.releaseLock()
   }
 }
 
-function doGet() { return salida('Next Legal: recibiendo registros') }
-function salida(t) { return ContentService.createTextOutput(t) }
+// GET: contador y fecha de lanzamiento para la web (una sola fuente de verdad, igual a la de los correos).
+function doGet() {
+  const hoja = SpreadsheetApp.openById('17UqY9dDoXSstbx9UaCM739OvvlJXDQIl6SPihRLRuF8').getSheetByName(HOJA)
+  const filas = hoja ? Math.max(0, hoja.getLastRow() - 1) : 0
+  return json({ count: BASE_FOLIO + filas, launch: LANZAMIENTO.toISOString() })
+}
+function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON) }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 function correoBienvenida(nombre, rol, folio) {
-  const dias = Math.max(0, Math.ceil((LANZAMIENTO - new Date()) / 86400000))
+  const dias = Math.max(0, Math.floor((LANZAMIENTO - new Date()) / 86400000))
   const linea = rol === 'abogado'
     ? 'Prepararemos su perfil profesional para que reciba clientes desde el primer día.'
     : 'El día del lanzamiento podrá buscar abogado, comparar tarifas y agendar su consulta.'

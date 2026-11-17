@@ -12,7 +12,8 @@ import { BrandLogo } from '../components/BrandLogo'
 import { LiveLines } from '../components/LiveLines'
 import { NetworkMap } from '../components/NetworkMap'
 import type { LeadErrors, LeadRole } from '../lib/leads'
-import { LAUNCH_DATE, WAITLIST_BASE, isLaunched, pad2, timeLeft } from '../lib/launch'
+import { WAITLIST_BASE, isLaunched, pad2, timeLeft } from '../lib/launch'
+import { launchOf, localCount, setRemoteCount, startRemote, useRemote } from '../lib/remote'
 import hondurasSvg from '../assets/honduras.svg?raw'
 import { formatFolio, listLeads, saveLead, sendLead, validateLead } from '../lib/leads'
 import '../landing.css'
@@ -686,13 +687,15 @@ export default function Landing() {
 
 /* ---------- Lista de espera en vivo ---------- */
 function useWaitlist() {
-  const [n, setN] = useState(() => WAITLIST_BASE + listLeads().length)
+  const remote = useRemote()
+  const [local, setLocal] = useState(localCount)
   useEffect(() => {
-    const on = () => setN(WAITLIST_BASE + listLeads().length)
+    startRemote()
+    const on = () => setLocal(localCount())
     window.addEventListener('nl:lead', on)
     return () => window.removeEventListener('nl:lead', on)
   }, [])
-  return n
+  return remote.count ?? local
 }
 
 function HeroLive() {
@@ -716,7 +719,8 @@ const lawyerAreas = ['Laboral', 'Civil', 'Penal', 'Familia', 'Mercantil', 'Notar
 function Countdown() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t) }, [])
-  const t = timeLeft(LAUNCH_DATE, now)
+  const remote = useRemote()
+  const t = timeLeft(launchOf(remote), now)
   return (
     <div className="lx-countdown" aria-label={`Faltan ${t.days} días para el lanzamiento`}>
       {([[t.days, 'días'], [t.hours, 'horas'], [t.minutes, 'min'], [t.seconds, 'seg']] as const).map(([n, l]) => (
@@ -750,15 +754,20 @@ function JoinSection() {
   const toggle = (o: string) => setPicks((p) => role === 'cliente' ? (p[0] === o ? [] : [o]) : (p.includes(o) ? p.filter((x) => x !== o) : [...p, o]))
   const chooseRole = (r: LeadRole) => { setRole(r); setPicks([]) }
 
-  const submit = (e: FormEvent) => {
+  const [sending, setSending] = useState(false)
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
+    if (sending) return
     const need = picks.join(', ')
     const r = validateLead({ name, phone: '', email, via: 'correo', role, need })
     if (!r.ok) return setErrors(r.errors)
+    setSending(true)
     const lead = saveLead(r.value)
-    const total = WAITLIST_BASE + listLeads().length
-    const folio = formatFolio(total)
-    sendLead(lead, folio)
+    // El número de registro y el contador los define el servidor, igual que en el correo.
+    const remote = await sendLead(lead)
+    const folio = remote ? remote.folio : formatFolio(WAITLIST_BASE + listLeads().length)
+    if (remote) setRemoteCount(remote.count)
+    setSending(false)
     window.dispatchEvent(new Event('nl:lead'))
     const qs = new URLSearchParams({ nombre: r.value.name, correo: r.value.email, folio, rol: role, ...(need ? { tema: need } : {}) })
     setDone({ first: r.value.name.split(' ')[0], folio, url: `${import.meta.env.BASE_URL}correo?${qs}` })
@@ -830,8 +839,8 @@ function JoinSection() {
                   ))}
                 </div>
               </fieldset>
-              <button className="lx-btn lx-btn-lg lx-btn-block">
-                <span>{role === 'cliente' ? 'Crear mi cuenta' : 'Crear cuenta de abogado'}</span>
+              <button className="lx-btn lx-btn-lg lx-btn-block" disabled={sending}>
+                <span>{sending ? 'Enviando…' : role === 'cliente' ? 'Crear mi cuenta' : 'Crear cuenta de abogado'}</span>
                 <span className="lx-btn-icon"><EnvelopeSimple weight="fill" size={22} /></span>
               </button>
             </form>

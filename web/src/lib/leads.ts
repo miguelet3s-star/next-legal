@@ -90,16 +90,21 @@ export function saveLead(input: LeadInput): Lead {
 }
 
 /** Envía el registro al Apps Script (hoja de cálculo + correo de bienvenida). No bloquea ni falla en pantalla. */
-export function sendLead(lead: Lead, folio: string): void {
-  if (!LEADS_ENDPOINT) return
+export async function sendLead(lead: Lead): Promise<{ folio: string; count: number } | null> {
+  if (!LEADS_ENDPOINT) return null
   try {
-    void fetch(LEADS_ENDPOINT, {
+    const ctl = new AbortController()
+    const t = setTimeout(() => ctl.abort(), 8000)
+    const r = await fetch(LEADS_ENDPOINT, {
       method: 'POST',
-      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name: lead.name, email: lead.email, phone: lead.phone, role: lead.role, need: lead.need, via: lead.via, folio, at: lead.createdAt }),
-    }).catch(() => {})
-  } catch { /* sin conexión: queda guardado en el dispositivo */ }
+      body: JSON.stringify({ name: lead.name, email: lead.email, phone: lead.phone, role: lead.role, need: lead.need, via: lead.via, at: lead.createdAt }),
+      signal: ctl.signal,
+    })
+    clearTimeout(t)
+    const d = (await r.json()) as { status?: string; folio?: string; count?: number }
+    return d.folio && typeof d.count === 'number' ? { folio: d.folio, count: d.count } : null
+  } catch { return null /* sin conexión: queda guardado en el dispositivo */ }
 }
 
 export function clearLeads() {
