@@ -1156,3 +1156,5 @@ html { scroll-padding-top: 84px; }
 .lx-footer-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; }
 .lx-footer-links a { display: inline-flex; align-items: center; gap: 7px; }
 .lx-pro-photo img.is-face { object-position: 55% 22%; }
+
+.lx-allies-note { display: block; margin-top: 14px; text-align: center; font-size: 12.5px; color: #8c9ac0; letter-spacing: .01em; }
