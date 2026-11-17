@@ -11,7 +11,7 @@ export interface Miembro {
 
 export const equipo: Miembro[] = [
   { name: 'Miguel Reyes', role: 'Desarrollador de la app', does: 'Programó la app junto al equipo.', photo: asset('/img/equipo/miguel-reyes.jpg') },
-  { name: 'Andrés Mora', role: 'Programador de la app', does: 'Programó la app junto al equipo.' },
+  { name: 'Andrés Mora', role: 'Programador de la app', does: 'Programó la app junto al equipo.', photo: asset('/img/equipo/andres-mora.jpg') },
   { name: 'Fernanda Rodas', role: 'Relaciones Públicas', does: 'Se encarga de la comunicación y la imagen de Next Legal.' },
   { name: 'Marcela Mejía', role: 'Asesora de Alianzas', does: 'Se encarga de acercar a Next Legal con otras instituciones.', photo: asset('/img/equipo/marcela-mejia.jpg') },
 ]
