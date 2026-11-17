@@ -1,0 +1,15 @@
+{
+  "hash": "c1fdfcf4",
+  "configHash": "07760b6f",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "09dec02a",
+  "optimized": {
+    "qrcode": {
+      "src": "../../web/node_modules/qrcode/lib/browser.js",
+      "file": "qrcode.js",
+      "fileHash": "a1fdb236",
+      "needsInterop": true
+    }
+  },
+  "chunks": {}
+}

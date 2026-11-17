@@ -1,0 +1,29 @@
+NEXT LEGAL · PALETA DE 4 COLORES
+
+Tinta
+  HEX  #0E1F47
+  RGB  14, 31, 71
+  CMYK 80, 56, 0, 72 (aproximado; pedir prueba de color a la imprenta)
+  Uso  Fondos, textos y títulos
+
+Azul Next
+  HEX  #1E5BFF
+  RGB  30, 91, 255
+  CMYK 88, 64, 0, 0 (aproximado; pedir prueba de color a la imprenta)
+  Uso  Botones y acciones
+
+Turquesa
+  HEX  #17B3D6
+  RGB  23, 179, 214
+  CMYK 89, 16, 0, 16 (aproximado; pedir prueba de color a la imprenta)
+  Uso  Acentos y degradados
+
+Verde Sello
+  HEX  #1F7A50
+  RGB  31, 122, 80
+  CMYK 75, 0, 34, 52 (aproximado; pedir prueba de color a la imprenta)
+  Uso  Solo para verificación
+
+Proporción sugerida: Tinta 60 % · Azul Next 25 % · Turquesa 10 % · Verde Sello 5 %
+Fondo neutro de apoyo: Papel #F2F4F8 y blanco #FFFFFF
+Degradado de marca: Azul Next #1E5BFF → Turquesa #17B3D6 (de izquierda a derecha)
