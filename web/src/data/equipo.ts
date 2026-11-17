@@ -22,3 +22,6 @@ export const ENLACES = {
   instagramUsuario: '@nextlegalhn',
   encuesta: 'https://forms.gle/wK3WDjRJYFCfWh4z8',
 }
+
+/** Abogados del equipo fundador: van primero en la web. */
+export const ABOGADOS_EQUIPO = ['javier-sanchez', 'kenneth-veroy', 'megan-martell']

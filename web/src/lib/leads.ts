@@ -1,6 +1,8 @@
 // Registro de interesados del kiosko. Se guarda SOLO en este dispositivo (localStorage)
 // hasta que exista backend. Exportable a CSV desde /kiosko/registros.
 
+import { LEADS_ENDPOINT } from './config'
+
 export type LeadRole = 'cliente' | 'abogado'
 
 export type LeadVia = 'correo' | 'whatsapp'
@@ -85,6 +87,19 @@ export function saveLead(input: LeadInput): Lead {
   const filtered = all.filter((l) => key(l) !== key(lead))
   localStorage.setItem(KEY, JSON.stringify([...filtered, lead]))
   return lead
+}
+
+/** Envía el registro al Apps Script (hoja de cálculo + correo de bienvenida). No bloquea ni falla en pantalla. */
+export function sendLead(lead: Lead, folio: string): void {
+  if (!LEADS_ENDPOINT) return
+  try {
+    void fetch(LEADS_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name: lead.name, email: lead.email, phone: lead.phone, role: lead.role, need: lead.need, via: lead.via, folio, at: lead.createdAt }),
+    }).catch(() => {})
+  } catch { /* sin conexión: queda guardado en el dispositivo */ }
 }
 
 export function clearLeads() {

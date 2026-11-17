@@ -5,7 +5,7 @@ import type { CSSProperties, FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { CategoryId, Lawyer } from '../data/mock'
 import { getLawyer } from '../data/mock'
-import { ENLACES, equipo } from '../data/equipo'
+import { ABOGADOS_EQUIPO, ENLACES, equipo } from '../data/equipo'
 import { formatLempiras } from '../lib/money'
 import { Avatar, categoryName } from '../components/ui'
 import { BrandLogo } from '../components/BrandLogo'
@@ -14,7 +14,7 @@ import { NetworkMap } from '../components/NetworkMap'
 import type { LeadErrors, LeadRole } from '../lib/leads'
 import { LAUNCH_DATE, WAITLIST_BASE, isLaunched, pad2, timeLeft } from '../lib/launch'
 import hondurasSvg from '../assets/honduras.svg?raw'
-import { formatFolio, listLeads, saveLead, validateLead } from '../lib/leads'
+import { formatFolio, listLeads, saveLead, sendLead, validateLead } from '../lib/leads'
 import '../landing.css'
 import { asset } from '../lib/asset'
 
@@ -27,7 +27,7 @@ function Seal({ stamped }: { stamped: boolean }) {
 }
 
 /* ---------- Expediente de verificación (el momento principal) ---------- */
-const featured = ['andrea-castillo', 'roberto-zelaya', 'valeria-paz', 'daniel-rivera', 'javier-sanchez', 'kenneth-veroy', 'megan-martell'].map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
+const featured = [...ABOGADOS_EQUIPO, 'andrea-castillo', 'roberto-zelaya', 'valeria-paz', 'daniel-rivera'].map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
 
 function checksFor(l: Lawyer) {
   return [
@@ -59,7 +59,7 @@ function HeroVisual() {
       <div className="lx-arch">
         <svg className="lx-arch-swoosh" viewBox="0 0 400 120" aria-hidden="true"><path d="M10 110 C 120 10, 290 -5, 395 40 C 290 18, 130 30, 10 110 Z" /></svg>
         {featured.map((f, i) => (
-          <img key={f.id} className={`lx-hero-person ${i === idx ? 'on' : ''}`} src={f.portrait} alt={i === idx ? `${f.name}, ${categoryName(f.category)}` : ''} aria-hidden={i !== idx} />
+          <img key={f.id} className={`lx-hero-person ${f.portrait ? '' : 'face'} ${i === idx ? 'on' : ''}`} src={f.portrait ?? f.photo} alt={i === idx ? `${f.name}, ${categoryName(f.category)}` : ''} aria-hidden={i !== idx} />
         ))}
       </div>
       <Dossier lawyer={l} stage={stage} />
@@ -160,14 +160,26 @@ const pillars: { icon: PhIcon; title: string; text: string }[] = [
 ]
 
 function TeamSection() {
+  const abogados = ABOGADOS_EQUIPO.map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
   return (
     <section className="lx-section lx-paper lx-team" id="equipo">
       <div className="lx-wrap">
-        <h2 className="lx-h2" data-reveal>El equipo detrás de Next Legal</h2>
-        <p className="lx-sub" data-reveal>Personas de Honduras que trabajan para que encontrar un abogado deje de ser complicado.</p>
+        <p className="lx-kicker"><UsersThree weight="fill" size={18} /> Las personas detrás del proyecto</p>
+        <h2 className="lx-h2" data-reveal>Conozca al equipo de Next Legal</h2>
+        <p className="lx-sub" data-reveal>Estudiantes y profesionales hondureños que construimos esta plataforma para que encontrar un abogado deje de ser complicado.</p>
         <ul className="lx-team-grid">
+          {abogados.map((l, i) => (
+            <li key={l.id} className="lx-member lx-member-lawyer" data-reveal style={{ ['--d' as string]: i % 3 }}>
+              <img className="lx-member-photo" src={l.photo} alt={l.name} loading="lazy" />
+              <span className="lx-member-tag"><SealCheck weight="fill" size={14} /> Abogado</span>
+              <h3>{l.name}</h3>
+              <p className="lx-member-role">{categoryName(l.category)}</p>
+              <p className="lx-member-does">{l.bio}</p>
+              <Link to={`/abogado/${l.id}`} className="lx-link">Ver perfil</Link>
+            </li>
+          ))}
           {equipo.map((m, i) => (
-            <li key={m.name} className="lx-member" data-reveal style={{ ['--d' as string]: i % 2 }}>
+            <li key={m.name} className="lx-member" data-reveal style={{ ['--d' as string]: i % 3 }}>
               {m.photo
                 ? <img className="lx-member-photo" src={m.photo} alt={m.name} loading="lazy" />
                 : <span className="lx-member-photo lx-member-initials" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
@@ -179,6 +191,17 @@ function TeamSection() {
         </ul>
       </div>
     </section>
+  )
+}
+
+/** Caras del equipo bajo el titular: presencia humana desde la primera pantalla. */
+function TeamStrip() {
+  const caras = [...ABOGADOS_EQUIPO.map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l).map((l) => ({ n: l.name, p: l.photo })), ...equipo.map((m) => ({ n: m.name, p: m.photo }))].filter((c) => c.p)
+  return (
+    <a className="lx-strip" href="#equipo">
+      <span className="lx-strip-faces">{caras.map((c) => <img key={c.n} src={c.p} alt={c.n} title={c.n} loading="lazy" />)}</span>
+      <span className="lx-strip-text"><b>Conozca al equipo</b> que está detrás de Next Legal</span>
+    </a>
   )
 }
 
@@ -494,8 +517,9 @@ export default function Landing() {
       <nav className={`lx-nav lx-nav-fixed ${scrolled ? 'is-scrolled' : ''} ${atJoin ? 'is-hidden' : ''}`} aria-label="Navegación principal">
         <BrandLogo tone="light" className="lx-nav-logo" />
         <div className="lx-nav-links">
-          <a href="#nosotros">Nosotros</a>
+          <a href="#equipo">Equipo</a>
           <a href="#abogados">Abogados</a>
+          <Link to="/entrar">Probar demo</Link>
           <a href="#para-abogados">Soy abogado</a>
           {launched
             ? <Link to="/entrar" className="lx-btn lx-btn-sm"><SignIn weight="fill" size={18} /> Iniciar sesión</Link>
@@ -517,10 +541,13 @@ export default function Landing() {
               <Link to="/buscar" className="lx-btn lx-btn-lg lx-btn-ghost"><MagnifyingGlass size={20} /> Buscar abogado</Link>
             </div>
             <HeroLive />
+            <TeamStrip />
           </div>
           <HeroVisual />
         </div>
       </section>
+
+      <TeamSection />
 
       {/* Instituciones en bucle */}
       <section className="lx-allies" aria-label="El ecosistema legal y empresarial de Honduras">
@@ -585,8 +612,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
-      <TeamSection />
 
       {/* 5. En todo el país: mapa vivo */}
       <section className="lx-country">
@@ -730,9 +755,10 @@ function JoinSection() {
     const need = picks.join(', ')
     const r = validateLead({ name, phone: '', email, via: 'correo', role, need })
     if (!r.ok) return setErrors(r.errors)
-    saveLead(r.value)
+    const lead = saveLead(r.value)
     const total = WAITLIST_BASE + listLeads().length
     const folio = formatFolio(total)
+    sendLead(lead, folio)
     window.dispatchEvent(new Event('nl:lead'))
     const qs = new URLSearchParams({ nombre: r.value.name, correo: r.value.email, folio, rol: role, ...(need ? { tema: need } : {}) })
     setDone({ first: r.value.name.split(' ')[0], folio, url: `${import.meta.env.BASE_URL}correo?${qs}` })

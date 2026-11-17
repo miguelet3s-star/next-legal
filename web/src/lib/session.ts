@@ -12,6 +12,12 @@ export interface Session {
 /** Cuentas con las que entra el prototipo según el tipo de cuenta elegido. */
 export const DEMO_USER: Record<Role, string> = { cliente: 'juan-perez', abogado: 'andrea-castillo' }
 
+/** Credenciales fijas de demostración (se muestran en /entrar y también abren con /demo/cliente y /demo/abogado). */
+export const DEMO_LOGIN: Record<Role, { email: string; pass: string; nombre: string }> = {
+  cliente: { email: 'cliente@nextlegal.hn', pass: 'NextLegal2026', nombre: 'Juan Pérez' },
+  abogado: { email: 'abogado@nextlegal.hn', pass: 'NextLegal2026', nombre: 'Andrea Castillo' },
+}
+
 export const HOME: Record<Role, string> = { cliente: '/inicio', abogado: '/despacho' }
 
 const CLIENT_PREFIXES = ['/inicio', '/buscar', '/abogado', '/agendar', '/casos', '/consultas', '/documentos', '/pagos', '/mensajes', '/perfil', '/configuracion']
