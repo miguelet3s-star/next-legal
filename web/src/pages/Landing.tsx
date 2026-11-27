@@ -6,12 +6,12 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { CaseSearch } from '../components/CaseSearch'
 import { GUIAS } from '../data/derechos'
 import { entender } from '../lib/indexador'
-import { categoryIcons } from '../components/ui'
+
 import type { CategoryId, Lawyer } from '../data/mock'
 import { getLawyer } from '../data/mock'
 import { ABOGADOS_EQUIPO, ENLACES, equipo } from '../data/equipo'
 import { formatLempiras } from '../lib/money'
-import { Avatar, categoryName } from '../components/ui'
+import { Avatar, categoryIcons, categoryName } from '../components/ui'
 import { BrandLogo } from '../components/BrandLogo'
 import { LiveLines } from '../components/LiveLines'
 import { NetworkMap } from '../components/NetworkMap'
@@ -701,25 +701,108 @@ export default function Landing() {
 }
 
 /* ---------- Sus derechos (abierto, sin cuenta) ---------- */
+const EJEMPLOS = ['me corrieron sin aguinaldo', 'el papá del niño no da pensión', 'me quieren quitar el terreno', 'detuvieron a mi hermano anoche', 'un amigo me debe dinero', 'quiero formalizar mi pulpería']
+// Datos cortos de todas las guías, para la cinta en movimiento.
+const DATOS = GUIAS.flatMap((g) => g.derechos.map((d) => ({ cat: g.id, t: d.t, ley: d.ley })))
+
+/** Escribe y borra ejemplos solo, letra por letra, mientras la persona no esté escribiendo. */
+function useTypewriter(on: boolean) {
+  const [text, setText] = useState(reduceMotion() ? EJEMPLOS[0] : '')
+  useEffect(() => {
+    if (!on || reduceMotion()) return
+    let i = 0, n = 0, dir = 1, t = 0
+    const tick = () => {
+      const full = EJEMPLOS[i]
+      n += dir
+      setText(full.slice(0, n))
+      let wait = dir > 0 ? 55 + Math.random() * 50 : 22
+      if (dir > 0 && n >= full.length) { dir = -1; wait = 2600 }
+      else if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % EJEMPLOS.length; wait = 400 }
+      t = window.setTimeout(tick, wait)
+    }
+    t = window.setTimeout(tick, 600)
+    return () => clearTimeout(t)
+  }, [on])
+  return text
+}
+
 function RightsSection() {
   const navigate = useNavigate()
+  const [typed, setTyped] = useState('')
+  const [touched, setTouched] = useState(false)
+  const demo = useTypewriter(!touched)
+  const text = touched ? typed : demo
+  const e = entender(text)
+  const g = e.cat ? GUIAS.find((x) => x.id === e.cat) : null
   const buscar = (q: string) => {
     const cat = entender(q).cat
     navigate(cat ? `/derechos/${cat}?q=${encodeURIComponent(q)}` : `/derechos?q=${encodeURIComponent(q)}`)
   }
+  const Icon = g ? categoryIcons[g.id] : Scales
   return (
-    <section className="lx-section lx-rights" id="derechos">
-      <div className="lx-wrap">
-        <h2 className="lx-h2" data-reveal>Conozca sus derechos, sin crear cuenta</h2>
-        <p className="lx-sub" data-reveal>Escriba su problema como usted lo diría, o dígalo con el micrófono. Le explicamos lo básico que dice la ley, gratis.</p>
-        <div data-reveal><CaseSearch onSearch={buscar} className="lx-case-search" /></div>
-        <div className="lx-rights-grid">
-          {GUIAS.map((g, i) => {
-            const I = categoryIcons[g.id]
+    <section className="lx-rights" id="derechos">
+      <LiveLines />
+      <div className="lx-wrap lx-rights-grid2">
+        <div className="lx-rights-copy" data-reveal>
+          <p className="lx-kicker lx-kicker-light"><Sparkle weight="fill" size={18} /> Gratis y sin crear cuenta</p>
+          <h2>Conozca sus derechos</h2>
+          <p>Escriba su problema como usted lo diría, o dígalo con el micrófono. Le explicamos lo que dice la ley, en palabras sencillas.</p>
+          <CaseSearch onSearch={buscar} onType={setTyped} onFocus={() => setTouched(true)} placeholder={touched ? 'Escríbalo con sus palabras' : `${demo}▏`} className="lx-case-search" />
+          <p className="lx-rights-hint">{touched ? 'Mientras escribe, le decimos de qué trata su caso.' : 'Ejemplo de lo que puede escribir'}</p>
+        </div>
+
+        <div className="lx-reader" data-reveal aria-live="polite">
+          {g ? (
+            <div className="lx-reader-card" key={g.id}>
+              <div className="lx-reader-head">
+                <span className="lx-reader-ic"><Icon size={30} weight="fill" /></span>
+                <div><small>Su caso es de</small><b>{categoryName(g.id)}</b></div>
+              </div>
+              {e.temas.length > 0 && (
+                <div className="lx-reader-tags">
+                  <small>Entendimos</small>
+                  {e.temas.map((t, i) => <span key={t} style={{ ['--d' as string]: i }}>{t}</span>)}
+                </div>
+              )}
+              <ul className="lx-reader-list">
+                {g.derechos.slice(0, 3).map((d, i) => (
+                  <li key={d.t} style={{ ['--d' as string]: i }}><CheckCircle weight="fill" size={22} /><div><b>{d.t}</b><small>{d.d}</small></div></li>
+                ))}
+              </ul>
+              <Link to={`/derechos/${g.id}${touched && typed ? `?q=${encodeURIComponent(typed)}` : ''}`} className="lx-reader-go">Leer todo sobre {g.titulo.replace('Sus derechos ', '').replace('Sus ', '')} <ArrowRight weight="bold" size={18} /></Link>
+            </div>
+          ) : (
+            <div className="lx-reader-card lx-reader-empty" key="vacio">
+              <span className="lx-reader-ic"><Scales size={30} weight="fill" /></span>
+              <b>{text.trim() ? 'Siga contando…' : 'Cuéntenos qué le pasó'}</b>
+              <small>Por ejemplo: «{EJEMPLOS[1]}»</small>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="lx-facts" aria-label="Derechos que todos deberían conocer">
+        <div className="lx-facts-track">
+          {[...DATOS, ...DATOS].map((d, i) => {
+            const I = categoryIcons[d.cat]
             return (
-              <Link key={g.id} to={`/derechos/${g.id}`} className="lx-right" data-reveal style={{ ['--d' as string]: i }}>
-                <span className="lx-right-ic"><I size={28} weight="fill" /></span>
-                <span><b>{g.titulo}</b><small>{g.pregunta}</small></span>
+              <Link key={i} to={`/derechos/${d.cat}`} className="lx-fact" aria-hidden={i >= DATOS.length} tabIndex={i >= DATOS.length ? -1 : undefined}>
+                <I weight="fill" size={18} /> <b>{d.t}</b>{d.ley && <small>{d.ley}</small>}
+              </Link>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="lx-wrap">
+        <div className="lx-rights-cards">
+          {GUIAS.map((x, i) => {
+            const I = categoryIcons[x.id]
+            return (
+              <Link key={x.id} to={`/derechos/${x.id}`} className="lx-right" data-on={g?.id === x.id ? '1' : undefined} data-reveal style={{ ['--d' as string]: i }}>
+                <span className="lx-right-ic"><I size={26} weight="fill" /></span>
+                <span><b>{x.titulo}</b><small>{x.pregunta}</small></span>
+                <ArrowRight className="lx-right-go" weight="bold" size={18} />
               </Link>
             )
           })}
