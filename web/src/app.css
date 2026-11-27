@@ -815,3 +815,26 @@ html, body { overflow-x: clip; } /* "hidden" rompía la barra lateral fija al de
 
 .week { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(64px, 1fr); overflow-x: auto; padding: 4px 4px 12px; margin: -4px -4px -12px; scrollbar-width: none; }
 .week::-webkit-scrollbar { display: none; }
+
+/* ---------- Buscador de casos (indexador) ---------- */
+.search-box { margin: 0 0 16px; max-width: none; border: 1px solid var(--line); box-shadow: none; }
+.mic-btn { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--blue-soft, #e8efff); color: var(--blue); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.mic-btn:hover { transform: scale(1.05); }
+.mic-btn.on { background: #e5484d; color: #fff; animation: mic-pulse 1.2s ease-in-out infinite; }
+@keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(229,72,77,.45); } 50% { box-shadow: 0 0 0 10px rgba(229,72,77,0); } }
+.understood { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin: 0 0 16px; border-radius: 16px; background: var(--ok-soft); border: 1px solid #bfe3cf; }
+.understood-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--ok); color: #fff; }
+.understood p { font-size: 19px; color: var(--ink); margin: 2px 0 4px; }
+.understood small { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.understood .link-btn { border: 0; background: none; padding: 0; color: var(--blue); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.understood.lost { background: var(--warn-soft); border-color: #f1d9a8; }
+.understood.lost .understood-ic { background: #d9a400; }
+.understood.lost .btn { margin-top: 8px; }
+.lost-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lost-topics button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+.lost-topics button svg { color: var(--blue); }
+@media (max-width: 720px) {
+  .mic-btn { width: 42px; height: 42px; }
+  .understood p { font-size: 17px; }
+  .lost-topics button { flex: 1 1 calc(50% - 8px); justify-content: flex-start; }
+}

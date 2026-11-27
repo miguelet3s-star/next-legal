@@ -1,6 +1,4 @@
-import { CalendarPlus, CaretRight, CheckCircle, ChatCircleText, Clock, FolderOpen, MagnifyingGlass, MapPin, SquaresFour, VideoCamera } from '@phosphor-icons/react'
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { CalendarPlus, CaretRight, CheckCircle, ChatCircleText, Clock, FolderOpen, MapPin, SquaresFour, VideoCamera } from '@phosphor-icons/react'
 import { Link, useNavigate } from 'react-router-dom'
 import { categories, getLawyer, lawyers } from '../data/mock'
 import { Avatar, categoryIcons } from '../components/ui'
@@ -11,19 +9,19 @@ import { dayNumber, formatTime, monthShort, today, untilLabel, weekday } from '.
 import { downloadIcs } from '../lib/ics'
 import { LawyerTile } from '../components/LawyerTile'
 import { TOPIC_PHOTO } from './topics'
+import { CaseSearch } from '../components/CaseSearch'
 
 const QUICK: { label: string; to: string }[] = [
-  { label: 'Me despidieron', to: '/buscar?q=despido' },
-  { label: 'Pensión para mis hijos', to: '/buscar?q=pension' },
-  { label: 'Quiero divorciarme', to: '/buscar?q=divorcio' },
-  { label: 'Me deben dinero', to: '/buscar?q=deuda' },
-  { label: 'Comprar un terreno', to: '/buscar?q=terreno' },
+  { label: 'Me despidieron', to: '/buscar?q=me despidieron' },
+  { label: 'Pensión para mis hijos', to: '/buscar?q=pension para mis hijos' },
+  { label: 'Quiero divorciarme', to: '/buscar?q=quiero divorciarme' },
+  { label: 'Me deben dinero', to: '/buscar?q=me deben dinero' },
+  { label: 'Comprar un terreno', to: '/buscar?q=comprar un terreno' },
 ]
 
 export default function Home() {
   const navigate = useNavigate()
   const { me, db } = useApp()
-  const [q, setQ] = useState('')
   const firstName = db.clients.find((c) => c.id === me.userId)?.name.split(' ')[0] ?? ''
   const ref = today()
   const next = db.consultations.filter((c) => c.date >= ref && (c.status === 'confirmada' || c.status === 'por-confirmar')).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0]
@@ -32,10 +30,7 @@ export default function Home() {
   const known = new Set(db.cases.map((c) => c.lawyerId))
   const recommended = lawyers.filter((l) => !known.has(l.id) && l.portrait).slice(0, 3)
 
-  const onSearch = (e: FormEvent) => {
-    e.preventDefault()
-    navigate(`/buscar?q=${encodeURIComponent(q.trim())}`)
-  }
+  const onSearch = (q: string) => navigate(`/buscar?q=${encodeURIComponent(q)}`)
 
   return (
     <div className="page">
@@ -44,11 +39,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="hero-hi">Hola, {firstName}</p>
           <h1>¿Cuál es su problema?</h1>
-          <form className="hero-search" onSubmit={onSearch} role="search">
-            <MagnifyingGlass size={22} weight="bold" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Escríbalo con sus palabras" aria-label="Escriba su problema" />
-            <button className="btn btn-primary">Buscar</button>
-          </form>
+          <CaseSearch onSearch={onSearch} />
           <div className="quick" aria-label="Problemas frecuentes">
             {QUICK.map((x) => <Link key={x.label} to={x.to}>{x.label}</Link>)}
           </div>

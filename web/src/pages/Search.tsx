@@ -1,9 +1,11 @@
-import { CheckCircle, Clock, MagnifyingGlassMinus, MapPin } from '@phosphor-icons/react'
+import { CheckCircle, Clock, MapPin, Lightbulb } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { CategoryId } from '../data/mock'
 import { categories, lawyers } from '../data/mock'
-import { EmptyState, Stars, categoryName } from '../components/ui'
+import { Stars, categoryIcons, categoryName } from '../components/ui'
+import { CaseSearch } from '../components/CaseSearch'
+import { ATIENDE, buscarAbogados } from '../lib/indexador'
 import { LawyerArch } from '../components/visual'
 import { useApp } from '../lib/app'
 import { asset } from '../lib/asset'
@@ -16,10 +18,6 @@ import { TOPIC_PHOTO } from './topics'
 
 type ModeFilter = 'Todos' | 'En línea' | 'Presencial'
 
-function normalize(s: string) {
-  return s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-}
-
 export default function Search() {
   const { db } = useApp()
   const [params, setParams] = useSearchParams()
@@ -28,23 +26,50 @@ export default function Search() {
   const [mode, setMode] = useState<ModeFilter>('Todos')
   const ref = today()
 
-  const results = useMemo(() => {
-    const words = normalize(q).split(/\s+/).filter((w) => w.length > 2)
-    return lawyers.filter((l) => {
-      if (cat && l.category !== cat) return false
-      const modes = db.settings[l.id]?.modes ?? l.modes
-      if (mode !== 'Todos' && !modes.includes(mode)) return false
-      if (words.length === 0) return true
-      const hay = normalize([l.name, l.city, categoryName(l.category), ...l.specialties, ...(l.helps ?? [])].join(' '))
-      return words.some((w) => hay.includes(w))
-    })
-  }, [cat, q, mode, db.settings])
-
-  const label = cat ? categoryName(cat) : q ? `“${q}”` : 'Todos los abogados'
+  // El indexador entiende lo que la persona escribió y ordena a los abogados; si no entiende, se muestran todos y los temas.
+  const { entendido, base } = useMemo(() => {
+    if (cat) return { entendido: null, base: lawyers.filter((l) => l.category === (ATIENDE[cat] ?? cat)) }
+    if (!q.trim()) return { entendido: null, base: lawyers }
+    const r = buscarAbogados(q, lawyers)
+    return { entendido: r.entendido, base: r.lista.length ? r.lista : lawyers }
+  }, [cat, q])
+  const perdido = !!q.trim() && !cat && !entendido?.cat && base === lawyers
+  const results = base.filter((l) => {
+    const modes = db.settings[l.id]?.modes ?? l.modes
+    return mode === 'Todos' || modes.includes(mode)
+  })
+  const shown = cat ?? entendido?.cat ?? null
+  const label = shown ? categoryName(shown) : 'Todos los abogados'
+  const search = (text: string) => { setParams({ q: text }); setMode('Todos') }
 
   return (
     <div className="page">
-      <header className={`search-head ${cat ? 'has-photo' : ''}`} style={cat ? { backgroundImage: `linear-gradient(90deg, rgba(14,31,71,.96) 40%, rgba(14,31,71,.35)), url(${asset(TOPIC_PHOTO[cat])})` } : undefined}>
+      <CaseSearch initial={q} onSearch={search} className="hero-search search-box" />
+
+      {entendido?.cat && (
+        <div className="understood" role="status">
+          <span className="understood-ic">{(() => { const I = categoryIcons[entendido.cat]; return <I size={30} weight="fill" /> })()}</span>
+          <div>
+            <p>Su caso es de <b>{categoryName(entendido.cat)}</b></p>
+            {entendido.temas.length > 0 && <small>Entendimos: {entendido.temas.join(' · ')}{entendido.ciudad ? ` · ${entendido.ciudad}` : ''}</small>}
+            {entendido.otra && <small>También puede ser: <button type="button" className="link-btn" onClick={() => setParams({ cat: entendido.otra! })}>{categoryName(entendido.otra)}</button></small>}
+          </div>
+        </div>
+      )}
+      {perdido && (
+        <div className="understood lost" role="status">
+          <span className="understood-ic"><Lightbulb size={30} weight="fill" /></span>
+          <div>
+            <p>No entendimos bien su caso</p>
+            <small>Toque el tema que más se parezca, o dígalo con otras palabras.</small>
+            <div className="lost-topics">
+              {categories.map((c) => { const I = categoryIcons[c.id]; return <button key={c.id} type="button" onClick={() => setParams({ cat: c.id })}><I size={22} weight="fill" /> {c.name.replace('Derecho de ', '').replace('Derecho ', '')}</button> })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <header className={`search-head ${shown ? 'has-photo' : ''}`} style={shown ? { backgroundImage: `linear-gradient(90deg, rgba(14,31,71,.96) 40%, rgba(14,31,71,.35)), url(${asset(TOPIC_PHOTO[shown])})` } : undefined}>
         <p>Abogados para</p>
         <h1>{label}</h1>
         <span>{results.length === 1 ? '1 abogado disponible' : `${results.length} abogados disponibles`}</span>
@@ -63,9 +88,7 @@ export default function Search() {
       </div>
 
       {results.length === 0 ? (
-        <EmptyState icon={MagnifyingGlassMinus} title="No encontramos abogados para esa búsqueda" text="Pruebe con otra palabra o elija un tema de la lista.">
-          <button className="btn btn-outline" onClick={() => { setParams({}); setMode('Todos') }}>Ver todos los abogados</button>
-        </EmptyState>
+        <div className="understood lost"><div><p>No hay abogados {mode === 'En línea' ? 'en línea' : 'presenciales'} para este tema</p><button className="btn btn-outline" onClick={() => setMode('Todos')}>Ver todos</button></div></div>
       ) : (
         <ul className="lawyer-results stagger">
           {results.map((l) => {
