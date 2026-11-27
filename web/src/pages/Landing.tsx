@@ -1,4 +1,4 @@
-import { ArrowRight, House, SignIn, Bank, Briefcase, CalendarCheck, ChartLineUp, ChatCircleText, FolderOpen, CheckCircle, EnvelopeSimple, GlobeHemisphereWest, Scales, Sparkle, UsersThree, VideoCamera, Buildings, FileText, Gavel, HandCoins, HeartBreak, MagnifyingGlass, MapPin, Scroll, SealCheck, Star, UserCheck, InstagramLogo, ClipboardText } from '@phosphor-icons/react'
+import { ArrowRight, House, SignIn, Bank, Briefcase, CalendarCheck, ChartLineUp, ChatCircleText, FolderOpen, CheckCircle, EnvelopeSimple, GlobeHemisphereWest, Scales, Sparkle, UsersThree, VideoCamera, Buildings, FileText, Gavel, HandCoins, HeartBreak, MagnifyingGlass, MapPin, Scroll, SealCheck, Star, UserCheck, InstagramLogo, ClipboardText, XCircle, CaretDown, MinusCircle } from '@phosphor-icons/react'
 import type { Icon as PhIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
@@ -520,6 +520,8 @@ export default function Landing() {
         <div className="lx-nav-links">
           <a href="#equipo">Equipo</a>
           <a href="#abogados">Abogados</a>
+          <a href="#por-que">Por qué</a>
+          <a href="#preguntas">Preguntas</a>
           <a href="#para-abogados">Soy abogado</a>
           {launched
             ? <Link to="/entrar" className="lx-btn lx-btn-sm"><SignIn weight="fill" size={18} /> Iniciar sesión</Link>
@@ -652,6 +654,12 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* 6b. Comparación con las otras opciones */}
+      <CompareSection />
+
+      {/* 6c. Preguntas frecuentes */}
+      <FaqSection />
+
       {/* 7. Para abogados */}
       <section className="lx-split" id="para-abogados">
         <div className="lx-split-visual" data-reveal>
@@ -681,6 +689,83 @@ export default function Landing() {
         </nav>
       </footer>
     </div>
+  )
+}
+
+/* ---------- Comparación ---------- */
+type Mark = 'si' | 'no' | 'parcial'
+const compareCols = ['Next Legal', 'Recomendación de un conocido', 'App de un solo bufete', 'Portal de leyes']
+const compareRows: { label: string; marks: Mark[] }[] = [
+  { label: 'Colegiación verificada antes de elegir', marks: ['si', 'no', 'parcial', 'no'] },
+  { label: 'Precio visible antes de agendar', marks: ['si', 'no', 'si', 'no'] },
+  { label: 'Varios abogados para comparar', marks: ['si', 'no', 'no', 'no'] },
+  { label: 'Opiniones de otros clientes', marks: ['si', 'parcial', 'no', 'no'] },
+  { label: 'Avances del caso en el celular', marks: ['si', 'no', 'parcial', 'no'] },
+  { label: 'Atención en los 18 departamentos', marks: ['si', 'no', 'si', 'si'] },
+]
+const markText: Record<Mark, string> = { si: 'Sí', no: 'No', parcial: 'En parte' }
+function MarkIcon({ m }: { m: Mark }) {
+  if (m === 'si') return <CheckCircle weight="fill" size={22} className="lx-mk lx-mk-si" aria-label={markText.si} />
+  if (m === 'no') return <XCircle weight="fill" size={22} className="lx-mk lx-mk-no" aria-label={markText.no} />
+  return <MinusCircle weight="fill" size={22} className="lx-mk lx-mk-parcial" aria-label={markText.parcial} />
+}
+
+function CompareSection() {
+  return (
+    <section className="lx-section lx-paper" id="por-que">
+      <div className="lx-wrap">
+        <h2 className="lx-h2" data-reveal>Por qué Next Legal</h2>
+        <p className="lx-sub" data-reveal>Hoy casi todos buscan abogado por recomendación. Así se compara con las otras opciones.</p>
+        <div className="lx-compare" data-reveal role="table" aria-label="Comparación de Next Legal con otras opciones">
+          <div className="lx-compare-row lx-compare-head" role="row">
+            <span role="columnheader"><span className="lx-sr">Qué ofrece</span></span>
+            {compareCols.map((c, i) => <span key={c} role="columnheader" className={i === 0 ? 'is-us' : ''}>{c}</span>)}
+          </div>
+          {compareRows.map((r) => (
+            <div key={r.label} className="lx-compare-row" role="row">
+              <b role="rowheader">{r.label}</b>
+              {r.marks.map((m, i) => (
+                <span key={i} role="cell" className={i === 0 ? 'is-us' : ''} data-col={compareCols[i]}>
+                  <MarkIcon m={m} /><small>{markText[m]}</small>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p className="lx-compare-note">Comparación general con los servicios disponibles en Honduras a noviembre de 2026.</p>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+const faqs: { q: string; a: string }[] = [
+  { q: '¿Cómo sé que el abogado es real?', a: 'Antes de publicar un perfil revisamos su identidad y su inscripción en el Colegio de Abogados de Honduras. El número de colegiación aparece en su perfil.' },
+  { q: '¿Cuánto cuesta una consulta?', a: `Cada abogado publica su tarifa. Hay consultas desde ${formatLempiras(minPrice).replace('.00', '')}. Al agendar se suma un 10 % por el servicio, y usted ve el total antes de pagar.` },
+  { q: '¿Qué pasa si no puedo asistir?', a: 'Puede cancelar desde la app mientras la consulta no se haya realizado. Le devolvemos el pago completo.' },
+  { q: '¿Puedo consultar sin salir de casa?', a: 'Sí. Puede hablar con su abogado por videollamada desde cualquier departamento. Si prefiere en persona, hay sedes en Tegucigalpa y San Pedro Sula.' },
+  { q: '¿Quién ve lo que cuento sobre mi caso?', a: 'Solo usted y su abogado. Sus mensajes y documentos no se comparten con nadie más.' },
+  { q: '¿Cuánto recibe el abogado?', a: 'El abogado recibe completa la tarifa que publica. El 10 % del servicio lo paga el cliente al agendar.' },
+]
+
+function FaqSection() {
+  return (
+    <section className="lx-section" id="preguntas">
+      <div className="lx-wrap lx-faq-grid">
+        <div data-reveal>
+          <h2 className="lx-h2">Preguntas frecuentes</h2>
+          <p className="lx-sub">Lo que más nos preguntan antes de agendar.</p>
+        </div>
+        <div className="lx-faq" data-reveal>
+          {faqs.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary><span>{f.q}</span><CaretDown weight="bold" size={20} className="lx-faq-caret" /></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
