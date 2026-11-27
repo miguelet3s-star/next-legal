@@ -1635,3 +1635,129 @@ html { scroll-padding-top: 84px; }
   .lx-sc-hi { font-size: 20px; }
   .lx-sc-input { font-size: 15px; min-height: 72px; }
 }
+
+/* ================= Portada más loca (27-nov, 3) ================= */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.lx-story { perspective: 1200px; }
+/* Piso de cuadrícula en perspectiva que avanza */
+.lx-story-floor { position: absolute; left: -30%; right: -30%; bottom: -8%; height: 55%; overflow: hidden; transform: perspective(500px) rotateX(62deg); transform-origin: 50% 100%; mask-image: linear-gradient(to top, #000 10%, transparent 85%); pointer-events: none; }
+.lx-story-floor div { position: absolute; inset: -100% 0 0; background-image: linear-gradient(rgba(23,179,214,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(23,179,214,.55) 1px, transparent 1px); background-size: 46px 46px; animation: lx-floor 2.8s linear infinite; }
+@keyframes lx-floor { to { transform: translateY(46px); } }
+/* Anillos que se expanden en cada cambio de escena */
+.lx-story-ring { position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 2px solid rgba(23,179,214,.7); animation: lx-ring 2.4s cubic-bezier(.2,.7,.2,1) both; pointer-events: none; }
+.lx-story-ring.two { animation-delay: .45s; border-color: rgba(30,91,255,.6); }
+@keyframes lx-ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+/* Órbita inclinada en 3D: los íconos siempre miran de frente */
+.lx-orbit-wrap { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; pointer-events: none; }
+.lx-orbit { position: relative; inset: auto; margin: 0; transform-style: preserve-3d; animation: lx-orbit3d 60s linear infinite; }
+@keyframes lx-orbit3d { from { transform: rotateX(68deg) rotateZ(0deg); } to { transform: rotateX(68deg) rotateZ(360deg); } }
+.lx-orbit::before { border: 1.5px solid rgba(23,179,214,.35); box-shadow: 0 0 30px rgba(23,179,214,.25), inset 0 0 30px rgba(23,179,214,.15); }
+.lx-orbit li { transform-style: preserve-3d; }
+.lx-orbit li span { animation: lx-face 60s linear infinite; transform: rotateZ(calc(-1 * var(--a))) rotateX(-68deg); }
+@keyframes lx-face { from { transform: rotateZ(calc(-1 * var(--a))) rotateX(-68deg); } to { transform: rotateZ(calc(-1 * var(--a) - 360deg)) rotateX(-68deg); } }
+.lx-orbit li.on span { box-shadow: 0 0 0 8px rgba(23,179,214,.18), 0 0 40px rgba(23,179,214,.9); }
+/* Teléfono: borde holográfico que gira y se inclina con el mouse */
+.lx-phone { overflow: visible; isolation: isolate; animation: none; transform-style: preserve-3d; }
+.lx-phone.lx-tilt { transform: perspective(1000px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -10deg)); }
+.lx-phone > *:not(.lx-phone-holo) { position: relative; z-index: 1; }
+.lx-phone-notch { position: absolute !important; z-index: 3 !important; }
+.lx-phone-holo { position: absolute; inset: -14px; border-radius: 54px; z-index: -1; background: conic-gradient(from var(--ang), #1e5bff, #17b3d6, #7a5cff, #17b3d6, #1e5bff); filter: blur(14px); opacity: .85; animation: lx-holo 6s linear infinite; }
+@keyframes lx-holo { to { --ang: 360deg; } }
+.lx-phone-bar, .lx-phone-screen, .lx-phone-dots { background-clip: padding-box; }
+.lx-phone::after { content: ''; position: absolute; inset: 0; border-radius: 34px; background: #f4f6fb; z-index: 0; }
+/* Escenas que entran girando en 3D y una línea que escanea */
+.lx-phone-screen { perspective: 800px; position: relative; overflow: hidden; }
+.lx-sc { animation: lx-flip 1s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 50%; }
+@keyframes lx-flip { from { opacity: 0; transform: rotateY(-75deg) translateZ(-60px) scale(.9); } }
+.lx-scan { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(to bottom, transparent, rgba(23,179,214,.28), transparent); animation: lx-scanline 1.4s ease-out both; pointer-events: none; z-index: 2; }
+@keyframes lx-scanline { from { transform: translateY(-100px); } to { transform: translateY(520px); opacity: 0; } }
+/* Insignias como vidrio con borde de neón */
+.lx-float { background: rgba(10,22,51,.55); color: #fff; border: 1px solid rgba(23,179,214,.5); backdrop-filter: blur(10px); box-shadow: 0 0 24px rgba(23,179,214,.25); }
+.lx-float svg { color: var(--turq); }
+@media (max-width: 720px) {
+  .lx-phone.lx-tilt { transform: perspective(900px) rotateX(3deg) rotateY(-6deg); }
+  .lx-phone-holo { inset: -10px; border-radius: 46px; }
+  .lx-spot { display: none; }
+}
+@media (pointer: coarse) { .lx-spot { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lx-story-floor div, .lx-story-ring, .lx-orbit, .lx-orbit li span, .lx-phone-holo, .lx-sc, .lx-scan { animation: none; }
+}
+/* Teléfono: marco oscuro de nuevo; el brillo vive en un envoltorio aparte */
+.lx-phone { overflow: hidden !important; isolation: auto; transform: none !important; }
+.lx-phone::after { content: none !important; }
+.lx-phone > * { position: relative; }
+.lx-phone-wrap { position: relative; z-index: 2; transform-style: preserve-3d; }
+.lx-phone-wrap.lx-tilt { transform: perspective(1000px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -10deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.lx-phone-wrap .lx-phone-holo { position: absolute; inset: -12px; border-radius: 54px; z-index: -1; }
+.lx-float.f1 { left: -6%; top: 10%; }
+.lx-float.f3 { left: -2%; bottom: 10%; }
+@media (max-width: 720px) {
+  .lx-phone-wrap.lx-tilt { transform: perspective(900px) rotateX(3deg) rotateY(-6deg); }
+  .lx-phone-wrap .lx-phone-holo { inset: -8px; border-radius: 44px; }
+  .lx-float.f1 { left: 8px; top: 3%; } .lx-float.f3 { left: 8px; bottom: 3%; }
+}
+
+/* ================= Estilo futurista para todo el sitio (27-nov, 3) ================= */
+.lx { background: #060d26; }
+.lx-manifesto, #abogados, #por-que, .lx-team, #preguntas {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(900px 420px at 85% 0%, rgba(30,91,255,.22), transparent 70%),
+    radial-gradient(700px 380px at 0% 100%, rgba(23,179,214,.16), transparent 70%),
+    #060d26 !important;
+}
+/* Cuadrícula fina y un haz de luz que baja despacio */
+.lx-manifesto::before, #abogados::before, #por-que::before, .lx-team::before, #preguntas::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(143,216,234,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143,216,234,.07) 1px, transparent 1px);
+  background-size: 56px 56px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+.lx-manifesto::after, #abogados::after, #por-que::after, .lx-team::after, #preguntas::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(23,179,214,.10), transparent);
+  animation: lx-beam 9s linear infinite;
+}
+#abogados::after { animation-delay: -3s; } #por-que::after { animation-delay: -6s; } .lx-team::after { animation-delay: -2s; } #preguntas::after { animation-delay: -5s; }
+@keyframes lx-beam { from { transform: translateY(-160px); } to { transform: translateY(1400px); } }
+
+/* Textos claros sobre el fondo oscuro */
+.lx-manifesto .lx-h2, #abogados .lx-h2, #por-que .lx-h2, .lx-team .lx-h2, #preguntas .lx-h2,
+.lx-manifesto h2, #abogados h2, #por-que h2, .lx-team h2, #preguntas h2 { color: #fff; text-shadow: 0 0 40px rgba(30,91,255,.35); }
+.lx-manifesto .lx-sub, #abogados .lx-sub, #por-que .lx-sub, .lx-team .lx-sub, #preguntas .lx-sub, .lx-compare-note { color: #9fb0d4 !important; }
+.lx-manifesto .lx-kicker, .lx-team .lx-kicker { color: #8fd8ea !important; }
+
+/* Manifiesto */
+.lx-manifesto { padding: 96px 0 80px; }
+.lx-manifesto-text { color: #fff; font-size: clamp(40px, 6.4vw, 96px); max-width: 16ch; line-height: 1.02; }
+.lx-manifesto-text span.k { background: linear-gradient(90deg, #4d8bff, #3fd0ee, #9b7bff, #4d8bff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: lx-shine 6s linear infinite; filter: drop-shadow(0 0 22px rgba(63,208,238,.35)); }
+@keyframes lx-shine { to { background-position: 300% 0; } }
+.lx-manifesto-sub { margin-top: 22px; font-size: 20px; line-height: 1.5; color: #c5d2f0; max-width: 46ch; }
+.lx-stats > div { background: rgba(255,255,255,.04); border: 1px solid rgba(143,216,234,.18); backdrop-filter: blur(6px); position: relative; overflow: hidden; }
+.lx-stats > div::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--ang), transparent 70%, #3fd0ee, transparent 85%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: lx-holo 5s linear infinite; pointer-events: none; }
+.lx-stats dd { background: linear-gradient(90deg, #fff, #8fd8ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lx-stats dt { color: #9fb0d4; }
+
+/* Pasos como paneles de vidrio */
+#abogados .lx-steps-x > li > button { background: rgba(255,255,255,.04); border-color: rgba(143,216,234,.16); color: #fff; }
+#abogados .lx-steps-x > li > button p, #abogados .lx-steps-x > li > button li { color: #b7c4e2; }
+#abogados .lx-steps-x > li.on > button { background: linear-gradient(135deg, rgba(30,91,255,.55), rgba(23,179,214,.35)); border-color: rgba(63,208,238,.6); box-shadow: 0 0 40px rgba(30,91,255,.35); }
+#abogados .lx-steps-x .lx-step-n { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; }
+#abogados .lx-steps-x > li.on .lx-step-n { background: var(--turq); color: #06122e; }
+#abogados .lx-steps-x .lx-step-icon { color: #8fd8ea; }
+@media (max-width: 720px) { #abogados .lx-steps.lx-steps-x > li { background: transparent; padding: 0; } }
+
+/* Tarjetas claras con halo de neón */
+.lx-rail-item > .lx-pro, .lx-compare, .lx-member, .lx-faq details { box-shadow: 0 0 0 1px rgba(63,208,238,.25), 0 24px 60px -30px rgba(23,179,214,.55); }
+.lx-rail-item > .lx-pro:hover { box-shadow: 0 0 0 1px rgba(63,208,238,.7), 0 0 50px rgba(30,91,255,.45); }
+.lx-faq details[open] { box-shadow: 0 0 0 2px var(--turq), 0 0 40px rgba(23,179,214,.35); }
+.lx-rail-nav button { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(143,216,234,.3); }
+.lx-rail-nav button:hover { background: var(--turq); color: #06122e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-manifesto::after, #abogados::after, #por-que::after, .lx-team::after, #preguntas::after, .lx-manifesto-text span.k, .lx-stats > div::after { animation: none; }
+}
+/* Las tarjetas claras conservan el texto oscuro aunque la sección sea oscura */
+.lx-pro, .lx-member, .lx-compare, .lx-faq details, .lx-form-card { color: var(--ink); }
+.lx-member-does { display: block; -webkit-line-clamp: unset; overflow: visible; }
+@media (max-width: 720px) { .lx-float.f2 { display: none; } }

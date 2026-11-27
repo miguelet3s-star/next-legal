@@ -43,9 +43,9 @@ function TeamSection() {
         <p className="lx-kicker"><UsersThree weight="fill" size={18} /> Las personas detrás del proyecto</p>
         <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Conozca al equipo de Next Legal" /></h2>
         <p className="lx-sub" data-reveal>Estudiantes y profesionales hondureños que construimos esta plataforma para que encontrar un abogado deje de ser complicado.</p>
-        <ul className="lx-team-grid">
+        <ul className="lx-team-grid" data-reveal>
           {abogados.map((l, i) => (
-            <li key={l.id} className="lx-member lx-member-lawyer" data-reveal style={{ ['--d' as string]: i % 3 }}>
+            <li key={l.id} className="lx-member lx-member-lawyer" style={{ ['--d' as string]: i % 3 }}>
               <img className="lx-member-photo" src={l.photo} alt={l.name} loading="lazy" />
               <span className="lx-member-tag"><SealCheck weight="fill" size={14} /> Abogado</span>
               <h3>{l.name}</h3>
@@ -55,7 +55,7 @@ function TeamSection() {
             </li>
           ))}
           {equipo.map((m, i) => (
-            <li key={m.name} className="lx-member" data-reveal style={{ ['--d' as string]: i % 3 }}>
+            <li key={m.name} className="lx-member" style={{ ['--d' as string]: i % 3 }}>
               {m.photo
                 ? <img className="lx-member-photo" src={m.photo} alt={m.name} loading="lazy" />
                 : <span className="lx-member-photo lx-member-initials" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
@@ -435,18 +435,24 @@ function HeroStory() {
   const l = getLawyer(story.abogado)
   return (
     <div className="lx-story" aria-label="Así funciona Next Legal">
+      <div className="lx-story-floor" aria-hidden="true"><div /></div>
       <div className="lx-story-glow" aria-hidden="true" />
-      <ul className="lx-orbit" aria-hidden="true">
+      <span className="lx-story-ring" key={`r${h}-${scene}`} aria-hidden="true" />
+      <span className="lx-story-ring two" key={`q${h}-${scene}`} aria-hidden="true" />
+      <div className="lx-orbit-wrap" aria-hidden="true"><ul className="lx-orbit">
         {ORBITA.map((c, i) => { const I = categoryIcons[c]; return <li key={c} style={{ ['--a' as string]: `${(360 / ORBITA.length) * i}deg` }} className={c === cat && scene >= 1 ? 'on' : ''}><span><I weight="fill" size={26} /></span></li> })}
-      </ul>
+      </ul></div>
       <span className="lx-float f1" aria-hidden="true"><SealCheck weight="fill" size={18} /> Abogados verificados</span>
       <span className="lx-float f2" aria-hidden="true"><HandCoins weight="fill" size={18} /> Precio claro</span>
       <span className="lx-float f3" aria-hidden="true"><LockSimple weight="fill" size={18} /> Confidencial</span>
 
+      <div className="lx-phone-wrap lx-tilt">
+      <span className="lx-phone-holo" aria-hidden="true" />
       <div className="lx-phone">
         <div className="lx-phone-notch" />
         <div className="lx-phone-bar"><BrandLogo tone="dark" animated={false} className="lx-phone-logo" /><span className="lx-phone-step">{ESCENAS[scene]}</span></div>
         <div className="lx-phone-screen" key={`${h}-${scene}`}>
+          <span className="lx-scan" aria-hidden="true" />
           {scene === 0 && (
             <div className="lx-sc lx-sc-ask">
               <p className="lx-sc-hi">¿Cuál es su problema?</p>
@@ -496,13 +502,14 @@ function HeroStory() {
         </div>
         <div className="lx-phone-dots">{ESCENAS.map((x, i) => <i key={x} className={i === scene ? 'on' : i < scene ? 'past' : ''} />)}</div>
       </div>
+      </div>
     </div>
   )
 }
 
 /* ---------- El derecho al derecho ---------- */
-const MANIFIESTO = 'Usted tiene derecho a conocer sus derechos. Y a un abogado de confianza que le explique claro, le cobre justo y no le suelte la mano.'
-const CLAVE = new Set(['derecho', 'derechos.', 'confianza', 'claro,', 'justo'])
+const MANIFIESTO = 'Conocer sus derechos también es un derecho.'
+const CLAVE = new Set(['derechos', 'derecho.'])
 
 /** Número que sube desde cero cuando aparece en pantalla. */
 function CountUp({ to, prefix = '', suffix = '' }: { to: number; prefix?: string; suffix?: string }) {
@@ -557,6 +564,7 @@ function Manifesto() {
         <p className="lx-manifesto-text">
           {words.map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className={CLAVE.has(w.toLowerCase()) ? 'k' : undefined} style={{ ['--i' as string]: i }}>{w}</span></Fragment>)}
         </p>
+        <p className="lx-manifesto-sub" data-reveal>Por eso las guías de Next Legal son gratis y abiertas para todas las personas, con cuenta o sin ella.</p>
         <dl className="lx-stats">
           <div data-reveal style={{ ['--d' as string]: 0 }}><dt>departamentos con atención en línea</dt><dd><CountUp to={18} /></dd></div>
           <div data-reveal style={{ ['--d' as string]: 1 }}><dt>sedes para atenderle en persona</dt><dd><CountUp to={2} /></dd></div>
@@ -648,8 +656,8 @@ function ProRail() {
   }, [hold])
   return (
     <div className="lx-rail-wrap" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onTouchStart={() => setHold(true)}>
-      <div className="lx-pros lx-rail" ref={ref}>
-        {pros.map((l, i) => <div className="lx-rail-item" key={l.id} data-reveal style={{ ['--d' as string]: i }}><ProCard l={l} i={i} /></div>)}
+      <div className="lx-pros lx-rail" ref={ref} data-reveal>
+        {pros.map((l, i) => <div className="lx-rail-item" key={l.id}><ProCard l={l} i={i} /></div>)}
       </div>
       <div className="lx-rail-nav">
         <button type="button" onClick={() => step(-1)} aria-label="Abogado anterior"><ArrowRight weight="bold" size={22} style={{ transform: 'scaleX(-1)' }} /></button>
