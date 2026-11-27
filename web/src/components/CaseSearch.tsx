@@ -21,7 +21,6 @@ export function CaseSearch({ initial = '', onSearch, className = 'hero-search' }
   const [listening, setListening] = useState(false)
   const [canSpeak] = useState(() => typeof window !== 'undefined' && makeRec() !== null)
   const rec = useRef<Rec | null>(null)
-  useEffect(() => setQ(initial), [initial])
   useEffect(() => () => rec.current?.stop(), [])
 
   const submit = (e: FormEvent) => {

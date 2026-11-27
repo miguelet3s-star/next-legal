@@ -44,7 +44,7 @@ export default function Search() {
 
   return (
     <div className="page">
-      <CaseSearch initial={q} onSearch={search} className="hero-search search-box" />
+      <CaseSearch key={q} initial={q} onSearch={search} className="hero-search search-box" />
 
       {entendido?.cat && (
         <div className="understood" role="status">
