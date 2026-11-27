@@ -11,7 +11,7 @@ const marta: Session = { role: 'cliente', userId: 'marta-hernandez' }
 const andrea: Session = { role: 'abogado', userId: 'andrea-castillo' }
 const daniela: Session = { role: 'abogado', userId: 'daniela-funez' }
 
-const booking = { id: 'nueva', paymentId: 'pago-nuevo', clientId: 'juan-perez', lawyerId: 'andrea-castillo', date: '2026-11-18', time: '09:00', mode: 'En línea' as const, topic: ' Consulta ', price: 100_000, method: 'Visa terminada en 4242', today: REF }
+const booking = { id: 'nueva', paymentId: 'pago-nuevo', clientId: 'juan-perez', lawyerId: 'andrea-castillo', date: '2026-11-18', time: '09:00', mode: 'En línea' as const, topic: ' Me despidieron sin pagarme el aguinaldo ', price: 100_000, method: 'Visa terminada en 4242', today: REF }
 
 describe('lo que ve cada persona', () => {
   const db = seed(REF)
@@ -50,7 +50,7 @@ describe('agendar y cobrar', () => {
   it('crea la consulta por confirmar y el cobro con comisión del 10 %', () => {
     const db = bookConsultation(seed(REF), booking)
     const c = db.consultations.find((x) => x.id === 'nueva')!
-    expect(c).toMatchObject({ status: 'por-confirmar', price: 100_000, fee: 10_000, topic: 'Consulta' })
+    expect(c).toMatchObject({ status: 'por-confirmar', price: 100_000, fee: 10_000, topic: 'Me despidieron sin pagarme el aguinaldo' })
     expect(db.payments.find((p) => p.id === 'pago-nuevo')).toMatchObject({ kind: 'cobro', consultation: 100_000, fee: 10_000, total: 110_000 })
   })
 
@@ -201,5 +201,11 @@ describe('perfil del abogado', () => {
     expect(parseLempiras('0.07')).toBe(7)
     expect(parseLempiras('mil')).toBeNull()
     expect(parseLempiras('12.345')).toBeNull()
+  })
+
+  it('no agenda ni cobra sin un resumen del caso', () => {
+    const base = seed(REF)
+    expect(() => bookConsultation(base, { ...booking, topic: 'ayuda' })).toThrow('Cuente su caso')
+    expect(() => bookConsultation(base, { ...booking, topic: '' })).toThrow()
   })
 })

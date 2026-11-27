@@ -1,4 +1,4 @@
-import { Briefcase, CalendarBlank, ClipboardText, CreditCard, LockSimple, UserCircle, VideoCamera } from '@phosphor-icons/react'
+import { BookOpenText, Briefcase, CalendarBlank, CheckCircle, ClipboardText, CreditCard, LockSimple, SealCheck, ShieldCheck, UserCircle, VideoCamera, Warning } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getLawyer } from '../data/mock'
@@ -11,6 +11,8 @@ import { effectiveSettings } from '../lib/lawyers'
 import { bookingTotal, formatLempiras } from '../lib/money'
 import { getDb, update } from '../lib/store'
 import { asset } from '../lib/asset'
+import { METAS } from '../data/derechos'
+import { ATIENDE, entender } from '../lib/indexador'
 
 const steps = [
   { label: 'Su caso', icon: Briefcase },
@@ -19,6 +21,9 @@ const steps = [
   { label: 'Pago', icon: CreditCard },
 ]
 const CARD = 'Visa terminada en 4242'
+const DESDE = ['Esta semana', 'Este mes', 'Hace unos meses', 'Hace más de un año']
+const PAPELES = ['Contrato', 'Recibos o comprobantes', 'Mensajes o audios', 'Documentos de identidad', 'Ninguno por ahora']
+const MIN_RELATO = 20
 
 export default function Booking() {
   const { id = '' } = useParams()
@@ -29,7 +34,10 @@ export default function Booking() {
   const preDay = params.get('dia'), preSlot = params.get('hora')
   const [step, setStep] = useState(0)
   const [mode, setMode] = useState<Mode | null>(null)
-  const [topic, setTopic] = useState('')
+  const [relato, setRelato] = useState('')
+  const [desde, setDesde] = useState<string | null>(null)
+  const [meta, setMeta] = useState<string | null>(null)
+  const [papeles, setPapeles] = useState<string[]>([])
   const [day, setDay] = useState<string | null>(preDay)
   const [slot, setSlot] = useState<string | null>(preSlot)
   const [error, setError] = useState('')
@@ -48,12 +56,21 @@ export default function Booking() {
   const theSlot = slot && slots.includes(slot) ? slot : null
   const morning = slots.filter((x) => x < '12:00'), afternoon = slots.filter((x) => x >= '12:00')
   const { consultation, fee, total } = bookingTotal(s.price, PLATFORM_FEE_BPS)
+  // Sin resumen del caso no se agenda ni se paga: así el abogado llega preparado y la persona sabe qué está pidiendo.
+  const relatoOk = relato.trim().length >= MIN_RELATO
+  const resumenOk = relatoOk && !!desde && !!meta
+  const falta = !relatoOk ? 'Cuente qué pasó (al menos una o dos frases).' : !desde ? 'Diga desde cuándo pasa.' : !meta ? 'Elija qué quiere lograr.' : ''
+  const topic = `Qué pasó: ${relato.trim()}\nDesde: ${desde ?? ''}\nQuiere: ${meta ?? ''}\nTiene: ${papeles.length ? papeles.join(', ') : 'Ninguno por ahora'}`
+  const parece = relatoOk ? entender(relato).cat : null
+  const otroTema = parece && (ATIENDE[parece] ?? parece) !== lawyer.category ? parece : null
+  const togglePapel = (p: string) => setPapeles((xs) => p === 'Ninguno por ahora' ? (xs.includes(p) ? [] : [p]) : xs.includes(p) ? xs.filter((x) => x !== p) : [...xs.filter((x) => x !== 'Ninguno por ahora'), p])
 
   if (!s.acceptsNew || days.length === 0) {
     return <EmptyState icon={CalendarBlank} title="Agenda llena por ahora" text={`${lawyer.name} no tiene horas disponibles. Puede elegir otro abogado del mismo tema.`}><Link to={`/buscar?cat=${lawyer.category}`} className="btn btn-primary">Ver otros abogados</Link></EmptyState>
   }
 
   const pay = () => {
+    if (!resumenOk) { setStep(0); return }
     if (!theSlot) return
     try {
       update((d) => bookConsultation(d, { ...ids, clientId: me.userId, lawyerId: lawyer.id, date: theDay, time: theSlot, mode: theMode, topic, price: s.price, method: CARD, today: ref }))
@@ -79,7 +96,7 @@ export default function Booking() {
     )
   }
 
-  const canGo = (i: number) => i <= step || i === 1 || !!theSlot
+  const canGo = (i: number) => i <= step || (resumenOk && (i === 1 || !!theSlot))
 
   return (
     <div className="page booking">
@@ -105,12 +122,44 @@ export default function Booking() {
               </label>
             ))}
           </div>
+          <div className="safe-box">
+            <p className="with-ic"><ShieldCheck size={22} weight="fill" /> <b>Usted está protegido</b></p>
+            <ul>
+              <li><SealCheck size={18} weight="fill" /> Abogado verificado: colegiación N.º {lawyer.bar}</li>
+              <li><LockSimple size={18} weight="fill" /> Lo que cuente solo lo verá su abogado</li>
+              <li><CheckCircle size={18} weight="fill" /> Precio fijo: {formatLempiras(total)}, sin cobros sorpresa</li>
+              <li><CheckCircle size={18} weight="fill" /> Si cancela antes de la consulta, le devolvemos todo</li>
+            </ul>
+          </div>
+
+          <h2>Cuéntele su caso al abogado</h2>
+          <p className="muted">Es obligatorio para agendar. Así su abogado llega preparado y usted aprovecha su consulta.</p>
           <label className="form-field">
-            <span>Cuente su caso en pocas palabras</span>
-            <textarea className="field" rows={3} maxLength={400} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Por ejemplo: me despidieron hace un mes y no me han pagado." />
-            <small className="muted">Así su abogado llega preparado a la consulta.</small>
+            <span>1. ¿Qué pasó?</span>
+            <textarea className="field" rows={4} maxLength={600} value={relato} onChange={(e) => setRelato(e.target.value)} placeholder="Escríbalo como se lo contaría a un amigo. Por ejemplo: me despidieron hace un mes y no me pagaron el aguinaldo." />
+            <small className={relatoOk ? 'ok-text' : 'muted'}>{relatoOk ? 'Listo' : `Escriba un poco más (${Math.max(0, MIN_RELATO - relato.trim().length)} letras más)`}</small>
           </label>
-          <button className="btn btn-primary btn-block" onClick={() => setStep(1)}>Continuar</button>
+          {otroTema && (
+            <div className="notice-box warn with-ic">
+              <Warning size={22} weight="fill" />
+              <span>Su caso parece de <b>{categoryName(otroTema)}</b> y {lawyer.name} atiende {categoryName(lawyer.category)}. <Link to={`/buscar?cat=${otroTema}`}>Ver abogados de ese tema</Link> o siga si está seguro.</span>
+            </div>
+          )}
+          <fieldset className="form-field chips-field">
+            <legend>2. ¿Desde cuándo?</legend>
+            <div className="pill-row">{DESDE.map((x) => <button key={x} type="button" className={`pill ${desde === x ? 'active' : ''}`} aria-pressed={desde === x} onClick={() => setDesde(x)}>{x}</button>)}</div>
+          </fieldset>
+          <fieldset className="form-field chips-field">
+            <legend>3. ¿Qué quiere lograr?</legend>
+            <div className="pill-row">{[...METAS[lawyer.category], 'Otra cosa'].map((x) => <button key={x} type="button" className={`pill ${meta === x ? 'active' : ''}`} aria-pressed={meta === x} onClick={() => setMeta(x)}>{x}</button>)}</div>
+          </fieldset>
+          <fieldset className="form-field chips-field">
+            <legend>4. ¿Qué papeles tiene? <small className="muted">(opcional)</small></legend>
+            <div className="pill-row">{PAPELES.map((x) => <button key={x} type="button" className={`pill ${papeles.includes(x) ? 'active' : ''}`} aria-pressed={papeles.includes(x)} onClick={() => togglePapel(x)}>{x}</button>)}</div>
+          </fieldset>
+          <Link to={`/derechos/${lawyer.category}`} className="rights-link"><BookOpenText size={20} weight="fill" /> Antes de su consulta: lea sus derechos en {categoryName(lawyer.category).replace('Derecho de ', '').replace('Derecho ', '').toLowerCase()}</Link>
+          {!resumenOk && <p className="muted small center">{falta}</p>}
+          <button className="btn btn-primary btn-block" disabled={!resumenOk} onClick={() => setStep(1)}>Continuar</button>
         </section>
       )}
 
@@ -152,13 +201,18 @@ export default function Booking() {
             </dl>
           </section>
           <section className="panel">
+            <h2>Lo que recibirá su abogado</h2>
+            <p className="case-brief">{topic}</p>
+            <p className="muted small with-ic"><LockSimple size={14} weight="fill" /> Solo {lawyer.name} lo verá. <button type="button" className="link-btn" onClick={() => setStep(0)}>Cambiar</button></p>
+          </section>
+          <section className="panel">
             <h2>Lo que va a pagar</h2>
             <div className="row"><span>Consulta de 60 minutos</span><span>{formatLempiras(consultation)}</span></div>
             <div className="row"><span>Servicio de Next Legal</span><span>{formatLempiras(fee)}</span></div>
             <div className="row total"><span>Total</span><span>{formatLempiras(total)}</span></div>
             <p className="muted small">Si la consulta se cancela antes de realizarse, se le devuelve el total.</p>
           </section>
-          {step === 2 && <button className="btn btn-primary btn-block btn-lg" onClick={() => setStep(3)}>Ir a pagar</button>}
+          {step === 2 && <button className="btn btn-primary btn-block btn-lg" disabled={!resumenOk} onClick={() => setStep(3)}>Ir a pagar</button>}
           {step === 3 && (
             <section className="panel">
               <h2>Forma de pago</h2>
@@ -168,7 +222,7 @@ export default function Booking() {
                   <span className="visa">VISA</span> <span>terminada en 4242</span>
                 </label>
               </div>
-              <button className="btn btn-primary btn-block btn-lg" onClick={pay}>Pagar {formatLempiras(total)}</button>
+              <button className="btn btn-primary btn-block btn-lg" disabled={!resumenOk} onClick={pay}>Pagar {formatLempiras(total)}</button>
               <p className="muted small center with-ic"><LockSimple size={14} weight="fill" /> Pago protegido</p>
             </section>
           )}

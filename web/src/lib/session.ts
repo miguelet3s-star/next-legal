@@ -27,7 +27,7 @@ export function demoRoleFor(email: string, pass: string): Role | null {
 
 export const HOME: Record<Role, string> = { cliente: '/inicio', abogado: '/despacho' }
 
-const CLIENT_PREFIXES = ['/inicio', '/buscar', '/abogado', '/agendar', '/casos', '/consultas', '/documentos', '/pagos', '/mensajes', '/perfil', '/configuracion']
+const CLIENT_PREFIXES = ['/inicio', '/buscar', '/abogado', '/agendar', '/casos', '/consultas', '/documentos', '/pagos', '/mensajes', '/perfil', '/configuracion', '/derechos']
 
 function under(pathname: string, prefix: string) {
   return pathname === prefix || pathname.startsWith(prefix + '/')

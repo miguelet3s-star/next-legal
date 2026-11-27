@@ -8,6 +8,7 @@ import { CaseDetail, CaseList } from './pages/Cases'
 import Consultas from './pages/Consultas'
 import CorreoPreview from './pages/CorreoPreview'
 import Espera from './pages/Espera'
+import Derechos, { DerechoGuia } from './pages/Derechos'
 import Documentos from './pages/Documentos'
 import Home from './pages/Home'
 import KioskLeads from './pages/KioskLeads'
@@ -85,6 +86,8 @@ export default function App() {
           <Route path="/pagos" element={<Pagos />} />
           <Route path="/mensajes" element={<Chat />} />
           <Route path="/perfil" element={<Perfil />} />
+          <Route path="/derechos" element={<Derechos />} />
+          <Route path="/derechos/:id" element={<DerechoGuia />} />
           <Route path="/configuracion" element={<Navigate to="/perfil" replace />} />
         </Route>
 

@@ -52,6 +52,7 @@ export default function Search() {
           <div>
             <p>Su caso es de <b>{categoryName(entendido.cat)}</b></p>
             {entendido.temas.length > 0 && <small>Entendimos: {entendido.temas.join(' · ')}{entendido.ciudad ? ` · ${entendido.ciudad}` : ''}</small>}
+            <small><Link to={`/derechos/${entendido.cat}`} className="link-btn">Lea sus derechos sobre este tema</Link></small>
             {entendido.otra && <small>También puede ser: <button type="button" className="link-btn" onClick={() => setParams({ cat: entendido.otra! })}>{categoryName(entendido.otra)}</button></small>}
           </div>
         </div>

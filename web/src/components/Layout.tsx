@@ -1,4 +1,4 @@
-import { Bell, CalendarBlank, CalendarCheck, ChatCircleText, CreditCard, FileText, FolderOpen, House, MagnifyingGlass, Money, SealCheck, SignOut, SunHorizon, UserCircle, UserFocus, UsersThree } from '@phosphor-icons/react'
+import { Bell, BookOpenText, CalendarBlank, CalendarCheck, ChatCircleText, CreditCard, FileText, FolderOpen, House, MagnifyingGlass, Money, SealCheck, SignOut, SunHorizon, UserCircle, UserFocus, UsersThree } from '@phosphor-icons/react'
 import type { Icon as PhIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -27,6 +27,7 @@ const NAV: Record<Role, { side: NavItem[]; bottom: NavItem[] }> = {
       { to: '/documentos', label: 'Documentos', icon: FileText },
       { to: '/pagos', label: 'Pagos', icon: CreditCard },
       { to: '/mensajes', label: 'Mensajes', icon: ChatCircleText },
+      { to: '/derechos', label: 'Sus derechos', icon: BookOpenText },
       { to: '/perfil', label: 'Mi perfil', icon: UserCircle },
     ],
     bottom: [

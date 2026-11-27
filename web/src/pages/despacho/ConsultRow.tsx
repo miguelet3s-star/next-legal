@@ -45,7 +45,7 @@ export function ConsultRow({ c, showDate = true, showTime = true, onAccepted }: 
           <span className="with-person"><Avatar name={client.name} size={36} /><span><b>{client.name}</b><small className="muted with-ic">{c.mode === 'En línea' ? <VideoCamera size={15} weight="fill" /> : <MapPin size={15} weight="fill" />} {c.mode} · {formatLempiras(c.price)}</small></span></span>
           <ConsultChip status={c.status} />
         </div>
-        {c.topic && <p className="consult-topic">{c.topic}</p>}
+        {c.topic && <p className="consult-topic case-brief">{c.topic}</p>}
 
         {opening ? (
           <form className="inline-form" onSubmit={open}>

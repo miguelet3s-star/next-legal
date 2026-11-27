@@ -193,14 +193,18 @@ export interface BookingInput {
   today: IsoDate
 }
 
-/** Agenda y cobra una consulta. Repetir la misma operación (mismo id) no la duplica. */
+/** Resumen mínimo del caso para poder agendar y pagar (el abogado debe saber de qué trata). */
+export const MIN_TOPIC = 20
+
+/** Agenda y cobra una consulta. Repetir la misma operación (mismo id) no la duplica. Sin resumen del caso no se cobra. */
 export function bookConsultation(db: Db, b: BookingInput): Db {
   if (db.consultations.some((c) => c.id === b.id)) return db
+  if (b.topic.trim().length < MIN_TOPIC) throw new Error('Cuente su caso al abogado antes de pagar.')
   const slotTaken = db.consultations.some((c) => c.lawyerId === b.lawyerId && c.date === b.date && c.time === b.time && BUSY.includes(c.status))
   if (slotTaken) throw new Error('Esa hora ya está ocupada. Elija otra.')
   if (!Number.isInteger(b.price) || b.price <= 0) throw new Error('Precio inválido')
   const fee = platformFee(b.price, PLATFORM_FEE_BPS)
-  const consultation: Consultation = { id: b.id, clientId: b.clientId, lawyerId: b.lawyerId, date: b.date, time: b.time, mode: b.mode, topic: b.topic.trim().slice(0, 400), status: 'por-confirmar', price: b.price, fee }
+  const consultation: Consultation = { id: b.id, clientId: b.clientId, lawyerId: b.lawyerId, date: b.date, time: b.time, mode: b.mode, topic: b.topic.trim().slice(0, 900), status: 'por-confirmar', price: b.price, fee }
   const payment: Payment = { id: b.paymentId, consultationId: b.id, clientId: b.clientId, lawyerId: b.lawyerId, kind: 'cobro', consultation: b.price, fee, total: b.price + fee, date: b.today, method: b.method }
   return { ...db, consultations: [...db.consultations, consultation], payments: [...db.payments, payment] }
 }
