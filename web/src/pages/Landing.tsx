@@ -523,7 +523,7 @@ function Manifesto() {
     const paint = () => {
       raf = 0
       const r = el.getBoundingClientRect()
-      const p = (innerHeight * 0.85 - r.top) / (r.height * 0.75)
+      const p = (innerHeight * 0.9 - r.top) / (r.height * 1.25)
       el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3))
     }
     const on = () => { if (!raf) raf = requestAnimationFrame(paint) }
@@ -629,7 +629,7 @@ function BigBand() {
     window.addEventListener('scroll', on, { passive: true })
     return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
   }, [])
-  const row = (k: string) => [...BAND, ...BAND].map((w, i) => <span key={`${k}${i}`} className={i % 2 ? 'o' : ''}>{w}<Sparkle weight="fill" /></span>)
+  const row = (k: string) => [...BAND, ...BAND].map((w, i) => <span key={`${k}${i}`} className={`c${i % 3}`}>{w}<Sparkle weight="fill" /></span>)
   return (
     <div className="lx-band" ref={ref} aria-hidden="true">
       <div className="lx-band-row">{row('a')}</div>
@@ -645,20 +645,20 @@ function ProRail() {
   const step = (dir: number) => {
     const el = ref.current
     if (!el) return
-    const card = el.querySelector<HTMLElement>('.lx-pro')
+    const card = el.querySelector<HTMLElement>('.lx-rail-item')
     const w = (card?.offsetWidth ?? 400) + 24
     const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8
     el.scrollTo({ left: dir > 0 && end ? 0 : el.scrollLeft + dir * w, behavior: reduceMotion() ? 'auto' : 'smooth' })
   }
   useEffect(() => {
     if (hold || reduceMotion()) return
-    const t = setInterval(() => step(1), 4500)
+    const t = setInterval(() => step(1), 7000)
     return () => clearInterval(t)
   }, [hold])
   return (
     <div className="lx-rail-wrap" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onTouchStart={() => setHold(true)}>
       <div className="lx-pros lx-rail" ref={ref}>
-        {pros.map((l, i) => <ProCard key={l.id} l={l} i={i} />)}
+        {pros.map((l, i) => <div className="lx-rail-item" key={l.id} data-reveal style={{ ['--d' as string]: i }}><ProCard l={l} i={i} /></div>)}
       </div>
       <div className="lx-rail-nav">
         <button type="button" onClick={() => step(-1)} aria-label="Abogado anterior"><ArrowRight weight="bold" size={22} style={{ transform: 'scaleX(-1)' }} /></button>
@@ -707,8 +707,8 @@ function CompareSection() {
             <span role="columnheader"><span className="lx-sr">Qué ofrece</span></span>
             {compareCols.map((c, i) => <span key={c} role="columnheader" className={i === 0 ? 'is-us' : ''}>{c}</span>)}
           </div>
-          {compareRows.map((r) => (
-            <div key={r.label} className="lx-compare-row" role="row">
+          {compareRows.map((r, ri) => (
+            <div key={r.label} className="lx-compare-row" role="row" data-reveal="row" style={{ ['--d' as string]: ri }}>
               <b role="rowheader">{r.label}</b>
               {r.marks.map((m, i) => (
                 <span key={i} role="cell" className={i === 0 ? 'is-us' : ''} data-col={compareCols[i]}>
@@ -744,7 +744,7 @@ function FaqSection() {
         </div>
         <div className="lx-faq" data-reveal>
           {faqs.map((f) => (
-            <details key={f.q}>
+            <details key={f.q} data-reveal style={{ ['--d' as string]: faqs.indexOf(f) }}>
               <summary><span>{f.q}</span><CaretDown weight="bold" size={20} className="lx-faq-caret" /></summary>
               <p>{f.a}</p>
             </details>

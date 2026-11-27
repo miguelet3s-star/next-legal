@@ -1460,3 +1460,60 @@ html { scroll-padding-top: 84px; }
   .lx-compare .lx-compare-head > span { font-size: 11.5px; padding: 12px 4px !important; }
   .lx-compare .lx-compare-head > span.is-us { background: var(--ink) !important; color: #fff !important; }
 }
+
+/* ================= Ritmo más pausado y más movimiento (27-nov, 2) ================= */
+/* Todo entra más lento */
+.lx [data-reveal] { transition-duration: 1.3s; transition-delay: calc(var(--d, 0) * 140ms); }
+.lx-wsplit .w > i { transition-duration: 1.5s; transition-delay: calc(var(--i, 0) * 120ms + .1s); }
+.lx-marquee-track { animation-duration: 60s; }
+
+/* Banda gigante: letras rellenas (sin contorno), en tres tonos, y se mueve menos */
+.lx-band-row span.o, .lx-band-row.rev span.o { -webkit-text-stroke: 0; color: inherit; }
+.lx-band-row span.c0 { color: var(--ink); }
+.lx-band-row span.c1 { color: var(--blue); }
+.lx-band-row span.c2 { background: linear-gradient(90deg, var(--blue), var(--turq)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lx-band-row.rev span.c0 { color: var(--blue); }
+.lx-band-row.rev span.c1 { color: var(--ink); }
+.lx-band-row { transform: translate3d(calc(var(--p) * -18%), 0, 0); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.lx-band-row.rev { transform: translate3d(calc(-18% + var(--p) * 18%), 0, 0); }
+
+/* Carril de abogados: cada ficha entra de lado, una tras otra */
+.lx-rail > .lx-rail-item { flex: 0 0 min(600px, 86%); scroll-snap-align: start; display: flex; }
+.lx-rail-item > .lx-pro { flex: 1; }
+.lx .lx-rail-item[data-reveal] { transform: translateX(80px) rotate(2deg); }
+.lx .lx-rail-item[data-reveal].is-in { transform: none; }
+
+/* Tabla: filas que entran desde la izquierda y marcas que "saltan" */
+.lx .lx-compare-row[data-reveal="row"] { transform: translateX(-40px); }
+.lx .lx-compare-row[data-reveal="row"].is-in { transform: none; }
+.lx-compare-row .lx-mk { transform: scale(0); transition: transform .6s cubic-bezier(.3,1.7,.5,1); transition-delay: calc(var(--d, 0) * 140ms + .5s); }
+.lx-compare-row.is-in .lx-mk { transform: scale(1); }
+
+/* Preguntas: entran escalonadas desde la derecha */
+.lx .lx-faq details[data-reveal] { transform: translateX(50px); }
+.lx .lx-faq details[data-reveal].is-in { transform: none; }
+
+/* Equipo: fotos que flotan suave */
+.lx-member-photo { animation: lx-bob 6s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1.2s); }
+@keyframes lx-bob { 50% { transform: translateY(-6px); } }
+
+/* Botones principales con un brillo que pasa cada tanto */
+.lx-btn { position: relative; overflow: hidden; }
+.lx-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg) translateX(0); animation: lx-sheen 5s ease-in-out infinite; pointer-events: none; }
+@keyframes lx-sheen { 0%, 70% { transform: skewX(-20deg) translateX(0); } 100% { transform: skewX(-20deg) translateX(420%); } }
+
+/* Pasos: el número late en el paso activo */
+.lx-steps-x > li.on .lx-step-n { animation: lx-beat 2.4s ease-in-out infinite; }
+@keyframes lx-beat { 50% { transform: scale(1.12); } }
+
+/* Logos de instituciones: se encienden al pasar */
+.lx-ally img { opacity: .7; transition: opacity .3s, transform .3s; }
+.lx-ally:hover img { opacity: 1; transform: scale(1.08); }
+
+@media (max-width: 720px) {
+  .lx-rail > .lx-rail-item { flex-basis: 88%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-member-photo, .lx-btn::after, .lx-steps-x > li.on .lx-step-n { animation: none; }
+  .lx-compare-row .lx-mk { transform: none; }
+}
