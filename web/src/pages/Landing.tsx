@@ -769,7 +769,7 @@ function RightsSection() {
                   <li key={d.t} style={{ ['--d' as string]: i }}><CheckCircle weight="fill" size={22} /><div><b>{d.t}</b><small>{d.d}</small></div></li>
                 ))}
               </ul>
-              <Link to={`/derechos/${g.id}${touched && typed ? `?q=${encodeURIComponent(typed)}` : ''}`} className="lx-reader-go">Leer todo sobre {g.titulo.replace('Sus derechos ', '').replace('Sus ', '')} <ArrowRight weight="bold" size={18} /></Link>
+              <Link to={`/derechos/${g.id}${touched && typed ? `?q=${encodeURIComponent(typed)}` : ''}`} className="lx-reader-go">Leer la guía completa <ArrowRight weight="bold" size={18} /></Link>
             </div>
           ) : (
             <div className="lx-reader-card lx-reader-empty" key="vacio">
