@@ -1,4 +1,4 @@
-import { ArrowRight, House, SignIn, Bank, Briefcase, CalendarCheck, ChatCircleText, FolderOpen, CheckCircle, EnvelopeSimple, Scales, Sparkle, UsersThree, MagnifyingGlass, MapPin, Scroll, SealCheck, Star, UserCheck, InstagramLogo, ClipboardText, XCircle, CaretDown, MinusCircle } from '@phosphor-icons/react'
+import { HandCoins, LockSimple, ArrowRight, House, SignIn, Briefcase, CalendarCheck, ChatCircleText, FolderOpen, CheckCircle, EnvelopeSimple, Scales, Sparkle, UsersThree, MagnifyingGlass, MapPin, SealCheck, Star, UserCheck, InstagramLogo, ClipboardText, XCircle, CaretDown, MinusCircle } from '@phosphor-icons/react'
 import type { Icon as PhIcon } from '@phosphor-icons/react'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
@@ -11,7 +11,7 @@ import type { Lawyer } from '../data/mock'
 import { getLawyer } from '../data/mock'
 import { ABOGADOS_EQUIPO, ENLACES, equipo } from '../data/equipo'
 import { formatLempiras } from '../lib/money'
-import { Avatar, categoryIcons, categoryName } from '../components/ui'
+import { categoryIcons, categoryName } from '../components/ui'
 import { BrandLogo } from '../components/BrandLogo'
 import { LiveLines } from '../components/LiveLines'
 import type { LeadErrors, LeadRole } from '../lib/leads'
@@ -29,84 +29,8 @@ function Seal({ stamped }: { stamped: boolean }) {
   return <img className={`lx-seal ${stamped ? 'is-stamped' : ''}`} src={asset('/img/sello.svg')} alt="Sello Next Legal" />
 }
 
-/* ---------- Expediente de verificación (el momento principal) ---------- */
-const featured = [...ABOGADOS_EQUIPO, 'andrea-castillo', 'roberto-zelaya', 'valeria-paz', 'daniel-rivera'].map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
 
-function checksFor(l: Lawyer) {
-  return [
-    { icon: Bank, label: 'Miembro del Colegio de Abogados', detail: `Inscripción N.º ${l.bar}` },
-    { icon: Briefcase, label: `${l.years} años de experiencia`, detail: `${l.specialties[0]} y ${l.specialties[1].toLowerCase()}` },
-    { icon: Scroll, label: `${l.casesSolved} casos resueltos`, detail: 'Procesos documentados paso a paso' },
-    { icon: Star, label: `Calificación de ${l.rating.toFixed(1)} de 5`, detail: `${l.reviews} clientes la recomiendan` },
-  ]
-}
 
-/** Retrato y perfil de la portada: recorre los abogados destacados uno por uno. */
-function HeroVisual() {
-  const still = reduceMotion()
-  const [idx, setIdx] = useState(0)
-  const [stage, setStage] = useState(still ? 5 : 0) // 0..4 marcas, 5 = sellado
-  useEffect(() => {
-    if (still) return
-    const delay = stage === 0 ? 800 : stage < 4 ? 550 : stage === 4 ? 650 : 3800
-    const t = setTimeout(() => {
-      if (stage < 5) setStage(stage + 1)
-      else { setIdx((i) => (i + 1) % featured.length); setStage(0) }
-    }, delay)
-    return () => clearTimeout(t)
-  }, [stage, still])
-  const jump = (i: number) => { setIdx(i); setStage(still ? 5 : 0) }
-  const l = featured[idx]
-  return (
-    <div className="lx-hero-visual">
-      <div className="lx-arch">
-        <svg className="lx-arch-swoosh" viewBox="0 0 400 120" aria-hidden="true"><path d="M10 110 C 120 10, 290 -5, 395 40 C 290 18, 130 30, 10 110 Z" /></svg>
-        {featured.map((f, i) => (
-          <img key={f.id} className={`lx-hero-person ${f.portrait ? '' : 'face'} ${i === idx ? 'on' : ''}`} src={f.portrait ?? f.photo} alt={i === idx ? `${f.name}, ${categoryName(f.category)}` : ''} aria-hidden={i !== idx} />
-        ))}
-      </div>
-      <Dossier lawyer={l} stage={stage} />
-      <div className="lx-hero-dots" role="tablist" aria-label="Abogados destacados">
-        {featured.map((f, i) => <button key={f.id} type="button" role="tab" aria-selected={i === idx} aria-label={f.name} className={i === idx ? 'on' : ''} onClick={() => jump(i)} />)}
-      </div>
-    </div>
-  )
-}
-
-function Dossier({ lawyer, stage }: { lawyer: Lawyer; stage: number }) {
-  const checks = checksFor(lawyer)
-  return (
-    <Link to={`/abogado/${lawyer.id}`} className="lx-dossier" aria-label={`Ver el perfil de ${lawyer.name}`}>
-      <div className="lx-dossier-tab">Perfil profesional</div>
-      <div className="lx-dossier-paper" key={lawyer.id}>
-        <header className="lx-dossier-head">
-          <Avatar name={lawyer.name} photo={lawyer.photo} size={68} />
-          <div>
-            <h3>{lawyer.name}</h3>
-            <p>{categoryName(lawyer.category)}</p>
-            <p className="lx-muted"><MapPin size={14} /> {lawyer.city}</p>
-          </div>
-        </header>
-        <ol className="lx-checks">
-          {checks.map((c, i) => (
-            <li key={c.label} className={stage > i ? 'is-done' : ''}>
-              <span className="lx-check-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-              <div>
-                <b>{c.label}</b>
-                <small>{c.detail}</small>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <footer className="lx-dossier-foot">
-          <div className="lx-dossier-price"><small>Consulta de 1 hora</small><b>{formatLempiras(lawyer.consultationPrice).replace('.00', '')}</b></div>
-          <span className="lx-link">Ver perfil</span>
-        </footer>
-        <Seal stamped={stage >= 5} />
-      </div>
-    </Link>
-  )
-}
 
 
 
@@ -324,7 +248,7 @@ export default function Landing() {
             <HeroLive launched={launched} />
             <TeamStrip />
           </div>
-          <HeroVisual />
+          <HeroStory />
         </div>
       </section>
 
@@ -347,8 +271,6 @@ export default function Landing() {
       <Manifesto />
 
       <RightsSection />
-
-      <BigBand />
 
       {/* 4. Abogados */}
       <section className="lx-section" id="abogados">
@@ -482,6 +404,102 @@ function RightsSection() {
   )
 }
 
+/* ---------- Portada animada: el servicio contado en un teléfono ---------- */
+const HISTORIAS: { q: string; abogado: string }[] = [
+  { q: 'me despidieron sin aguinaldo', abogado: 'andrea-castillo' },
+  { q: 'el papá del niño no da pensión', abogado: 'valeria-paz' },
+  { q: 'me quieren quitar el terreno', abogado: 'daniel-rivera' },
+]
+const ESCENAS = ['Cuéntenos', 'Entendemos', 'Su abogado', 'Agendado', 'Su caso'] as const
+const ORBITA = ['laboral', 'familia', 'penal', 'civil', 'inmuebles', 'tramites', 'mercantil'] as const
+
+function HeroStory() {
+  const still = reduceMotion()
+  const [h, setH] = useState(0)        // historia
+  const [scene, setScene] = useState(still ? 2 : 0)
+  const [typed, setTyped] = useState(still ? HISTORIAS[0].q : '')
+  const story = HISTORIAS[h]
+  useEffect(() => {
+    if (still) return
+    let t = 0
+    if (scene === 0) {
+      if (typed.length < story.q.length) t = window.setTimeout(() => setTyped(story.q.slice(0, typed.length + 1)), 90 + Math.random() * 60)
+      else t = window.setTimeout(() => setScene(1), 1400)
+    } else if (scene < ESCENAS.length - 1) t = window.setTimeout(() => setScene(scene + 1), 3400)
+    else t = window.setTimeout(() => { setH((h + 1) % HISTORIAS.length); setTyped(''); setScene(0) }, 3800)
+    return () => clearTimeout(t)
+  }, [scene, typed, story, h, still])
+  const e = entender(story.q)
+  const cat = e.cat ?? 'laboral'
+  const CatIcon = categoryIcons[cat]
+  const l = getLawyer(story.abogado)
+  return (
+    <div className="lx-story" aria-label="Así funciona Next Legal">
+      <div className="lx-story-glow" aria-hidden="true" />
+      <ul className="lx-orbit" aria-hidden="true">
+        {ORBITA.map((c, i) => { const I = categoryIcons[c]; return <li key={c} style={{ ['--a' as string]: `${(360 / ORBITA.length) * i}deg` }} className={c === cat && scene >= 1 ? 'on' : ''}><span><I weight="fill" size={26} /></span></li> })}
+      </ul>
+      <span className="lx-float f1" aria-hidden="true"><SealCheck weight="fill" size={18} /> Abogados verificados</span>
+      <span className="lx-float f2" aria-hidden="true"><HandCoins weight="fill" size={18} /> Precio claro</span>
+      <span className="lx-float f3" aria-hidden="true"><LockSimple weight="fill" size={18} /> Confidencial</span>
+
+      <div className="lx-phone">
+        <div className="lx-phone-notch" />
+        <div className="lx-phone-bar"><BrandLogo tone="dark" animated={false} className="lx-phone-logo" /><span className="lx-phone-step">{ESCENAS[scene]}</span></div>
+        <div className="lx-phone-screen" key={`${h}-${scene}`}>
+          {scene === 0 && (
+            <div className="lx-sc lx-sc-ask">
+              <p className="lx-sc-hi">¿Cuál es su problema?</p>
+              <div className="lx-sc-input"><MagnifyingGlass weight="bold" size={18} /><span>{typed}<i className="lx-caret" /></span></div>
+              <div className="lx-sc-mic"><span /><span /><span /><span /><span /></div>
+            </div>
+          )}
+          {scene === 1 && (
+            <div className="lx-sc lx-sc-get">
+              <span className="lx-sc-bigic"><CatIcon weight="fill" size={40} /></span>
+              <small>Su caso es de</small>
+              <b>{categoryName(cat)}</b>
+              <div className="lx-sc-tags">{e.temas.map((t, i) => <span key={t} style={{ ['--d' as string]: i }}>{t}</span>)}</div>
+            </div>
+          )}
+          {scene === 2 && l && (
+            <div className="lx-sc lx-sc-law">
+              <div className="lx-sc-avatar">{l.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>
+              <b>{l.name}</b>
+              <small>{categoryName(l.category)} · {l.city}</small>
+              <ul>
+                <li style={{ ['--d' as string]: 0 }}><CheckCircle weight="fill" size={18} /> Colegiación N.º {l.bar}</li>
+                <li style={{ ['--d' as string]: 1 }}><CheckCircle weight="fill" size={18} /> {l.years} años de experiencia</li>
+                <li style={{ ['--d' as string]: 2 }}><Star weight="fill" size={18} /> {l.rating.toFixed(1)} de 5</li>
+              </ul>
+              <img className="lx-sc-seal" src={asset('/img/sello.svg')} alt="" />
+            </div>
+          )}
+          {scene === 3 && l && (
+            <div className="lx-sc lx-sc-date">
+              <div className="lx-sc-cal"><small>mar</small><b>10</b><small>dic</small></div>
+              <b>Consulta agendada</b>
+              <small>9:00 a.m. · por videollamada</small>
+              <div className="lx-sc-price"><span>Total</span><b>{formatLempiras(Math.round(l.consultationPrice * 1.1)).replace('.00', '')}</b></div>
+              <span className="lx-sc-ok"><CheckCircle weight="fill" size={22} /> Confirmada</span>
+            </div>
+          )}
+          {scene === 4 && (
+            <div className="lx-sc lx-sc-case">
+              <b>Su caso avanza</b>
+              <ol>
+                {['Consulta realizada', 'Documentos revisados', 'Reclamo presentado', 'Resolución'].map((x, i) => <li key={x} className={i < 3 ? 'done' : ''} style={{ ['--d' as string]: i }}><span />{x}</li>)}
+              </ol>
+              <span className="lx-sc-chat"><ChatCircleText weight="fill" size={18} /> Su abogado le escribió</span>
+            </div>
+          )}
+        </div>
+        <div className="lx-phone-dots">{ESCENAS.map((x, i) => <i key={x} className={i === scene ? 'on' : i < scene ? 'past' : ''} />)}</div>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- El derecho al derecho ---------- */
 const MANIFIESTO = 'Usted tiene derecho a conocer sus derechos. Y a un abogado de confianza que le explique claro, le cobre justo y no le suelte la mano.'
 const CLAVE = new Set(['derecho', 'derechos.', 'confianza', 'claro,', 'justo'])
@@ -610,33 +628,6 @@ function Spot() {
   return <span ref={ref} className="lx-spot" aria-hidden="true" />
 }
 
-/** Banda de letras gigantes que se desliza con el scroll, una fila hacia cada lado. */
-const BAND = ['Trabajo', 'Familia', 'Penal', 'Deudas', 'Terrenos', 'Herencias', 'Trámites', 'Negocios']
-function BigBand() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reduceMotion()) return
-    let raf = 0
-    const paint = () => {
-      raf = 0
-      const r = el.getBoundingClientRect()
-      const p = (innerHeight - r.top) / (innerHeight + r.height) // 0 al entrar, 1 al salir
-      el.style.setProperty('--p', Math.min(1.2, Math.max(-0.2, p)).toFixed(3))
-    }
-    const on = () => { if (!raf) raf = requestAnimationFrame(paint) }
-    paint()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
-  }, [])
-  const row = (k: string) => [...BAND, ...BAND].map((w, i) => <span key={`${k}${i}`} className={`c${i % 3}`}>{w}<Sparkle weight="fill" /></span>)
-  return (
-    <div className="lx-band" ref={ref} aria-hidden="true">
-      <div className="lx-band-row">{row('a')}</div>
-      <div className="lx-band-row rev">{row('b')}</div>
-    </div>
-  )
-}
 
 /** Abogados en un carril horizontal: avanza solo, se detiene al tocarlo y se puede deslizar. */
 function ProRail() {
