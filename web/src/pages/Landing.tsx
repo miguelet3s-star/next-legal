@@ -2,7 +2,11 @@ import { ArrowRight, House, SignIn, Bank, Briefcase, CalendarCheck, ChartLineUp,
 import type { Icon as PhIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { CaseSearch } from '../components/CaseSearch'
+import { GUIAS } from '../data/derechos'
+import { entender } from '../lib/indexador'
+import { categoryIcons } from '../components/ui'
 import type { CategoryId, Lawyer } from '../data/mock'
 import { getLawyer } from '../data/mock'
 import { ABOGADOS_EQUIPO, ENLACES, equipo } from '../data/equipo'
@@ -508,6 +512,7 @@ function useReveal() {
 
 export default function Landing() {
   useReveal()
+  useHashScroll()
   const scrolled = useScrolled(24)
   const atJoin = useInView('unete', 0.2)
   const launched = useLaunched()
@@ -520,6 +525,7 @@ export default function Landing() {
         <div className="lx-nav-links">
           <a href="#equipo">Equipo</a>
           <a href="#abogados">Abogados</a>
+          <a href="#derechos">Sus derechos</a>
           <a href="#por-que">Por qué</a>
           <a href="#preguntas">Preguntas</a>
           <a href="#para-abogados">Soy abogado</a>
@@ -601,6 +607,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <RightsSection />
 
       <TopicsSection />
 
@@ -690,6 +698,45 @@ export default function Landing() {
       </footer>
     </div>
   )
+}
+
+/* ---------- Sus derechos (abierto, sin cuenta) ---------- */
+function RightsSection() {
+  const navigate = useNavigate()
+  const buscar = (q: string) => {
+    const cat = entender(q).cat
+    navigate(cat ? `/derechos/${cat}?q=${encodeURIComponent(q)}` : `/derechos?q=${encodeURIComponent(q)}`)
+  }
+  return (
+    <section className="lx-section lx-rights" id="derechos">
+      <div className="lx-wrap">
+        <h2 className="lx-h2" data-reveal>Conozca sus derechos, sin crear cuenta</h2>
+        <p className="lx-sub" data-reveal>Escriba su problema como usted lo diría, o dígalo con el micrófono. Le explicamos lo básico que dice la ley, gratis.</p>
+        <div data-reveal><CaseSearch onSearch={buscar} className="lx-case-search" /></div>
+        <div className="lx-rights-grid">
+          {GUIAS.map((g, i) => {
+            const I = categoryIcons[g.id]
+            return (
+              <Link key={g.id} to={`/derechos/${g.id}`} className="lx-right" data-reveal style={{ ['--d' as string]: i }}>
+                <span className="lx-right-ic"><I size={28} weight="fill" /></span>
+                <span><b>{g.titulo}</b><small>{g.pregunta}</small></span>
+              </Link>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Al llegar con #seccion desde otra página, baja hasta esa sección. */
+function useHashScroll() {
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 300)
+    return () => clearTimeout(t)
+  }, [hash])
 }
 
 /* ---------- Comparación ---------- */

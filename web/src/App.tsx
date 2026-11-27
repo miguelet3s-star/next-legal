@@ -9,6 +9,7 @@ import Consultas from './pages/Consultas'
 import CorreoPreview from './pages/CorreoPreview'
 import Espera from './pages/Espera'
 import Derechos, { DerechoGuia } from './pages/Derechos'
+import { PublicShell } from './components/PublicShell'
 import Documentos from './pages/Documentos'
 import Home from './pages/Home'
 import KioskLeads from './pages/KioskLeads'
@@ -70,6 +71,12 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/entrar" element={<Login />} />
         <Route path="/espera" element={<Espera />} />
+
+        {/* Sus derechos, abierto a todos sin iniciar sesión */}
+        <Route element={<PublicShell />}>
+          <Route path="/derechos" element={<Derechos />} />
+          <Route path="/derechos/:id" element={<DerechoGuia />} />
+        </Route>
         <Route path="/kiosko/registros" element={<KioskLeads />} />
         <Route path="/correo" element={<CorreoPreview />} />
 
@@ -86,8 +93,8 @@ export default function App() {
           <Route path="/pagos" element={<Pagos />} />
           <Route path="/mensajes" element={<Chat />} />
           <Route path="/perfil" element={<Perfil />} />
-          <Route path="/derechos" element={<Derechos />} />
-          <Route path="/derechos/:id" element={<DerechoGuia />} />
+          <Route path="/sus-derechos" element={<Derechos />} />
+          <Route path="/sus-derechos/:id" element={<DerechoGuia />} />
           <Route path="/configuracion" element={<Navigate to="/perfil" replace />} />
         </Route>
 

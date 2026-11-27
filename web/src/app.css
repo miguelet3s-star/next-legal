@@ -883,3 +883,23 @@ html, body { overflow-x: clip; } /* "hidden" rompía la barra lateral fija al de
 .rights-cta { text-align: center; padding: 22px 0 4px; }
 .rights-cta p { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
 @media (max-width: 720px) { .rights-head { flex-direction: column; } .rights-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Páginas públicas (sin sesión) ---------- */
+.public-shell { display: block; background: var(--bg, #f4f6fa); min-height: 100dvh; }
+.public-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(16px, 4vw, 40px); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.public-logo { height: 40px; width: auto; }
+.public-bar nav { display: flex; align-items: center; gap: 6px; }
+.public-bar nav a:not(.btn) { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 10px; font-weight: 700; color: var(--ink); }
+.public-bar nav a.active:not(.btn) { background: var(--blue-soft); color: var(--blue); }
+.public-bar .btn { display: inline-flex; align-items: center; gap: 8px; }
+.public-main { max-width: 1100px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 60px; }
+@media (max-width: 720px) {
+  .public-logo { height: 32px; }
+  .public-bar nav a:not(.btn) span { display: none; }
+  .public-bar .btn { padding: 10px 12px; font-size: 14px; }
+}
+@media (max-width: 720px) {
+  .search-box { flex-wrap: wrap; padding: 8px 8px 8px 14px; }
+  .search-box input { flex-basis: calc(100% - 90px); }
+  .search-box .btn { flex: 1 1 100%; }
+}

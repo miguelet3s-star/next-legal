@@ -1,19 +1,38 @@
 import { ArrowLeft, CheckCircle, FolderOpen, Gift, Info, ListNumbers, Scales, Warning } from '@phosphor-icons/react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { CaseSearch } from '../components/CaseSearch'
+import { entender } from '../lib/indexador'
+import { useLaunched } from '../lib/launch'
+import { useSession } from '../lib/session'
 import { AVISO_LEGAL, GUIAS, guiaDe } from '../data/derechos'
 import { EmptyState, PageHead, categoryIcons, categoryName } from '../components/ui'
 
-/** «Sus derechos»: guías sencillas por tema, para que la persona llegue a su consulta sabiendo lo básico. */
+/** Dentro de la app las guías viven en /sus-derechos; afuera, abiertas a todos, en /derechos. */
+function useBase() {
+  return useLocation().pathname.startsWith('/sus-derechos') ? '/sus-derechos' : '/derechos'
+}
+
 export default function Derechos() {
+  const base = useBase()
+  const navigate = useNavigate()
+  const buscar = (q: string) => {
+    const cat = entender(q).cat
+    navigate(cat ? `${base}/${cat}?q=${encodeURIComponent(q)}` : `${base}?q=${encodeURIComponent(q)}`)
+  }
+  const [params] = useSearchParams()
+  const perdido = !!params.get('q')
   return (
     <div className="page">
-      <PageHead title="Sus derechos" sub="Lo básico que dice la ley, en palabras sencillas. Elija su tema." />
+      <PageHead title="Sus derechos" sub="Lo básico que dice la ley, en palabras sencillas. Escriba su problema o elija su tema." />
+      <CaseSearch key={params.get('q') ?? ''} initial={params.get('q') ?? ''} onSearch={buscar} className="hero-search search-box" />
+      {perdido && <p className="notice-box warn">No entendimos bien su caso. Elija el tema que más se parezca.</p>}
       <ul className="rights-grid">
         {GUIAS.map((g) => {
           const I = categoryIcons[g.id]
           return (
             <li key={g.id}>
-              <Link to={`/derechos/${g.id}`} className="rights-card">
+              <Link to={`${base}/${g.id}`} className="rights-card">
                 <span className="rights-ic"><I size={30} weight="fill" /></span>
                 <b>{g.titulo}</b>
                 <small>{g.pregunta}</small>
@@ -29,16 +48,34 @@ export default function Derechos() {
 
 export function DerechoGuia() {
   const { id = '' } = useParams()
+  const base = useBase()
+  const session = useSession()
+  const launched = useLaunched()
+  const [params] = useSearchParams()
+  const q = params.get('q') ?? ''
+  useEffect(() => { window.scrollTo(0, 0) }, [id])
   const g = guiaDe(id)
-  if (!g) return <EmptyState title="No encontramos esa guía" text="Vuelva a la lista de temas."><Link to="/derechos" className="btn btn-primary">Ver temas</Link></EmptyState>
+  if (!g) return <EmptyState title="No encontramos esa guía" text="Vuelva a la lista de temas."><Link to={base} className="btn btn-primary">Ver temas</Link></EmptyState>
   const I = categoryIcons[g.id]
+  const temas = q ? entender(q).temas : []
+  const tema = categoryName(g.id).replace('Derecho de ', '').replace('Derecho ', '')
+  // Sin cuenta: se invita a crearla (o a entrar, si ya abrió Next Legal). Con cuenta: directo a los abogados.
+  const cta = session?.role === 'cliente' ? { to: `/buscar?cat=${g.id}`, label: `Ver abogados de ${tema}` }
+    : launched ? { to: '/entrar', label: 'Entrar para hablar con un abogado' }
+      : { to: '/#unete', label: 'Crear mi cuenta gratis' }
   return (
     <div className="page narrow rights-guide">
-      <Link to="/derechos" className="back-link"><ArrowLeft size={18} weight="bold" /> Todos los temas</Link>
+      <Link to={base} className="back-link"><ArrowLeft size={18} weight="bold" /> Todos los temas</Link>
       <header className="rights-head">
         <span className="rights-ic big"><I size={36} weight="fill" /></span>
         <div><h1>{g.titulo}</h1><p>{g.intro}</p></div>
       </header>
+      {q && (
+        <div className="understood" role="status">
+          <span className="understood-ic"><I size={30} weight="fill" /></span>
+          <div><p>Su caso es de <b>{categoryName(g.id)}</b></p><small>Usted escribió: «{q}»{temas.length ? ` · Entendimos: ${temas.join(' · ')}` : ''}</small></div>
+        </div>
+      )}
 
       <section className="panel">
         <h2 className="with-ic"><Scales size={24} weight="fill" /> Lo que dice la ley</h2>
@@ -76,7 +113,7 @@ export function DerechoGuia() {
 
       <div className="rights-cta">
         <p>¿Quiere que un abogado revise su caso?</p>
-        <Link to={`/buscar?cat=${g.id}`} className="btn btn-primary btn-lg">Ver abogados de {categoryName(g.id).replace('Derecho de ', '').replace('Derecho ', '')}</Link>
+        <Link to={cta.to} className="btn btn-primary btn-lg">{cta.label}</Link>
       </div>
       <p className="rights-note"><Info size={18} weight="fill" /> {AVISO_LEGAL}</p>
     </div>

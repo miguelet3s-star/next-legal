@@ -157,7 +157,7 @@ export default function Booking() {
             <legend>4. ¿Qué papeles tiene? <small className="muted">(opcional)</small></legend>
             <div className="pill-row">{PAPELES.map((x) => <button key={x} type="button" className={`pill ${papeles.includes(x) ? 'active' : ''}`} aria-pressed={papeles.includes(x)} onClick={() => togglePapel(x)}>{x}</button>)}</div>
           </fieldset>
-          <Link to={`/derechos/${lawyer.category}`} className="rights-link"><BookOpenText size={20} weight="fill" /> Antes de su consulta: lea sus derechos en {categoryName(lawyer.category).replace('Derecho de ', '').replace('Derecho ', '').toLowerCase()}</Link>
+          <Link to={`/sus-derechos/${lawyer.category}`} className="rights-link"><BookOpenText size={20} weight="fill" /> Antes de su consulta: lea sus derechos en {categoryName(lawyer.category).replace('Derecho de ', '').replace('Derecho ', '').toLowerCase()}</Link>
           {!resumenOk && <p className="muted small center">{falta}</p>}
           <button className="btn btn-primary btn-block" disabled={!resumenOk} onClick={() => setStep(1)}>Continuar</button>
         </section>

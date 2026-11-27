@@ -27,7 +27,7 @@ const NAV: Record<Role, { side: NavItem[]; bottom: NavItem[] }> = {
       { to: '/documentos', label: 'Documentos', icon: FileText },
       { to: '/pagos', label: 'Pagos', icon: CreditCard },
       { to: '/mensajes', label: 'Mensajes', icon: ChatCircleText },
-      { to: '/derechos', label: 'Sus derechos', icon: BookOpenText },
+      { to: '/sus-derechos', label: 'Sus derechos', icon: BookOpenText },
       { to: '/perfil', label: 'Mi perfil', icon: UserCircle },
     ],
     bottom: [
