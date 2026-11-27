@@ -1,6 +1,6 @@
-import { ArrowRight, House, SignIn, Bank, Briefcase, CalendarCheck, ChartLineUp, ChatCircleText, FolderOpen, CheckCircle, EnvelopeSimple, GlobeHemisphereWest, Scales, Sparkle, UsersThree, VideoCamera, Buildings, FileText, Gavel, HandCoins, HeartBreak, MagnifyingGlass, MapPin, Scroll, SealCheck, Star, UserCheck, InstagramLogo, ClipboardText, XCircle, CaretDown, MinusCircle } from '@phosphor-icons/react'
+import { ArrowRight, House, SignIn, Bank, Briefcase, CalendarCheck, ChartLineUp, ChatCircleText, FolderOpen, CheckCircle, EnvelopeSimple, GlobeHemisphereWest, Scales, Sparkle, UsersThree, VideoCamera, MagnifyingGlass, MapPin, Scroll, SealCheck, Star, UserCheck, InstagramLogo, ClipboardText, XCircle, CaretDown, MinusCircle } from '@phosphor-icons/react'
 import type { Icon as PhIcon } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { CaseSearch } from '../components/CaseSearch'
@@ -170,7 +170,7 @@ function TeamSection() {
     <section className="lx-section lx-paper lx-team" id="equipo">
       <div className="lx-wrap">
         <p className="lx-kicker"><UsersThree weight="fill" size={18} /> Las personas detrás del proyecto</p>
-        <h2 className="lx-h2" data-reveal>Conozca al equipo de Next Legal</h2>
+        <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Conozca al equipo de Next Legal" /></h2>
         <p className="lx-sub" data-reveal>Estudiantes y profesionales hondureños que construimos esta plataforma para que encontrar un abogado deje de ser complicado.</p>
         <ul className="lx-team-grid">
           {abogados.map((l, i) => (
@@ -213,11 +213,12 @@ function TeamStrip() {
 function AboutSection() {
   return (
     <section className="lx-about" id="nosotros">
+      <Spot />
       <div className="lx-wrap">
         <div className="lx-about-grid">
           <div className="lx-about-copy" data-reveal>
             <p className="lx-kicker"><Sparkle weight="fill" size={18} /> Quiénes somos</p>
-            <h2>El derecho le pertenece a todas las personas</h2>
+            <h2 className="lx-wsplit"><Words text="El derecho le pertenece a todas las personas" /></h2>
             <p className="lx-about-lead">Next Legal es una red abierta que acerca a cada persona a un abogado de trayectoria, sin distancias ni intermediarios, con procesos claros que se pueden seguir paso a paso.</p>
             <p className="lx-about-lead">Nacimos con una convicción: el acceso a la justicia no debe tener fronteras.</p>
           </div>
@@ -324,52 +325,7 @@ function TopicsSection() {
   )
 }
 
-/* Fotos que rotan con la frase "Para comerciantes, trabajadores y familias" */
-const people = [
-  { img: asset('/img/tranquilidad/comerciantes.jpg'), alt: 'Cocinera sonriendo en su negocio', label: 'comerciantes', pos: 'center 78%' },
-  { img: asset('/img/tranquilidad/trabajadores.jpg'), alt: 'Campesino sonriendo con su sombrero', label: 'trabajadores', pos: 'center 30%' },
-  { img: asset('/img/tranquilidad/familias.jpg'), alt: 'Abuela sonriendo con su nieta en brazos', label: 'familias', pos: 'center 25%' },
-]
-
-function PeopleRotator() {
-  const [i, setI] = useState(0)
-  // Se reinicia con cada cambio: un clic nunca provoca dos saltos seguidos
-  useEffect(() => {
-    if (reduceMotion()) return
-    const t = setTimeout(() => setI((n) => (n + 1) % people.length), 4500)
-    return () => clearTimeout(t)
-  }, [i])
-  return (
-    <figure className="lx-photo lx-people" onClick={() => setI((n) => (n + 1) % people.length)}>
-      <div className="lx-people-frame">
-        {people.map((p, k) => <img key={p.img} src={p.img} alt={k === i ? p.alt : ''} aria-hidden={k !== i} className={k === i ? 'on' : ''} style={{ objectPosition: p.pos }} loading="lazy" />)}
-      </div>
-      <figcaption>
-        <SealCheck weight="fill" size={22} />
-        <span>Para <b key={people[i].label} className="lx-people-word">{people[i].label}</b></span>
-        <span className="lx-people-dots" aria-hidden="true">{people.map((p, k) => <i key={p.label} className={k === i ? 'on' : ''} />)}</span>
-      </figcaption>
-    </figure>
-  )
-}
-
 /* ---------- Contenido ---------- */
-const promises = [
-  { title: 'Profesionales con experiencia', text: 'Abogados colegiados, con resultados que usted puede consultar antes de elegir.' },
-  { title: 'Precio claro desde el inicio', text: 'Usted conoce el costo de su consulta antes de confirmarla.' },
-  { title: 'Su caso, siempre a la vista', text: 'Consulte cómo avanza su caso desde su celular, cuando lo necesite.' },
-  { title: 'Confidencialidad total', text: 'Lo que usted comparte queda entre usted y su abogado.' },
-]
-
-const situations: { icon: PhIcon; say: string; cat: CategoryId }[] = [
-  { icon: Briefcase, say: 'Me despidieron', cat: 'laboral' },
-  { icon: HeartBreak, say: 'Me quiero divorciar', cat: 'familia' },
-  { icon: HandCoins, say: 'Me deben dinero', cat: 'civil' },
-  { icon: Buildings, say: 'Compro un terreno', cat: 'inmuebles' },
-  { icon: Gavel, say: 'Tengo un caso penal', cat: 'penal' },
-  { icon: FileText, say: 'Necesito un trámite', cat: 'tramites' },
-]
-
 // Logos oficiales en versión blanca. Su uso público requiere autorización de cada institución (ver public/aliados/LEEME.txt).
 const allies: { name: string; logo: string; url: string; h: number }[] = [
   { name: 'Colegio de Abogados de Honduras', logo: asset('/aliados/cah.png'), url: 'https://www.colegiodeabogados.hn', h: 62 },
@@ -401,7 +357,7 @@ function openJoin(_via: 'correo', role: LeadRole = 'cliente') {
 /* ---------- Ficha de abogado destacada ---------- */
 function ProCard({ l, i }: { l: Lawyer; i: number }) {
   return (
-    <article className="lx-pro" data-reveal style={{ ['--d' as string]: i % 2 }}>
+    <article className="lx-pro lx-tilt" style={{ ['--d' as string]: i % 2 }}>
       <div className="lx-pro-photo">
         <img src={l.portrait ?? l.photo} alt={l.name} loading="lazy" className={l.portrait ? undefined : 'is-face'} />
         <span className="lx-pro-badge"><SealCheck weight="fill" size={16} /> Verificado</span>
@@ -513,6 +469,7 @@ function useReveal() {
 export default function Landing() {
   useReveal()
   useHashScroll()
+  useTilt()
   const scrolled = useScrolled(24)
   const atJoin = useInView('unete', 0.2)
   const launched = useLaunched()
@@ -574,39 +531,7 @@ export default function Landing() {
 
       <AboutSection />
 
-      {/* 2. Garantías */}
-      <section className="lx-section" id="confianza">
-        <div className="lx-wrap lx-ledger">
-          <div className="lx-ledger-side" data-reveal>
-            <h2>Su tranquilidad es lo primero</h2>
-            <PeopleRotator />
-          </div>
-          <ul>
-            {promises.map((f, i) => (
-              <li key={f.title} data-reveal style={{ ['--d' as string]: i }}>
-                <b className="lx-promise-title"><SealCheck weight="fill" size={26} /> {f.title}</b>
-                <p>{f.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 3. ¿Qué te pasó? */}
-      <section className="lx-section lx-paper">
-        <div className="lx-wrap">
-          <h2 className="lx-h2" data-reveal>¿Cuál es su problema?</h2>
-          <p className="lx-sub" data-reveal>Elija su situación y le presentamos a los abogados indicados.</p>
-          <div className="lx-signs">
-            {situations.map((s, i) => (
-              <Link key={s.say} to={`/buscar?cat=${s.cat}`} className="lx-sign" data-reveal style={{ ['--d' as string]: i }}>
-                <span className="lx-sign-icon"><s.icon size={32} weight="fill" /></span>
-                <span className="lx-sign-text"><b>{s.say}</b><small>{categoryName(s.cat)}</small></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BigBand />
 
       <RightsSection />
 
@@ -615,20 +540,19 @@ export default function Landing() {
       {/* 4. Abogados */}
       <section className="lx-section" id="abogados">
         <div className="lx-wrap">
-          <h2 className="lx-h2" data-reveal>Conozca a su abogado</h2>
+          <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Conozca a su abogado" /></h2>
           <p className="lx-sub" data-reveal>Conozca su experiencia, su tarifa y lo que opinan sus clientes antes de agendar.</p>
-          <div className="lx-pros">
-            {pros.map((l, i) => <ProCard key={l.id} l={l} i={i} />)}
-          </div>
+          <ProRail />
         </div>
       </section>
 
       {/* 5. En todo el país: mapa vivo */}
       <section className="lx-country">
         <LiveLines />
+        <Spot />
         <div className="lx-wrap lx-country-grid">
           <div className="lx-country-copy" data-reveal>
-            <h2>En todo el país</h2>
+            <h2 className="lx-wsplit"><Words text="En todo el país" /></h2>
             <p>Desde cualquier departamento puede hablar con su abogado por videollamada. Y si prefiere verlo en persona, le esperamos en Tegucigalpa o en San Pedro Sula.</p>
             <dl className="lx-country-stats">
               <div><dt>Departamentos con atención en línea</dt><dd>18</dd></div>
@@ -657,7 +581,7 @@ export default function Landing() {
       {/* 6. Pasos */}
       <section className="lx-section">
         <div className="lx-wrap">
-          <h2 className="lx-h2" data-reveal>Así funciona</h2>
+          <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Así funciona" /></h2>
           <Steps />
         </div>
       </section>
@@ -674,7 +598,7 @@ export default function Landing() {
           <ProfileStack />
         </div>
         <div className="lx-split-copy" data-reveal>
-          <h2>¿Es usted abogado? Su perfil profesional trabaja por usted.</h2>
+          <h2 className="lx-wsplit"><Words text="¿Es usted abogado? Su perfil profesional trabaja por usted." /></h2>
           <ul>
             <li><span className="lx-pillar-icon lx-mini"><UserCheck weight="fill" size={20} /></span> Reciba clientes que ya conocen su especialidad y su tarifa.</li>
             <li><span className="lx-pillar-icon lx-mini"><CalendarCheck weight="fill" size={20} /></span> Administre su agenda, sus cobros y sus expedientes en un solo lugar.</li>
@@ -715,8 +639,8 @@ function useTypewriter(on: boolean) {
       const full = EJEMPLOS[i]
       n += dir
       setText(full.slice(0, n))
-      let wait = dir > 0 ? 55 + Math.random() * 50 : 22
-      if (dir > 0 && n >= full.length) { dir = -1; wait = 2600 }
+      let wait = dir > 0 ? 85 + Math.random() * 70 : 30
+      if (dir > 0 && n >= full.length) { dir = -1; wait = 3600 }
       else if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % EJEMPLOS.length; wait = 400 }
       t = window.setTimeout(tick, wait)
     }
@@ -742,10 +666,11 @@ function RightsSection() {
   return (
     <section className="lx-rights" id="derechos">
       <LiveLines />
+      <Spot />
       <div className="lx-wrap lx-rights-grid2">
         <div className="lx-rights-copy" data-reveal>
           <p className="lx-kicker lx-kicker-light"><Sparkle weight="fill" size={18} /> Gratis y sin crear cuenta</p>
-          <h2>Conozca sus derechos</h2>
+          <h2 className="lx-wsplit"><Words text="Conozca sus derechos" /></h2>
           <p>Escriba su problema como usted lo diría, o dígalo con el micrófono. Le explicamos lo que dice la ley, en palabras sencillas.</p>
           <CaseSearch onSearch={buscar} onType={setTyped} onFocus={() => setTouched(true)} placeholder={touched ? 'Escríbalo con sus palabras' : `${demo}▏`} className="lx-case-search" />
           <p className="lx-rights-hint">{touched ? 'Mientras escribe, le decimos de qué trata su caso.' : 'Ejemplo de lo que puede escribir'}</p>
@@ -753,7 +678,7 @@ function RightsSection() {
 
         <div className="lx-reader" data-reveal aria-live="polite">
           {g ? (
-            <div className="lx-reader-card" key={g.id}>
+            <div className="lx-reader-card lx-tilt" key={g.id}>
               <div className="lx-reader-head">
                 <span className="lx-reader-ic"><Icon size={30} weight="fill" /></span>
                 <div><small>Su caso es de</small><b>{categoryName(g.id)}</b></div>
@@ -794,21 +719,110 @@ function RightsSection() {
         </div>
       </div>
 
-      <div className="lx-wrap">
-        <div className="lx-rights-cards">
-          {GUIAS.map((x, i) => {
-            const I = categoryIcons[x.id]
-            return (
-              <Link key={x.id} to={`/derechos/${x.id}`} className="lx-right" data-on={g?.id === x.id ? '1' : undefined} data-reveal style={{ ['--d' as string]: i }}>
-                <span className="lx-right-ic"><I size={26} weight="fill" /></span>
-                <span><b>{x.titulo}</b><small>{x.pregunta}</small></span>
-                <ArrowRight className="lx-right-go" weight="bold" size={18} />
-              </Link>
-            )
-          })}
-        </div>
-      </div>
     </section>
+  )
+}
+
+/* ---------- Movimiento ---------- */
+/** Título que entra palabra por palabra, cada una desde abajo y con un giro leve. */
+function Words({ text }: { text: string }) {
+  return <>{text.split(' ').map((w, i) => <Fragment key={`${i}-${w}`}>{i > 0 && ' '}<span className="w"><i style={{ ['--i' as string]: i }}>{w}</i></span></Fragment>)}</>
+}
+
+/** Tarjetas que se inclinan en 3D siguiendo el mouse. */
+function useTilt() {
+  useEffect(() => {
+    if (reduceMotion() || !window.matchMedia('(pointer: fine)').matches) return
+    let last: HTMLElement | null = null
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('.lx-tilt')
+      if (last && last !== el) { last.style.removeProperty('--rx'); last.style.removeProperty('--ry') }
+      last = el
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
+      el.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`)
+      el.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
+  }, [])
+}
+
+/** Luz que sigue al mouse dentro de una sección oscura. */
+function Spot() {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const el = ref.current, host = el?.parentElement
+    if (!el || !host || reduceMotion() || !window.matchMedia('(pointer: fine)').matches) return
+    const move = (e: PointerEvent) => {
+      const r = host.getBoundingClientRect()
+      el.style.transform = `translate3d(${e.clientX - r.left - 300}px, ${e.clientY - r.top - 300}px, 0)`
+      el.style.opacity = '1'
+    }
+    const out = () => { el.style.opacity = '0' }
+    host.addEventListener('pointermove', move, { passive: true })
+    host.addEventListener('pointerleave', out)
+    return () => { host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', out) }
+  }, [])
+  return <span ref={ref} className="lx-spot" aria-hidden="true" />
+}
+
+/** Banda de letras gigantes que se desliza con el scroll, una fila hacia cada lado. */
+const BAND = ['Trabajo', 'Familia', 'Penal', 'Deudas', 'Terrenos', 'Herencias', 'Trámites', 'Negocios']
+function BigBand() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduceMotion()) return
+    let raf = 0
+    const paint = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const p = (innerHeight - r.top) / (innerHeight + r.height) // 0 al entrar, 1 al salir
+      el.style.setProperty('--p', Math.min(1.2, Math.max(-0.2, p)).toFixed(3))
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(paint) }
+    paint()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
+  }, [])
+  const row = (k: string) => [...BAND, ...BAND].map((w, i) => <span key={`${k}${i}`} className={i % 2 ? 'o' : ''}>{w}<Sparkle weight="fill" /></span>)
+  return (
+    <div className="lx-band" ref={ref} aria-hidden="true">
+      <div className="lx-band-row">{row('a')}</div>
+      <div className="lx-band-row rev">{row('b')}</div>
+    </div>
+  )
+}
+
+/** Abogados en un carril horizontal: avanza solo, se detiene al tocarlo y se puede deslizar. */
+function ProRail() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [hold, setHold] = useState(false)
+  const step = (dir: number) => {
+    const el = ref.current
+    if (!el) return
+    const card = el.querySelector<HTMLElement>('.lx-pro')
+    const w = (card?.offsetWidth ?? 400) + 24
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8
+    el.scrollTo({ left: dir > 0 && end ? 0 : el.scrollLeft + dir * w, behavior: reduceMotion() ? 'auto' : 'smooth' })
+  }
+  useEffect(() => {
+    if (hold || reduceMotion()) return
+    const t = setInterval(() => step(1), 4500)
+    return () => clearInterval(t)
+  }, [hold])
+  return (
+    <div className="lx-rail-wrap" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onTouchStart={() => setHold(true)}>
+      <div className="lx-pros lx-rail" ref={ref}>
+        {pros.map((l, i) => <ProCard key={l.id} l={l} i={i} />)}
+      </div>
+      <div className="lx-rail-nav">
+        <button type="button" onClick={() => step(-1)} aria-label="Abogado anterior"><ArrowRight weight="bold" size={22} style={{ transform: 'scaleX(-1)' }} /></button>
+        <button type="button" onClick={() => step(1)} aria-label="Siguiente abogado"><ArrowRight weight="bold" size={22} /></button>
+      </div>
+    </div>
   )
 }
 
@@ -844,7 +858,7 @@ function CompareSection() {
   return (
     <section className="lx-section lx-paper" id="por-que">
       <div className="lx-wrap">
-        <h2 className="lx-h2" data-reveal>Por qué Next Legal</h2>
+        <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Por qué Next Legal" /></h2>
         <p className="lx-sub" data-reveal>Hoy casi todos buscan abogado por recomendación. Así se compara con las otras opciones.</p>
         <div className="lx-compare" data-reveal role="table" aria-label="Comparación de Next Legal con otras opciones">
           <div className="lx-compare-row lx-compare-head" role="row">
@@ -883,12 +897,12 @@ function FaqSection() {
     <section className="lx-section" id="preguntas">
       <div className="lx-wrap lx-faq-grid">
         <div data-reveal>
-          <h2 className="lx-h2">Preguntas frecuentes</h2>
+          <h2 className="lx-h2 lx-wsplit"><Words text="Preguntas frecuentes" /></h2>
           <p className="lx-sub">Lo que más nos preguntan antes de agendar.</p>
         </div>
         <div className="lx-faq" data-reveal>
-          {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0}>
+          {faqs.map((f) => (
+            <details key={f.q}>
               <summary><span>{f.q}</span><CaretDown weight="bold" size={20} className="lx-faq-caret" /></summary>
               <p>{f.a}</p>
             </details>
@@ -1000,9 +1014,10 @@ function JoinSection({ launched }: { launched: boolean }) {
   return (
     <section className="lx-join" id="unete">
       <LiveLines />
+      <Spot />
       <div className="lx-wrap lx-join-grid">
         <div className="lx-join-copy" data-reveal>
-          <h2>{launched ? 'Next Legal ya está abierto' : 'Sea de los primeros en usar Next Legal'}</h2>
+          <h2 className="lx-wsplit"><Words text={launched ? 'Next Legal ya está abierto' : 'Sea de los primeros en usar Next Legal'} /></h2>
           <p>{launched ? 'Cree su cuenta y busque a su abogado hoy mismo. Cada registro recibe un número en orden de llegada.' : 'Cree su cuenta hoy y reciba acceso prioritario el día del lanzamiento. Cada registro recibe un número en orden de llegada.'}</p>
           <div className="lx-counter" aria-live="polite">
             <div className="lx-counter-digits" aria-hidden="true">{digits.map((d, i) => <span key={`${i}-${d}`}>{d}</span>)}</div>
