@@ -8,7 +8,7 @@ const BASE_FOLIO = 327            // igual que WAITLIST_BASE en la web
 const MAX_CORREOS_POR_DIA = 80    // tope de seguridad (el límite gratis de Gmail es 100)
 const WEB = 'https://nextlegalhn.github.io'
 // Fuente única: la web lee esta fecha (GET) y el correo la usa, así los días siempre coinciden.
-const LANZAMIENTO = new Date('2026-12-03T09:00:00-06:00')
+const LANZAMIENTO = new Date('2026-12-10T00:00:00-06:00')   // medianoche del 10 de diciembre (día del Tanque)
 
 function doPost(e) {
   const lock = LockService.getScriptLock()
@@ -61,9 +61,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 function correoBienvenida(nombre, rol, folio) {
   const dias = Math.max(0, Math.floor((LANZAMIENTO - new Date()) / 86400000))
-  const linea = rol === 'abogado'
-    ? 'Prepararemos su perfil profesional para que reciba clientes desde el primer día.'
-    : 'El día del lanzamiento podrá buscar abogado, comparar tarifas y agendar su consulta.'
+  const abierto = new Date() >= LANZAMIENTO
+  const linea = abierto
+    ? (rol === 'abogado' ? 'Ya puede completar su perfil profesional y empezar a recibir clientes.' : 'Ya puede buscar abogado, comparar tarifas y agendar su consulta.')
+    : rol === 'abogado'
+      ? 'Prepararemos su perfil profesional para que reciba clientes desde el primer día.'
+      : 'El día del lanzamiento podrá buscar abogado, comparar tarifas y agendar su consulta.'
   return '<div style="background:#f2f4f8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">'
     + '<table role="presentation" width="600" style="max-width:600px;width:100%;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden" cellpadding="0" cellspacing="0">'
     + '<tr><td style="background:#0e1f47;padding:30px 34px"><img src="' + WEB + '/email/nextlegal-logo-blanco.png" width="170" alt="Next Legal" style="display:block;border:0">'
@@ -73,8 +76,8 @@ function correoBienvenida(nombre, rol, folio) {
     + '<p style="margin:0 0 6px;font-size:13px;color:#5a6680">Su número de registro</p>'
     + '<p style="margin:0 0 18px;font-size:34px;font-weight:800;color:#1e5bff;letter-spacing:.06em">N.º ' + folio + '</p>'
     + '<p style="margin:0 0 14px;font-size:15px;line-height:1.55">' + linea + '</p>'
-    + '<p style="margin:0 0 22px;font-size:15px;line-height:1.55">Faltan <b>' + dias + ' días</b> para el lanzamiento. Le avisaremos por este correo.</p>'
-    + '<a href="' + WEB + '/" style="display:inline-block;background:#1e5bff;color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:10px">Conocer Next Legal</a>'
+    + (abierto ? '' : '<p style="margin:0 0 22px;font-size:15px;line-height:1.55">Faltan <b>' + dias + ' días</b> para el lanzamiento. Le avisaremos por este correo.</p>')
+    + '<a href="' + WEB + (abierto ? '/entrar' : '/') + '" style="display:inline-block;background:#1e5bff;color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:10px">' + (abierto ? 'Entrar a Next Legal' : 'Conocer Next Legal') + '</a>'
     + '<p style="margin:26px 0 0;font-size:13px;color:#5a6680">Síganos en Instagram: <a href="https://www.instagram.com/nextlegalhn/" style="color:#1e5bff">@nextlegalhn</a></p>'
     + '</td></tr></table></div>'
 }

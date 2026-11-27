@@ -42,4 +42,5 @@ export function useRemote() {
 
 /** Contador mostrado: el del servidor; si aún no responde, el local. */
 export const localCount = () => WAITLIST_BASE + listLeads().length
-export const launchOf = (s: State) => s.launch ?? LAUNCH_DATE
+/** La fecha la manda la web (LAUNCH_DATE): así un script con otra fecha nunca adelanta ni atrasa el lanzamiento. */
+export const launchOf = (_s?: State) => LAUNCH_DATE

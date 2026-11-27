@@ -12,7 +12,7 @@ import { BrandLogo } from '../components/BrandLogo'
 import { LiveLines } from '../components/LiveLines'
 import { NetworkMap } from '../components/NetworkMap'
 import type { LeadErrors, LeadRole } from '../lib/leads'
-import { WAITLIST_BASE, isLaunched, pad2, timeLeft } from '../lib/launch'
+import { WAITLIST_BASE, pad2, timeLeft, useLaunched } from '../lib/launch'
 import { launchOf, localCount, setRemoteCount, startRemote, useRemote } from '../lib/remote'
 import hondurasSvg from '../assets/honduras.svg?raw'
 import { formatFolio, listLeads, saveLead, sendLead, validateLead } from '../lib/leads'
@@ -510,7 +510,7 @@ export default function Landing() {
   useReveal()
   const scrolled = useScrolled(24)
   const atJoin = useInView('unete', 0.2)
-  const launched = isLaunched()
+  const launched = useLaunched()
   return (
     <div className="lx">
       <LiveLines tone="light" className="lx-page-bg" />
@@ -542,7 +542,7 @@ export default function Landing() {
               </button>
               <Link to="/buscar" className="lx-btn lx-btn-lg lx-btn-ghost"><MagnifyingGlass size={20} /> Buscar abogado</Link>
             </div>
-            <HeroLive />
+            <HeroLive launched={launched} />
             <TeamStrip />
           </div>
           <HeroVisual />
@@ -677,7 +677,7 @@ export default function Landing() {
       </section>
 
       {/* 8. Registro con folio */}
-      <JoinSection />
+      <JoinSection launched={launched} />
 
       <footer className="lx-footer">
         <BrandLogo tone="light" animated={false} className="lx-footer-logo" />
@@ -782,16 +782,16 @@ function useWaitlist() {
   return remote.count ?? local
 }
 
-function HeroLive() {
+function HeroLive({ launched }: { launched: boolean }) {
   const n = useWaitlist()
-  return <div className="lx-hero-live"><LiveBadge count={n} /></div>
+  return <div className="lx-hero-live"><LiveBadge count={n} launched={launched} /></div>
 }
 
-function LiveBadge({ count }: { count: number }) {
+function LiveBadge({ count, launched = false }: { count: number; launched?: boolean }) {
   return (
     <span className="lx-live-row">
       <span className="lx-live"><i aria-hidden="true" /> En vivo</span>
-      <span><b>{count.toLocaleString('es-HN')}</b> personas en lista de espera</span>
+      <span><b>{count.toLocaleString('es-HN')}</b> {launched ? 'personas registradas' : 'personas en lista de espera'}</span>
     </span>
   )
 }
@@ -814,7 +814,7 @@ function Countdown() {
   )
 }
 
-function JoinSection() {
+function JoinSection({ launched }: { launched: boolean }) {
   const [role, setRole] = useState<LeadRole>('cliente')
   const [done, setDone] = useState<{ first: string; folio: string; url: string } | null>(null)
   const [name, setName] = useState('')
@@ -872,16 +872,23 @@ function JoinSection() {
       <LiveLines />
       <div className="lx-wrap lx-join-grid">
         <div className="lx-join-copy" data-reveal>
-          <h2>Sea de los primeros en usar Next Legal</h2>
-          <p>Cree su cuenta hoy y reciba acceso prioritario el día del lanzamiento. Cada registro recibe un número en orden de llegada.</p>
+          <h2>{launched ? 'Next Legal ya está abierto' : 'Sea de los primeros en usar Next Legal'}</h2>
+          <p>{launched ? 'Cree su cuenta y busque a su abogado hoy mismo. Cada registro recibe un número en orden de llegada.' : 'Cree su cuenta hoy y reciba acceso prioritario el día del lanzamiento. Cada registro recibe un número en orden de llegada.'}</p>
           <div className="lx-counter" aria-live="polite">
             <div className="lx-counter-digits" aria-hidden="true">{digits.map((d, i) => <span key={`${i}-${d}`}>{d}</span>)}</div>
-            <LiveBadge count={count} />
+            <LiveBadge count={count} launched={launched} />
           </div>
-          <div className="lx-launch">
-            <p>El lanzamiento es en</p>
-            <Countdown />
-          </div>
+          {launched ? (
+            <div className="lx-launch lx-launch-open">
+              <p>Abierto desde el 10 de diciembre de 2026</p>
+              <Link to="/entrar" className="lx-btn lx-btn-lg"><SignIn weight="fill" size={20} /> Iniciar sesión</Link>
+            </div>
+          ) : (
+            <div className="lx-launch">
+              <p>El lanzamiento es en</p>
+              <Countdown />
+            </div>
+          )}
         </div>
 
         <div className="lx-form-card" data-reveal>
@@ -889,11 +896,13 @@ function JoinSection() {
             <div className="lx-ticket" role="status">
               <p>Gracias, {done.first}. Su número de registro es</p>
               <div className="lx-ticket-no">N.º {done.folio}</div>
-              <p className="lx-muted">Le enviamos un correo de bienvenida con su número y la cuenta regresiva para el lanzamiento.</p>
+              <p className="lx-muted">{launched ? 'Le enviamos un correo de bienvenida con su número. Ya puede entrar con su correo.' : 'Le enviamos un correo de bienvenida con su número y la cuenta regresiva para el lanzamiento.'}</p>
               <div className="lx-ticket-seal"><Seal stamped /></div>
               <div className="lx-ticket-actions">
                 <a href={done.url} target="_blank" rel="noopener" className="lx-btn lx-btn-lg"><EnvelopeSimple weight="fill" size={20} /> Ver el correo</a>
-                <Link to="/inicio" className="lx-btn lx-btn-lg lx-btn-ink lx-btn-home"><House weight="fill" size={20} /> Ir al inicio</Link>
+                {launched
+                  ? <Link to="/entrar" className="lx-btn lx-btn-lg lx-btn-ink lx-btn-home"><SignIn weight="fill" size={20} /> Entrar a Next Legal</Link>
+                  : <Link to="/inicio" className="lx-btn lx-btn-lg lx-btn-ink lx-btn-home"><House weight="fill" size={20} /> Ir al inicio</Link>}
               </div>
             </div>
           ) : (

@@ -3,7 +3,7 @@
 // En producción se generaría al enviar cada correo (o con un servicio de GIF dinámico).
 import sharp from 'sharp'
 const out = process.argv[2]
-const target = new Date(process.argv[3] ?? '2026-12-03T09:00:00-06:00')
+const target = new Date(process.argv[3] ?? '2026-12-10T00:00:00-06:00')
 const W = 528, H = 132, N = 60
 const pad = (n) => String(n).padStart(2, '0')
 const box = (x, val, label) => `

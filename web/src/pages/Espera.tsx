@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { BrandLogo } from '../components/BrandLogo'
 import { LiveLines } from '../components/LiveLines'
 import { ENLACES } from '../data/equipo'
-import { timeLeft } from '../lib/launch'
+import { timeLeft, useLaunched } from '../lib/launch'
 import { launchOf, startRemote, useRemote } from '../lib/remote'
 import '../landing.css'
 
@@ -16,6 +16,8 @@ export default function Espera() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => { startRemote(); const t = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(t) }, [])
   const t = timeLeft(launchOf(remote), now)
+  const launched = useLaunched()
+  if (launched) return <Navigate to="/entrar" replace />
   return (
     <main className="es">
       <LiveLines />

@@ -23,15 +23,18 @@ export function renderWelcomeEmail(d: WelcomeData): string {
   const base = d.assetsBase ?? ''
   const first = esc(d.name.trim().split(/\s+/)[0] ?? '')
   const t = timeLeft(LAUNCH_DATE, d.now)
-  const roleLine = d.role === 'abogado'
-    ? 'Prepararemos su perfil profesional para que reciba clientes desde el primer día.'
-    : 'El día del lanzamiento podrá buscar abogado, comparar tarifas y agendar su consulta.'
+  const open = t.done
+  const roleLine = open
+    ? (d.role === 'abogado' ? 'Ya puede completar su perfil profesional y empezar a recibir clientes.' : 'Ya puede buscar abogado, comparar tarifas y agendar su consulta.')
+    : d.role === 'abogado'
+      ? 'Prepararemos su perfil profesional para que reciba clientes desde el primer día.'
+      : 'El día del lanzamiento podrá buscar abogado, comparar tarifas y agendar su consulta.'
   const interest = d.interest ? `<p style="margin:0 0 6px;font:500 14px/1.5 Arial,Helvetica,sans-serif;color:#5a6680">${d.role === 'abogado' ? 'Áreas registradas' : 'Su tema'}: <b style="color:#0e1f47">${esc(d.interest)}</b></p>` : ''
 
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bienvenida a Next Legal</title></head>
 <body style="margin:0;padding:0;background:#f2f4f8">
-<span style="display:none;max-height:0;overflow:hidden">Su número de registro es ${esc(d.folio)}. Faltan ${t.days} días para el lanzamiento.</span>
+<span style="display:none;max-height:0;overflow:hidden">Su número de registro es ${esc(d.folio)}. ${open ? 'Next Legal ya está abierto.' : `Faltan ${t.days} días para el lanzamiento.`}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f8">
 <tr><td align="center" style="padding:28px 12px">
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden">
@@ -40,7 +43,7 @@ export function renderWelcomeEmail(d: WelcomeData): string {
       <p style="margin:26px 0 8px;font:800 28px/1.15 Arial,Helvetica,sans-serif;color:#ffffff">Le damos la bienvenida a Next Legal, ${first}.</p>
       <p style="margin:0;font:500 16px/1.5 Arial,Helvetica,sans-serif;color:#c9d4ee">Su lugar está apartado. El derecho, al alcance de todas las personas.</p>
     </td></tr>
-    <tr><td style="background:#0e1f47;padding:0 36px 34px" align="center">
+    ${open ? '' : `<tr><td style="background:#0e1f47;padding:0 36px 34px" align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#1e5bff;border-radius:14px">
         <tr><td align="center" style="padding:22px 12px 8px;font:700 13px/1 Arial,Helvetica,sans-serif;color:#dbe8ff;letter-spacing:.6px">FALTAN PARA EL LANZAMIENTO</td></tr>
         <tr><td align="center" style="padding:6px 12px 16px">
@@ -48,7 +51,7 @@ export function renderWelcomeEmail(d: WelcomeData): string {
         </td></tr>
         <tr><td align="center" style="padding:0 12px 22px;font:600 13px/1.4 Arial,Helvetica,sans-serif;color:#ffffff">${esc(formatLaunchDate())}</td></tr>
       </table>
-    </td></tr>
+    </td></tr>`}
     <tr><td style="padding:32px 36px 8px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #d9dfeb;border-radius:12px">
         <tr>
@@ -62,7 +65,7 @@ export function renderWelcomeEmail(d: WelcomeData): string {
     </td></tr>
     <tr><td style="padding:18px 36px 4px">
       ${interest}
-      <p style="margin:0 0 18px;font:500 16px/1.6 Arial,Helvetica,sans-serif;color:#3a4766">${roleLine} Le avisaremos a <b style="color:#0e1f47">${esc(d.email)}</b> en cuanto abramos.</p>
+      <p style="margin:0 0 18px;font:500 16px/1.6 Arial,Helvetica,sans-serif;color:#3a4766">${roleLine}${open ? ` Entre con <b style="color:#0e1f47">${esc(d.email)}</b>.` : ` Le avisaremos a <b style="color:#0e1f47">${esc(d.email)}</b> en cuanto abramos.`}</p>
     </td></tr>
     <tr><td style="padding:0 36px 8px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">

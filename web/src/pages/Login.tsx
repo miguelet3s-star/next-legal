@@ -8,6 +8,7 @@ import { AppleMark, GoogleG } from '../components/AuthLogos'
 import { isEmail } from '../lib/leads'
 import type { Role } from '../lib/session'
 import { HOME, demoRoleFor, signIn } from '../lib/session'
+import { isLaunched } from '../lib/launch'
 import '../landing.css'
 
 /**
@@ -24,7 +25,7 @@ export default function Login() {
   const [errors, setErrors] = useState<{ email?: string; pass?: string }>({})
   const [loading, setLoading] = useState(false)
 
-  // Solo las cuentas de demostración abren la app; cualquier otro intento queda en la pantalla de espera.
+  // Antes del lanzamiento solo las cuentas de demostración abren la app; las demás van a la pantalla de espera.
   const enter = () => navigate('/espera')
 
   const submit = (e: FormEvent) => {
@@ -38,6 +39,8 @@ export default function Login() {
     setTimeout(() => {
       const demoRole = demoRoleFor(email, pass)
       if (demoRole) navigate(HOME[signIn(demoRole).role], { replace: true })
+      // Desde el lanzamiento, cualquier cuenta entra al área que eligió.
+      else if (isLaunched()) navigate(HOME[signIn(role).role], { replace: true })
       else enter()
     }, 900)
   }
