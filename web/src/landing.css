@@ -1761,3 +1761,65 @@ html { scroll-padding-top: 84px; }
 .lx-pro, .lx-member, .lx-compare, .lx-faq details, .lx-form-card { color: var(--ink); }
 .lx-member-does { display: block; -webkit-line-clamp: unset; overflow: visible; }
 @media (max-width: 720px) { .lx-float.f2 { display: none; } }
+
+/* ================= Fichas modernas (27-nov, 4) ================= */
+/* Abogados: tarjeta vertical de vidrio oscuro con foto grande */
+.lx-rail > .lx-rail-item { flex: 0 0 300px !important; }
+.lx-lcard { display: flex; flex-direction: column; width: 100%; border-radius: 24px; overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(143,216,234,.22); box-shadow: 0 30px 60px -34px rgba(0,0,0,.8); backdrop-filter: blur(8px); }
+.lx-lcard:hover { border-color: rgba(63,208,238,.7); box-shadow: 0 0 0 1px rgba(63,208,238,.4), 0 0 46px rgba(30,91,255,.4); }
+.lx-lcard-media { position: relative; height: 270px; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #2c6bff 0%, #123a9c 45%, #0a1a45 80%); }
+.lx-lcard-media::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(143,216,234,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(143,216,234,.12) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to top, #000, transparent); }
+.lx-lcard-media::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to top, rgba(6,13,38,.85), transparent); }
+.lx-lcard-media img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.lx-lcard-media img.cut { height: 96%; width: auto; }
+.lx-lcard-media img.cover { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.lx-lcard:hover .lx-lcard-media img { transform: translateX(-50%) scale(1.05); }
+.lx-lcard-badge { position: absolute; z-index: 1; left: 12px; top: 12px; display: inline-flex; gap: 5px; align-items: center; padding: 5px 10px; border-radius: 999px; background: rgba(6,13,38,.55); border: 1px solid rgba(63,208,238,.5); color: #8fe6f5; font-weight: 800; font-size: 12px; backdrop-filter: blur(6px); }
+.lx-lcard-price { position: absolute; z-index: 1; right: 12px; bottom: 12px; padding: 7px 12px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); }
+.lx-lcard-price b { font-size: 17px; font-weight: 800; }
+.lx-lcard-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+.lx-lcard-area { color: #8fd8ea; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.lx-lcard h3 { font-size: 21px; line-height: 1.15; color: #fff; }
+.lx-lcard-meta { display: flex; gap: 6px; align-items: center; color: #9fb0d4; font-size: 13px; font-weight: 600; }
+.lx-lcard-meta svg { color: var(--turq); }
+.lx-lcard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 4px; }
+.lx-lcard-stats div { padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(143,216,234,.12); text-align: center; }
+.lx-lcard-stats dt { font-size: 11px; color: #9fb0d4; font-weight: 700; }
+.lx-lcard-stats dd { margin: 2px 0 0; font-size: 17px; font-weight: 800; display: flex; gap: 4px; align-items: center; justify-content: center; }
+.lx-lcard-stats dd svg { color: #f5b942; }
+.lx-lcard-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 8px; }
+.lx-lcard-cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 12px; background: linear-gradient(135deg, #1e5bff, #17b3d6); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 10px 24px -10px rgba(30,91,255,.8); transition: transform .2s; }
+.lx-lcard-cta:hover { transform: translateY(-2px); }
+.lx-lcard-link { display: inline-flex; align-items: center; gap: 4px; color: #c5d2f0; font-weight: 700; font-size: 14px; }
+.lx-lcard-link:hover { color: #fff; }
+
+/* Equipo: tarjetas de vidrio con foto a todo el ancho */
+.lx-crew > li.lx-mate { flex: 0 0 250px !important; }
+.lx-mate { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(143,216,234,.2); color: #fff; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+.lx-mate:hover { transform: translateY(-6px); border-color: rgba(63,208,238,.7); box-shadow: 0 0 40px rgba(30,91,255,.35); }
+.lx-mate-media { position: relative; height: 230px; overflow: hidden; background: linear-gradient(160deg, #1d4fd8, #0b2a7a 60%, #071a4d); }
+.lx-mate-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; filter: saturate(1.05); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.lx-mate:hover .lx-mate-media img { transform: scale(1.06); }
+.lx-mate-media::after { content: ''; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(6,13,38,.9), transparent); }
+.lx-mate-initials { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; font-weight: 800; color: rgba(255,255,255,.9); background: radial-gradient(circle at 50% 40%, #2c6bff, #0b2a7a 70%); }
+.lx-mate-tag { position: absolute; z-index: 1; left: 10px; top: 10px; display: inline-flex; gap: 5px; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(6,13,38,.55); border: 1px solid rgba(63,208,238,.5); color: #8fe6f5; font-weight: 800; font-size: 11.5px; backdrop-filter: blur(6px); }
+.lx-mate-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; margin-top: -34px; position: relative; z-index: 1; flex: 1; }
+.lx-mate-body b { font-size: 18px; color: #fff; }
+.lx-mate-body small { color: #8fd8ea; font-weight: 700; font-size: 13px; }
+.lx-mate-body p { color: #b7c4e2; font-size: 14px; line-height: 1.45; margin-top: 4px; }
+.lx-mate-body a { margin-top: auto; padding-top: 8px; display: inline-flex; gap: 4px; align-items: center; color: #fff; font-weight: 800; font-size: 14px; }
+.lx-crew { gap: 16px !important; }
+
+/* Sus derechos: ejemplos para tocar, sin animación */
+.lx-tryit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.lx-tryit small { color: #9fb0d4; font-weight: 700; margin-right: 2px; }
+.lx-tryit button { border: 1px solid rgba(143,216,234,.35); background: rgba(255,255,255,.06); color: #e6eeff; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.lx-tryit button:hover { border-color: var(--turq); color: #fff; }
+.lx-tryit button.on { background: var(--turq); border-color: var(--turq); color: #06122e; }
+
+@media (max-width: 720px) {
+  .lx-rail > .lx-rail-item { flex-basis: 78% !important; }
+  .lx-crew > li.lx-mate { flex-basis: 72% !important; }
+}
+
+.lx-lcard-link, .lx-lcard-cta { white-space: nowrap; }

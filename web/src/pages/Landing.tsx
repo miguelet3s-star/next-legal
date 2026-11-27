@@ -43,25 +43,19 @@ function TeamSection() {
         <p className="lx-kicker"><UsersThree weight="fill" size={18} /> Las personas detrás del proyecto</p>
         <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Conozca al equipo de Next Legal" /></h2>
         <p className="lx-sub" data-reveal>Estudiantes y profesionales hondureños que construimos esta plataforma para que encontrar un abogado deje de ser complicado.</p>
-        <ul className="lx-team-grid" data-reveal>
-          {abogados.map((l, i) => (
-            <li key={l.id} className="lx-member lx-member-lawyer" style={{ ['--d' as string]: i % 3 }}>
-              <img className="lx-member-photo" src={l.photo} alt={l.name} loading="lazy" />
-              <span className="lx-member-tag"><SealCheck weight="fill" size={14} /> Abogado</span>
-              <h3>{l.name}</h3>
-              <p className="lx-member-role">{categoryName(l.category)}</p>
-              <p className="lx-member-does">{l.bio}</p>
-              <Link to={`/abogado/${l.id}`} className="lx-link">Ver perfil</Link>
+        <ul className="lx-team-grid lx-crew" data-reveal>
+          {abogados.map((l) => (
+            <li key={l.id} className="lx-mate">
+              <div className="lx-mate-media"><img src={l.photo} alt={l.name} loading="lazy" /><span className="lx-mate-tag"><SealCheck weight="fill" size={13} /> Abogado</span></div>
+              <div className="lx-mate-body"><b>{l.name}</b><small>{categoryName(l.category)}</small><p>{l.bio}</p><Link to={`/abogado/${l.id}`}>Ver perfil <ArrowRight weight="bold" size={13} /></Link></div>
             </li>
           ))}
-          {equipo.map((m, i) => (
-            <li key={m.name} className="lx-member" style={{ ['--d' as string]: i % 3 }}>
-              {m.photo
-                ? <img className="lx-member-photo" src={m.photo} alt={m.name} loading="lazy" />
-                : <span className="lx-member-photo lx-member-initials" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
-              <h3>{m.name}</h3>
-              <p className="lx-member-role">{m.role}</p>
-              <p className="lx-member-does">{m.does}</p>
+          {equipo.map((m) => (
+            <li key={m.name} className="lx-mate">
+              <div className="lx-mate-media">
+                {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : <span className="lx-mate-initials" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
+              </div>
+              <div className="lx-mate-body"><b>{m.name}</b><small>{m.role}</small><p>{m.does}</p></div>
             </li>
           ))}
         </ul>
@@ -111,32 +105,26 @@ function openJoin(_via: 'correo', role: LeadRole = 'cliente') {
 }
 
 /* ---------- Ficha de abogado destacada ---------- */
-function ProCard({ l, i }: { l: Lawyer; i: number }) {
+function ProCard({ l }: { l: Lawyer; i?: number }) {
   return (
-    <article className="lx-pro lx-tilt" style={{ ['--d' as string]: i % 2 }}>
-      <div className="lx-pro-photo">
-        <img src={l.portrait ?? l.photo} alt={l.name} loading="lazy" className={l.portrait ? undefined : 'is-face'} />
-        <span className="lx-pro-badge"><SealCheck weight="fill" size={16} /> Verificado</span>
+    <article className="lx-lcard lx-tilt">
+      <div className="lx-lcard-media">
+        <img src={l.portrait ?? l.photo} alt={l.name} loading="lazy" className={l.portrait ? 'cut' : 'cover'} />
+        <span className="lx-lcard-badge"><SealCheck weight="fill" size={14} /> Verificado</span>
+        <span className="lx-lcard-price"><b>{formatLempiras(l.consultationPrice).replace('.00', '')}</b> / consulta</span>
       </div>
-      <div className="lx-pro-body">
-        <p className="lx-pro-area">{categoryName(l.category)}</p>
+      <div className="lx-lcard-body">
+        <p className="lx-lcard-area">{categoryName(l.category)}</p>
         <h3>{l.name}</h3>
-        <p className="lx-pro-meta"><MapPin weight="fill" size={16} /> {l.city} <span>Colegiado N.º {l.bar}</span></p>
-        <div className="lx-pro-price">
-          <b>{formatLempiras(l.consultationPrice).replace('.00', '')}</b>
-          <small>por consulta de 1 hora</small>
-        </div>
-        <dl className="lx-pro-stats">
-          <div><dt>Experiencia</dt><dd>{l.years} años</dd></div>
-          <div><dt>Casos resueltos</dt><dd>{l.casesSolved}</dd></div>
-          <div><dt>Calificación</dt><dd><Star weight="fill" size={20} className="star" /> {l.rating.toFixed(1)}</dd></div>
+        <p className="lx-lcard-meta"><MapPin weight="fill" size={14} /> {l.city} · N.º {l.bar}</p>
+        <dl className="lx-lcard-stats">
+          <div><dt>Años</dt><dd>{l.years}</dd></div>
+          <div><dt>Casos</dt><dd>{l.casesSolved}</dd></div>
+          <div><dt>Nota</dt><dd><Star weight="fill" size={14} /> {l.rating.toFixed(1)}</dd></div>
         </dl>
-        <ul className="lx-pro-helps">
-          {(l.helps ?? []).map((h) => <li key={h}><CheckCircle weight="fill" size={20} /> {h}</li>)}
-        </ul>
-        <div className="lx-pro-actions">
-          <Link to={`/agendar/${l.id}`} className="lx-btn"><CalendarCheck weight="fill" size={20} /> Agendar consulta</Link>
-          <Link to={`/abogado/${l.id}`} className="lx-link">Ver perfil completo</Link>
+        <div className="lx-lcard-actions">
+          <Link to={`/agendar/${l.id}`} className="lx-lcard-cta"><CalendarCheck weight="fill" size={18} /> Agendar</Link>
+          <Link to={`/abogado/${l.id}`} className="lx-lcard-link">Ver perfil <ArrowRight weight="bold" size={14} /></Link>
         </div>
       </div>
     </article>
@@ -236,8 +224,8 @@ export default function Landing() {
         <div className="lx-hero-grid">
           <div className="lx-hero-copy" data-reveal>
             <p className="lx-kicker"><Sparkle weight="fill" size={18} /> Abogados verificados, en línea y en persona</p>
-            <h1>El abogado que usted necesita, a un toque de distancia.</h1>
-            <p className="lx-lead">Abogados de trayectoria, precios claros desde el inicio y su caso siempre a la vista. Desde su celular, esté donde esté.</p>
+            <h1>El abogado que usted necesita, desde su celular.</h1>
+            <p className="lx-lead">Abogados de trayectoria, precios claros desde el inicio y su caso siempre a la vista, esté donde esté.</p>
             <div className="lx-ctas">
               <button type="button" className="lx-btn lx-btn-lg" onClick={() => openJoin('correo')}>
                 <span>Crear mi cuenta con correo</span>
@@ -310,33 +298,13 @@ const EJEMPLOS = ['me corrieron sin aguinaldo', 'el papá del niño no da pensi�
 // Datos cortos de todas las guías, para la cinta en movimiento.
 const DATOS = GUIAS.flatMap((g) => g.derechos.map((d) => ({ cat: g.id, t: d.t, ley: d.ley })))
 
-/** Escribe y borra ejemplos solo, letra por letra, mientras la persona no esté escribiendo. */
-function useTypewriter(on: boolean) {
-  const [text, setText] = useState(reduceMotion() ? EJEMPLOS[0] : '')
-  useEffect(() => {
-    if (!on || reduceMotion()) return
-    let i = 0, n = 0, dir = 1, t = 0
-    const tick = () => {
-      const full = EJEMPLOS[i]
-      n += dir
-      setText(full.slice(0, n))
-      let wait = dir > 0 ? 85 + Math.random() * 70 : 30
-      if (dir > 0 && n >= full.length) { dir = -1; wait = 3600 }
-      else if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % EJEMPLOS.length; wait = 400 }
-      t = window.setTimeout(tick, wait)
-    }
-    t = window.setTimeout(tick, 600)
-    return () => clearTimeout(t)
-  }, [on])
-  return text
-}
 
 function RightsSection() {
   const navigate = useNavigate()
   const [typed, setTyped] = useState('')
-  const [touched, setTouched] = useState(false)
-  const demo = useTypewriter(!touched)
-  const text = touched ? typed : demo
+  const [pick, setPick] = useState(0) // reinicia la caja al tocar un ejemplo
+  const ejemplo = !typed.trim()
+  const text = ejemplo ? EJEMPLOS[0] : typed
   const e = entender(text)
   const g = e.cat ? GUIAS.find((x) => x.id === e.cat) : null
   const buscar = (q: string) => {
@@ -352,9 +320,12 @@ function RightsSection() {
         <div className="lx-rights-copy" data-reveal>
           <p className="lx-kicker lx-kicker-light"><Sparkle weight="fill" size={18} /> Gratis y sin crear cuenta</p>
           <h2 className="lx-wsplit"><Words text="Conozca sus derechos" /></h2>
-          <p>Escriba su problema como usted lo diría, o dígalo con el micrófono. Le explicamos lo que dice la ley, en palabras sencillas.</p>
-          <CaseSearch onSearch={buscar} onType={setTyped} onFocus={() => setTouched(true)} placeholder={touched ? 'Escríbalo con sus palabras' : `${demo}▏`} className="lx-case-search" />
-          <p className="lx-rights-hint">{touched ? 'Mientras escribe, le decimos de qué trata su caso.' : 'Ejemplo de lo que puede escribir'}</p>
+          <p>¿Le pasó algo? Cuéntelo como se lo contaría a un amigo y le mostramos, gratis, lo que dice la ley.</p>
+          <CaseSearch key={pick} initial={typed} voice={false} onSearch={buscar} onType={setTyped} placeholder="Escriba aquí lo que le pasó" className="lx-case-search" />
+          <div className="lx-tryit">
+            <small>Pruebe con</small>
+            {EJEMPLOS.slice(0, 4).map((x) => <button key={x} type="button" className={typed === x ? 'on' : ''} onClick={() => { setTyped(x); setPick((n) => n + 1) }}>{x}</button>)}
+          </div>
         </div>
 
         <div className="lx-reader" data-reveal aria-live="polite">
@@ -362,7 +333,7 @@ function RightsSection() {
             <div className="lx-reader-card lx-tilt" key={g.id}>
               <div className="lx-reader-head">
                 <span className="lx-reader-ic"><Icon size={30} weight="fill" /></span>
-                <div><small>Su caso es de</small><b>{categoryName(g.id)}</b></div>
+                <div><small>{ejemplo ? 'Ejemplo · su caso sería de' : 'Su caso es de'}</small><b>{categoryName(g.id)}</b></div>
               </div>
               {e.temas.length > 0 && (
                 <div className="lx-reader-tags">
@@ -375,7 +346,7 @@ function RightsSection() {
                   <li key={d.t} style={{ ['--d' as string]: i }}><CheckCircle weight="fill" size={22} /><div><b>{d.t}</b><small>{d.d}</small></div></li>
                 ))}
               </ul>
-              <Link to={`/derechos/${g.id}${touched && typed ? `?q=${encodeURIComponent(typed)}` : ''}`} className="lx-reader-go">Leer la guía completa <ArrowRight weight="bold" size={18} /></Link>
+              <Link to={`/derechos/${g.id}${!ejemplo ? `?q=${encodeURIComponent(typed)}` : ''}`} className="lx-reader-go">Leer la guía completa <ArrowRight weight="bold" size={18} /></Link>
             </div>
           ) : (
             <div className="lx-reader-card lx-reader-empty" key="vacio">
@@ -457,7 +428,6 @@ function HeroStory() {
             <div className="lx-sc lx-sc-ask">
               <p className="lx-sc-hi">¿Cuál es su problema?</p>
               <div className="lx-sc-input"><MagnifyingGlass weight="bold" size={18} /><span>{typed}<i className="lx-caret" /></span></div>
-              <div className="lx-sc-mic"><span /><span /><span /><span /><span /></div>
             </div>
           )}
           {scene === 1 && (

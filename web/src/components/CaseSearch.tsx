@@ -16,7 +16,7 @@ function makeRec(): Rec | null {
 }
 
 /** Caja "¿Cuál es su problema?": se escribe como uno habla, o se dicta con el micrófono. */
-export function CaseSearch({ initial = '', onSearch, onType, onFocus, placeholder = 'Escríbalo con sus palabras', className = 'hero-search' }: { initial?: string; onSearch: (q: string) => void; onType?: (q: string) => void; onFocus?: () => void; placeholder?: string; className?: string }) {
+export function CaseSearch({ initial = '', onSearch, onType, onFocus, placeholder = 'Escríbalo con sus palabras', className = 'hero-search', voice = true }: { initial?: string; onSearch: (q: string) => void; onType?: (q: string) => void; onFocus?: () => void; placeholder?: string; className?: string; voice?: boolean }) {
   const [q, setQ] = useState(initial)
   const [listening, setListening] = useState(false)
   const [canSpeak] = useState(() => typeof window !== 'undefined' && makeRec() !== null)
@@ -50,7 +50,7 @@ export function CaseSearch({ initial = '', onSearch, onType, onFocus, placeholde
     <form className={className} onSubmit={submit} role="search">
       <MagnifyingGlass size={22} weight="bold" />
       <input value={q} onChange={(e) => { setQ(e.target.value); onType?.(e.target.value) }} onFocus={onFocus} placeholder={listening ? 'Le escuchamos…' : placeholder} aria-label="Escriba su problema" enterKeyHint="search" />
-      {canSpeak && (
+      {voice && canSpeak && (
         <button type="button" className={`mic-btn ${listening ? 'on' : ''}`} onClick={talk} aria-label={listening ? 'Dejar de escuchar' : 'Decirlo con la voz'} aria-pressed={listening}>
           <Microphone size={22} weight="fill" />
         </button>
