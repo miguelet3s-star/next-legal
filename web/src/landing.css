@@ -1923,3 +1923,4 @@ html { scroll-padding-top: 84px; }
 .lx-hud .lx-reader-head { gap: 22px; padding-left: 8px; }
 @media (max-width: 720px) { .lx-hud.lx-reader-card { padding: 22px 20px; } }
 @media (max-width: 720px) { .lx-radar { width: 330px; height: 330px; margin: -165px 0 0 -165px; } }
+@media (max-width: 720px) { .lx-radar { display: none; } }
