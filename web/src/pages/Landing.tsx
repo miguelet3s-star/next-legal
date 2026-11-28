@@ -311,6 +311,7 @@ function RightsSection() {
     navigate(cat ? `/derechos/${cat}?q=${encodeURIComponent(q)}` : `/derechos?q=${encodeURIComponent(q)}`)
   }
   const Icon = g ? categoryIcons[g.id] : Scales
+  const pistas = e.cat ? Math.min(5, Math.max(1, Math.round(e.puntos[e.cat] / 2))) : 0
   return (
     <section className="lx-rights" id="derechos">
       <LiveLines />
@@ -328,11 +329,19 @@ function RightsSection() {
         </div>
 
         <div className="lx-reader" data-reveal aria-live="polite">
+          <div className="lx-radar" aria-hidden="true"><i /><i /><i /><span className="lx-radar-sweep" /></div>
           {g ? (
-            <div className="lx-reader-card lx-tilt" key={g.id}>
+            <div className="lx-reader-card lx-hud" key={g.id}>
+              <span className="lx-hud-c tl" /><span className="lx-hud-c tr" /><span className="lx-hud-c bl" /><span className="lx-hud-c br" />
+              <span className="lx-hud-scan" key={text} aria-hidden="true" />
+              <div className="lx-hud-top"><span>Análisis del caso</span><span className="lx-hud-live"><i /> {ejemplo ? 'Ejemplo' : 'En vivo'}</span></div>
               <div className="lx-reader-head">
-                <span className="lx-reader-ic"><Icon size={30} weight="fill" /></span>
-                <div><small>{ejemplo ? 'Ejemplo · su caso sería de' : 'Su caso es de'}</small><b>{categoryName(g.id)}</b></div>
+                <span className="lx-reader-ic lx-hex"><Icon size={30} weight="fill" /><i className="lx-hex-ring" aria-hidden="true" /></span>
+                <div><small>{ejemplo ? 'Su caso sería de' : 'Su caso es de'}</small><b>{categoryName(g.id)}</b></div>
+              </div>
+              <div className="lx-meter" aria-label={`Pistas encontradas: ${pistas} de 5`}>
+                <small>Pistas encontradas</small>
+                <span>{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < pistas ? 'on' : ''} style={{ ['--d' as string]: k }} />)}</span>
               </div>
               {e.temas.length > 0 && (
                 <div className="lx-reader-tags">
@@ -342,13 +351,14 @@ function RightsSection() {
               )}
               <ul className="lx-reader-list">
                 {g.derechos.slice(0, 3).map((d, i) => (
-                  <li key={d.t} style={{ ['--d' as string]: i }}><CheckCircle weight="fill" size={22} /><div><b>{d.t}</b><small>{d.d}</small></div></li>
+                  <li key={d.t} style={{ ['--d' as string]: i }}><span className="lx-hud-n">0{i + 1}</span><div><b>{d.t}</b><small>{d.d}</small></div></li>
                 ))}
               </ul>
               <Link to={`/derechos/${g.id}${!ejemplo ? `?q=${encodeURIComponent(typed)}` : ''}`} className="lx-reader-go">Leer la guía completa <ArrowRight weight="bold" size={18} /></Link>
             </div>
           ) : (
-            <div className="lx-reader-card lx-reader-empty" key="vacio">
+            <div className="lx-reader-card lx-hud lx-reader-empty" key="vacio">
+              <span className="lx-hud-c tl" /><span className="lx-hud-c tr" /><span className="lx-hud-c bl" /><span className="lx-hud-c br" />
               <span className="lx-reader-ic"><Scales size={30} weight="fill" /></span>
               <b>{text.trim() ? 'Siga contando…' : 'Cuéntenos qué le pasó'}</b>
               <small>Por ejemplo: «{EJEMPLOS[1]}»</small>
