@@ -1823,3 +1823,31 @@ html { scroll-padding-top: 84px; }
 }
 
 .lx-lcard-link, .lx-lcard-cta { white-space: nowrap; }
+
+/* ================= Rendimiento (27-nov, 5): mismo diseño, menos trabajo para el celular ================= */
+/* Sin desenfoque detrás de tarjetas y barras: se reemplaza por fondos casi opacos (el desenfoque se recalcula en cada cuadro del scroll) */
+.lx *, .lx *::before, .lx *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.lx-nav-fixed.is-scrolled { background: rgba(8,17,46,.96) !important; }
+.lx-lcard, .lx-mate { background: linear-gradient(180deg, #111d45, #0b1534) !important; }
+.lx-stats > div { background: #0d1940 !important; }
+.lx-float { background: #0b1736 !important; }
+.lx-orbit li span { background: #0f1d47 !important; }
+.lx-lcard-badge, .lx-mate-tag { background: rgba(6,13,38,.85) !important; }
+/* Brillo del teléfono: fijo, solo late con opacidad (antes giraba desenfocado en cada cuadro) */
+.lx-phone-wrap .lx-phone-holo { animation: lx-holo-pulse 4s ease-in-out infinite !important; filter: blur(18px) !important; background: conic-gradient(from 210deg, #1e5bff, #17b3d6, #7a5cff, #17b3d6, #1e5bff) !important; will-change: opacity; }
+@keyframes lx-holo-pulse { 50% { opacity: .55; } }
+/* Bordes de las cifras: neón fijo, sin girar */
+.lx-stats > div::after { animation: none !important; background: none !important; }
+.lx-stats > div { border-color: rgba(63,208,238,.35) !important; box-shadow: inset 0 0 24px rgba(30,91,255,.12); }
+/* Palabras clave del manifiesto: degradado quieto */
+.lx-manifesto-text span.k { animation: none !important; filter: none !important; }
+/* Luz del mouse sin mezcla de capas */
+.lx-spot { mix-blend-mode: normal !important; background: radial-gradient(closest-side, rgba(23,179,214,.16), transparent 70%) !important; }
+/* Fotos: sin cambios de filtro */
+.lx-mate-media img { filter: none !important; }
+/* Entradas más ágiles: el contenido llega a tiempo y no parece trabado */
+.lx [data-reveal] { transition-duration: .8s !important; transition-delay: calc(var(--d, 0) * 80ms) !important; transform: translateY(28px); }
+.lx-wsplit .w > i { transition-duration: .9s !important; transition-delay: calc(var(--i, 0) * 60ms) !important; }
+.lx .lx-compare-row[data-reveal="row"] { transform: translateX(-24px); }
+.lx .lx-faq details[data-reveal] { transform: translateX(24px); }
+.lx-compare-row .lx-mk { transition-delay: calc(var(--d, 0) * 80ms + .3s) !important; }

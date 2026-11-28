@@ -204,7 +204,6 @@ export default function Landing() {
   const launched = useLaunched()
   return (
     <div className="lx">
-      <LiveLines tone="light" className="lx-page-bg" />
       {/* 1. Quién es el abogado */}
       <nav className={`lx-nav lx-nav-fixed ${scrolled ? 'is-scrolled' : ''} ${atJoin ? 'is-hidden' : ''}`} aria-label="Navegación principal">
         <BrandLogo tone="light" className="lx-nav-logo" />
@@ -521,10 +520,14 @@ function Manifesto() {
       const p = (innerHeight * 0.9 - r.top) / (r.height * 1.25)
       el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3))
     }
+    // Solo escucha el scroll mientras la sección está en pantalla.
     const on = () => { if (!raf) raf = requestAnimationFrame(paint) }
-    paint()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { paint(); window.addEventListener('scroll', on, { passive: true }) }
+      else window.removeEventListener('scroll', on)
+    })
+    io.observe(el)
+    return () => { io.disconnect(); window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
   }, [])
   const words = MANIFIESTO.split(' ')
   return (

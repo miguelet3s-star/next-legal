@@ -18,7 +18,7 @@ export function LiveLines({ tone = 'dark', className = '' }: { tone?: 'dark' | '
     const start = performance.now()
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) // menos píxeles que dibujar: igual de nítido a la vista
       const r = canvas.getBoundingClientRect()
       w = r.width; h = r.height
       canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr))

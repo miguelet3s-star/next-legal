@@ -1,30 +1,36 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import Chat from './components/Chat'
-import { ClientLayout, LawyerLayout } from './components/Layout'
 import { signOut } from './lib/session'
-import Booking from './pages/Booking'
-import { CaseDetail, CaseList } from './pages/Cases'
-import Consultas from './pages/Consultas'
-import CorreoPreview from './pages/CorreoPreview'
-import Espera from './pages/Espera'
-import Derechos, { DerechoGuia } from './pages/Derechos'
 import { PublicShell } from './components/PublicShell'
-import Documentos from './pages/Documentos'
-import Home from './pages/Home'
-import KioskLeads from './pages/KioskLeads'
 import Landing from './pages/Landing'
-import LawyerProfile from './pages/LawyerProfile'
-import Login from './pages/Login'
-import Pagos from './pages/Pagos'
-import Perfil from './pages/Perfil'
-import Search from './pages/Search'
-import Agenda from './pages/despacho/Agenda'
-import { DeskCaseDetail, DeskCaseList } from './pages/despacho/Casos'
-import Clientes from './pages/despacho/Clientes'
-import Hoy from './pages/despacho/Hoy'
-import Ingresos from './pages/despacho/Ingresos'
-import DeskPerfil from './pages/despacho/Perfil'
+
+// Solo la portada se carga de entrada; el resto de pantallas se descarga al abrirlas.
+const Chat = lazy(() => import('./components/Chat'))
+const ClientLayout = lazy(() => import('./components/Layout').then((m) => ({ default: m.ClientLayout })))
+const LawyerLayout = lazy(() => import('./components/Layout').then((m) => ({ default: m.LawyerLayout })))
+const Booking = lazy(() => import('./pages/Booking'))
+const CaseDetail = lazy(() => import('./pages/Cases').then((m) => ({ default: m.CaseDetail })))
+const CaseList = lazy(() => import('./pages/Cases').then((m) => ({ default: m.CaseList })))
+const Consultas = lazy(() => import('./pages/Consultas'))
+const CorreoPreview = lazy(() => import('./pages/CorreoPreview'))
+const Espera = lazy(() => import('./pages/Espera'))
+const Derechos = lazy(() => import('./pages/Derechos'))
+const DerechoGuia = lazy(() => import('./pages/Derechos').then((m) => ({ default: m.DerechoGuia })))
+const Documentos = lazy(() => import('./pages/Documentos'))
+const Home = lazy(() => import('./pages/Home'))
+const KioskLeads = lazy(() => import('./pages/KioskLeads'))
+const LawyerProfile = lazy(() => import('./pages/LawyerProfile'))
+const Login = lazy(() => import('./pages/Login'))
+const Pagos = lazy(() => import('./pages/Pagos'))
+const Perfil = lazy(() => import('./pages/Perfil'))
+const Search = lazy(() => import('./pages/Search'))
+const Agenda = lazy(() => import('./pages/despacho/Agenda'))
+const DeskCaseDetail = lazy(() => import('./pages/despacho/Casos').then((m) => ({ default: m.DeskCaseDetail })))
+const DeskCaseList = lazy(() => import('./pages/despacho/Casos').then((m) => ({ default: m.DeskCaseList })))
+const Clientes = lazy(() => import('./pages/despacho/Clientes'))
+const Hoy = lazy(() => import('./pages/despacho/Hoy'))
+const Ingresos = lazy(() => import('./pages/despacho/Ingresos'))
+const DeskPerfil = lazy(() => import('./pages/despacho/Perfil'))
 
 const KIOSK_KEY = 'nextlegal.kiosk'
 const IDLE_MS = 90_000
@@ -67,6 +73,7 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <KioskIdle />
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/entrar" element={<Login />} />
@@ -113,6 +120,7 @@ export default function App() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }
