@@ -979,3 +979,12 @@ html, body { overflow-x: clip; } /* "hidden" rompía la barra lateral fija al de
   .ctx-lead { font-size: 17px; }
   .ctx-groups { grid-template-columns: 1fr; }
 }
+
+/* ── Búsqueda que responde a lo que escribió (27-nov) ── */
+.ctx-understood { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--blue); }
+.ctx-understood .understood-ic { background: var(--blue); }
+.ctx-understood .ctx-kicker { margin: 0 0 2px; font-size: 12px; }
+.ctx-understood .ctx-said { font-style: italic; }
+.ctx-law { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-weight: 800; color: var(--blue); font-size: 15px; }
+.lawyer-result.fits { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); box-shadow: 0 10px 30px -20px rgba(30, 91, 255, .6); }
+.fit-tag { display: inline-flex; gap: 6px; align-items: center; margin: 0 0 6px; padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 13px; font-weight: 800; }

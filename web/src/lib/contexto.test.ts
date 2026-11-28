@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { calcularDespido, comprender, datosDe } from './contexto'
+import { abogadosPara, calcularDespido, comprender, datosDe } from './contexto'
+import { lawyers } from '../data/mock'
 
 // El mismo tema, visto desde cada lado: la situación tiene que ser la del que escribe.
 const CASOS: [string, string][] = [
@@ -36,6 +37,16 @@ const CASOS: [string, string][] = [
   ['estoy en estados unidos y necesito que mi mama firme por mi', 'poder'],
   ['quiero abrir una pulperia', 'negocio'],
   ['mi socio se quedo con las ganancias', 'socio'],
+  ['mi patron no me quiere pagar las vacaciones', 'vacaciones'],
+  ['quiero quitarle los hijos a mi ex', 'custodia'],
+  ['me quiero casar', 'matrimonio'],
+  ['la policia se llevo a mi esposo sin orden', 'familiar-detenido'],
+  ['me hackearon el whatsapp y piden dinero', 'estafa'],
+  ['me vendieron un terreno que ya estaba vendido', 'doble-venta'],
+  ['el dueño del cuarto me saco mis cosas', 'inquilino'],
+  ['necesito la partida de mi hijo', 'dni-partida'],
+  ['me deben 3 quincenas', 'salario'],
+  ['quiero que el papa de mi hijo le de el apellido', 'reconocer'],
 ]
 
 describe('comprender: quién es la persona en el caso', () => {
@@ -80,5 +91,22 @@ describe('datos y cálculo', () => {
   it('lo calcula solo para un despido con tiempo trabajado', () => {
     expect(comprender('me despidieron despues de 2 años de trabajar, ganaba 12 mil').calculo?.monto).toBe(36000)
     expect(comprender('me despidieron').calculo).toBeUndefined()
+  })
+})
+
+describe('abogadosPara: la lista responde a lo que escribió', () => {
+  it('lee el texto aunque venga con el tema elegido', () => {
+    const r = abogadosPara('me acosa mi jefe', lawyers, 'laboral')
+    expect(r.ctx?.situacion?.id).toBe('acoso')
+    expect(r.lista[0].razon).toBe('Acoso laboral')
+  })
+  it('pone primero al que atiende justo la situación', () => {
+    expect(abogadosPara('murio mi papa y no dejo testamento', lawyers).lista[0].lawyer.specialties).toContain('Compra y venta de terrenos')
+    expect(abogadosPara('quiero divorciarme', lawyers).lista[0].razon).toMatch(/Divorcio/)
+  })
+  it('una extorsión trae abogados penales aunque no se nombre el tema', () => {
+    const r = abogadosPara('me mandan mensajes que me van a matar si no pago', lawyers)
+    expect(r.cat).toBe('penal')
+    expect(r.lista.length).toBeGreaterThan(0)
   })
 })

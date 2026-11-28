@@ -2,10 +2,10 @@
 // caso (¿la despidieron o quiere despedir?, ¿le deben o debe?, ¿lo detuvieron a él o a su hermano?),
 // QUÉ quiere saber (cuánto le toca, si es legal, qué hacer, si está a tiempo, cuánto cuesta),
 // si es URGENTE y los DATOS que dio (cuánto ganaba, cuánto tiempo trabajó, hace cuánto pasó).
-import type { CategoryId } from '../data/mock'
+import type { CategoryId, Lawyer } from '../data/mock'
 import { SITUACIONES, situacionesDe } from '../data/situaciones'
 import type { Situacion } from '../data/situaciones'
-import { coincide, entender, limpiar, palabras, sonido } from './indexador'
+import { ATIENDE, buscarAbogados, coincide, entender, limpiar, palabras, sonido } from './indexador'
 import type { Entendido } from './indexador'
 
 export type Pide = 'cuanto' | 'costo' | 'plazo' | 'legal' | 'pasos'
@@ -164,3 +164,54 @@ export function tiempo(dias: number): string {
 
 /** Lo que la persona escribió en «Sus derechos» y pasa a la cita con el abogado. */
 export const BORRADOR_CASO = 'nl-caso-borrador'
+
+// Qué especialidad de abogado atiende cada situación (se compara con la ficha del abogado).
+const BUSCA: Record<string, string[]> = {
+  despido: ['despido', 'prestaciones', 'indemnizaciones', 'reintegro', 'juicios laborales'], decimos: ['prestaciones', 'salarios'], salario: ['salarios', 'prestaciones'],
+  horas: ['salarios', 'contratos laborales'], vacaciones: ['prestaciones', 'salarios'], renuncia: ['prestaciones', 'contratos laborales'], embarazo: ['despido', 'reintegro'],
+  acoso: ['acoso'], 'accidente-trabajo': ['seguridad social', 'indemnizaciones'], seguro: ['seguridad social'], patrono: ['contratos laborales', 'negociacion'],
+  'pedir-pension': ['pension'], 'me-piden-pension': ['pension'], divorcio: ['divorcio'], visitas: ['custodia'], custodia: ['custodia'], matrimonio: ['orientacion familiar', 'divorcio'],
+  violencia: ['orientacion familiar', 'custodia', 'divorcio'], 'me-denunciaron-violencia': ['defensa penal', 'audiencias'], reconocer: ['orientacion familiar', 'pension'],
+  'familiar-detenido': ['defensa penal', 'medidas cautelares'], 'me-acusan': ['defensa penal', 'audiencias'], robo: ['defensa penal'], estafa: ['defensa penal'],
+  extorsion: ['defensa penal'], abuso: ['defensa penal'], denunciar: ['defensa penal'],
+  'me-deben': ['cobro de deudas'], 'yo-debo': ['cobro de deudas', 'orientacion legal'], 'demanda-embargo': ['cobro de deudas'], choque: ['responsabilidad civil'],
+  incumplio: ['contratos', 'responsabilidad civil'], fiador: ['cobro de deudas', 'contratos'],
+  invasion: ['terrenos'], herencia: ['terrenos', 'orientacion legal'], inquilino: ['contratos', 'orientacion legal'], casero: ['contratos', 'cobro de deudas'],
+  comprar: ['terrenos'], 'doble-venta': ['terrenos', 'contratos'], linderos: ['terrenos'], 'sin-escritura': ['terrenos'],
+  corregir: ['orientacion legal'], 'dni-partida': ['orientacion legal'], poder: ['orientacion legal', 'contratos'], pasaporte: ['orientacion legal'], autenticar: ['orientacion legal'],
+  negocio: ['constitucion de empresas', 'emprendimiento'], socio: ['contratos comerciales', 'constitucion de empresas'], sar: ['emprendimiento', 'contratos comerciales'], marca: ['emprendimiento', 'constitucion de empresas'],
+}
+
+export interface Recomendado { lawyer: Lawyer; razon?: string }
+
+/** La especialidad de la ficha que atiende justo esta situación y qué tan directa es (0 = la principal). */
+function razonDe(l: Lawyer, s: Situacion | undefined): { esp: string; rango: number } | undefined {
+  if (!s) return undefined
+  const busca = (BUSCA[s.id] ?? []).map((b) => palabras(b))
+  let mejor: { esp: string; rango: number } | undefined
+  for (const esp of l.specialties) {
+    const ws = palabras(esp)
+    const rango = busca.findIndex((b) => b.every((r) => ws.some((w) => coincide(w, r) || coincide(r, w))))
+    if (rango >= 0 && (!mejor || rango < mejor.rango)) mejor = { esp, rango }
+  }
+  return mejor
+}
+
+/**
+ * Abogados para lo que escribió la persona: del tema de su situación (o del que eligió), primero los
+ * que atienden justo esa situación, luego los de su ciudad y mejor calificados. Cada uno trae la razón.
+ */
+export function abogadosPara(texto: string, todos: Lawyer[], cat?: CategoryId | null): { ctx: Contexto | null; cat: CategoryId | null; lista: Recomendado[] } {
+  const ctx = texto.trim() ? comprender(texto) : null
+  const sit = ctx?.situacion && (!cat || ctx.situacion.cat === cat) ? ctx.situacion : undefined
+  const tema = cat ?? sit?.cat ?? ctx?.entendido.cat ?? null
+  if (!tema) {
+    const r = ctx ? buscarAbogados(texto, todos).lista : todos
+    return { ctx, cat: null, lista: (r.length ? r : todos).map((lawyer) => ({ lawyer })) }
+  }
+  const ciudad = ctx?.entendido.ciudad
+  const pool = todos.filter((l) => l.category === (ATIENDE[tema] ?? tema)).map((lawyer) => ({ lawyer, r: razonDe(lawyer, sit) }))
+  const rango = (x: { r?: { rango: number } }) => x.r?.rango ?? 99
+  pool.sort((a, b) => rango(a) - rango(b) || Number(b.lawyer.city === ciudad) - Number(a.lawyer.city === ciudad) || b.lawyer.rating - a.lawyer.rating || b.lawyer.reviews - a.lawyer.reviews)
+  return { ctx: ctx && sit ? { ...ctx, situacion: sit } : ctx, cat: tema, lista: pool.map(({ lawyer, r }) => ({ lawyer, razon: r?.esp })) }
+}

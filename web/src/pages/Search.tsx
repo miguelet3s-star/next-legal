@@ -1,11 +1,11 @@
-import { CheckCircle, Clock, MapPin, Lightbulb } from '@phosphor-icons/react'
+import { ArrowRight, CheckCircle, Clock, Lightbulb, MapPin, Phone, Sparkle, Star, Warning } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { CategoryId } from '../data/mock'
 import { categories, lawyers } from '../data/mock'
 import { Stars, categoryIcons, categoryName } from '../components/ui'
 import { CaseSearch } from '../components/CaseSearch'
-import { ATIENDE, buscarAbogados } from '../lib/indexador'
+import { PIDE_TEXTO, abogadosPara } from '../lib/contexto'
 import { LawyerArch } from '../components/visual'
 import { useApp } from '../lib/app'
 import { asset } from '../lib/asset'
@@ -26,34 +26,49 @@ export default function Search() {
   const [mode, setMode] = useState<ModeFilter>('Todos')
   const ref = today()
 
-  // El indexador entiende lo que la persona escribió y ordena a los abogados; si no entiende, se muestran todos y los temas.
-  const { entendido, base } = useMemo(() => {
-    if (cat) return { entendido: null, base: lawyers.filter((l) => l.category === (ATIENDE[cat] ?? cat)) }
-    if (!q.trim()) return { entendido: null, base: lawyers }
-    const r = buscarAbogados(q, lawyers)
-    return { entendido: r.entendido, base: r.lista.length ? r.lista : lawyers }
-  }, [cat, q])
-  const perdido = !!q.trim() && !cat && !entendido?.cat && base === lawyers
-  const results = base.filter((l) => {
+  // Se lee lo que la persona escribió (aunque venga con un tema ya elegido): quién es en el caso, qué quiere
+  // y qué abogado atiende justo eso. Si no se entiende, se muestran todos y los temas.
+  const { ctx, cat: shown, lista } = useMemo(() => abogadosPara(q, lawyers, cat), [cat, q])
+  const sit = ctx?.situacion
+  const perdido = !!q.trim() && !shown
+  const results = lista.filter(({ lawyer: l }) => {
     const modes = db.settings[l.id]?.modes ?? l.modes
     return mode === 'Todos' || modes.includes(mode)
   })
-  const shown = cat ?? entendido?.cat ?? null
   const label = shown ? categoryName(shown) : 'Todos los abogados'
+  const recomendados = results.filter((r) => r.razon).length
   const search = (text: string) => { setParams({ q: text }); setMode('Todos') }
+  const elegirTema = (c: CategoryId) => setParams(q ? { cat: c, q } : { cat: c })
 
   return (
     <div className="page">
       <CaseSearch key={q} initial={q} onSearch={search} className="hero-search search-box" />
 
-      {entendido?.cat && (
-        <div className="understood" role="status">
-          <span className="understood-ic">{(() => { const I = categoryIcons[entendido.cat]; return <I size={30} weight="fill" /> })()}</span>
+      {sit && (
+        <div className="understood ctx-understood" role="status">
+          <span className="understood-ic">{(() => { const I = categoryIcons[sit.cat]; return <I size={30} weight="fill" /> })()}</span>
           <div>
-            <p>Su caso es de <b>{categoryName(entendido.cat)}</b></p>
-            {entendido.temas.length > 0 && <small>Entendimos: {entendido.temas.join(' · ')}{entendido.ciudad ? ` · ${entendido.ciudad}` : ''}</small>}
-            <small><Link to={`/sus-derechos/${entendido.cat}`} className="link-btn">Lea sus derechos sobre este tema</Link></small>
-            {entendido.otra && <small>También puede ser: <button type="button" className="link-btn" onClick={() => setParams({ cat: entendido.otra! })}>{categoryName(entendido.otra)}</button></small>}
+            <small className="ctx-kicker"><Sparkle size={14} weight="fill" /> Lo que entendimos de su caso</small>
+            <p><b>{sit.titulo}</b></p>
+            <small>{sit.rol}{ctx?.pide ? ` · Quiere saber ${PIDE_TEXTO[ctx.pide]}` : ''}{ctx?.entendido.ciudad ? ` · ${ctx.entendido.ciudad}` : ''}</small>
+            <small className="ctx-said">Usted escribió: «{q}»</small>
+            <Link to={`/sus-derechos/${sit.cat}?q=${encodeURIComponent(q)}&s=${sit.id}`} className="ctx-law">Lo que dice la ley sobre su caso <ArrowRight size={16} weight="bold" /></Link>
+          </div>
+        </div>
+      )}
+      {sit && ctx?.urgente && sit.alerta && (
+        <div className="ctx-alert" role="alert">
+          <Warning size={26} weight="fill" />
+          <div><b>{sit.alerta.texto}</b><div className="ctx-alert-tels">{sit.alerta.tels.map((t) => <a key={t.n} href={`tel:${t.n}`} className="btn"><Phone size={18} weight="fill" /> {t.label}</a>)}</div></div>
+        </div>
+      )}
+      {!sit && shown && q.trim() && (
+        <div className="understood" role="status">
+          <span className="understood-ic">{(() => { const I = categoryIcons[shown]; return <I size={30} weight="fill" /> })()}</span>
+          <div>
+            <p>Su caso es de <b>{categoryName(shown)}</b></p>
+            {ctx && ctx.entendido.temas.length > 0 && <small>Entendimos: {ctx.entendido.temas.join(' · ')}</small>}
+            <small>Si nos cuenta un poco más (qué pasó y qué quiere lograr), le mostramos primero a quien atiende justo eso.</small>
           </div>
         </div>
       )}
@@ -64,7 +79,7 @@ export default function Search() {
             <p>No entendimos bien su caso</p>
             <small>Toque el tema que más se parezca, o dígalo con otras palabras.</small>
             <div className="lost-topics">
-              {categories.map((c) => { const I = categoryIcons[c.id]; return <button key={c.id} type="button" onClick={() => setParams({ cat: c.id })}><I size={22} weight="fill" /> {c.name.replace('Derecho de ', '').replace('Derecho ', '')}</button> })}
+              {categories.map((c) => { const I = categoryIcons[c.id]; return <button key={c.id} type="button" onClick={() => elegirTema(c.id)}><I size={22} weight="fill" /> {c.name.replace('Derecho de ', '').replace('Derecho ', '')}</button> })}
             </div>
           </div>
         </div>
@@ -73,13 +88,13 @@ export default function Search() {
       <header className={`search-head ${shown ? 'has-photo' : ''}`} style={shown ? { backgroundImage: `linear-gradient(90deg, rgba(14,31,71,.96) 40%, rgba(14,31,71,.35)), url(${asset(TOPIC_PHOTO[shown])})` } : undefined}>
         <p>Abogados para</p>
         <h1>{label}</h1>
-        <span>{results.length === 1 ? '1 abogado disponible' : `${results.length} abogados disponibles`}</span>
+        <span>{results.length === 1 ? '1 abogado disponible' : `${results.length} abogados disponibles`}{recomendados > 0 ? ` · ${recomendados === 1 ? '1 atiende' : `${recomendados} atienden`} justo su caso` : ''}</span>
       </header>
 
       <div className="filters">
         <div className="topic-chips" role="group" aria-label="Tema">
-          <button aria-pressed={!cat} className={cat ? '' : 'active'} onClick={() => setParams({})}>Todos</button>
-          {categories.map((c) => <button key={c.id} aria-pressed={cat === c.id} className={cat === c.id ? 'active' : ''} onClick={() => setParams({ cat: c.id })}>{c.name.replace('Derecho de ', '').replace('Derecho ', '')}</button>)}
+          <button aria-pressed={!shown} className={shown ? '' : 'active'} onClick={() => setParams({})}>Todos</button>
+          {categories.map((c) => <button key={c.id} aria-pressed={shown === c.id} className={shown === c.id ? 'active' : ''} onClick={() => elegirTema(c.id)}>{c.name.replace('Derecho de ', '').replace('Derecho ', '')}</button>)}
         </div>
         <div className="segmented" role="group" aria-label="Forma de atención">
           {(['Todos', 'En línea', 'Presencial'] as ModeFilter[]).map((m) => (
@@ -92,13 +107,14 @@ export default function Search() {
         <div className="understood lost"><div><p>No hay abogados {mode === 'En línea' ? 'en línea' : 'presenciales'} para este tema</p><button className="btn btn-outline" onClick={() => setMode('Todos')}>Ver todos</button></div></div>
       ) : (
         <ul className="lawyer-results stagger">
-          {results.map((l) => {
+          {results.map(({ lawyer: l, razon }, i) => {
             const s = effectiveSettings(db, l)
             const free = s.acceptsNew ? nextFreeSlot(getDb(), l.id, s, ref) : null
             return (
-              <li key={l.id} className="lawyer-result">
+              <li key={l.id} className={`lawyer-result ${razon ? 'fits' : ''}`}>
                 <Link to={`/abogado/${l.id}`} className="lawyer-result-photo" aria-label={`Ver el perfil de ${l.name}`}><LawyerArch lawyer={l} /></Link>
                 <div className="lawyer-result-body">
+                  {razon && <p className="fit-tag"><Star size={14} weight="fill" /> {i === 0 ? 'Recomendado para su caso' : 'Atiende su caso'} · {razon}</p>}
                   <h2><Link to={`/abogado/${l.id}`}>{l.name}</Link></h2>
                   <p className="muted">{categoryName(l.category)} · {l.years} años de experiencia</p>
                   <span className="result-meta"><Stars rating={l.rating} reviews={l.reviews} /> <span className="muted small with-ic"><MapPin weight="fill" size={15} /> {l.city} · {modesLabel(s.modes)}</span></span>

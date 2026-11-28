@@ -51,7 +51,7 @@ export const SITUACIONES: Situacion[] = [
   },
   {
     id: 'salario', cat: 'laboral', titulo: 'No me pagan el sueldo completo', quien: 'afectado', rol: 'Usted es el trabajador',
-    senales: [{ k: 'no me pagan', w: 3 }, { k: 'no me han pagado', w: 3 }, { k: 'no pagan', w: 2 }, { k: 'me deben sueldo', w: 5 }, { k: 'me deben salario', w: 5 }, { k: 'sueldo atrasado', w: 5 }, { k: 'salario minimo', w: 4 }, { k: 'menos del minimo', w: 5 }, { k: 'rebajaron sueldo', w: 5 }, { k: 'descuentos', w: 2 }, { k: 'me descuentan', w: 4 }, { k: 'sueldo', w: 1 }, { k: 'salario', w: 1 }],
+    senales: [{ k: 'no me quiere pagar', w: 4 }, { k: 'no me paga', w: 3 }, { k: 'quincenas', w: 5 }, { k: 'me deben quincenas', w: 6 }, { k: 'trabajo en una casa', w: 3 }, { k: 'domestica', w: 3 }, { k: 'no me pagan', w: 3 }, { k: 'no me han pagado', w: 3 }, { k: 'no pagan', w: 2 }, { k: 'me deben sueldo', w: 5 }, { k: 'me deben salario', w: 5 }, { k: 'sueldo atrasado', w: 5 }, { k: 'salario minimo', w: 4 }, { k: 'menos del minimo', w: 5 }, { k: 'rebajaron sueldo', w: 5 }, { k: 'descuentos', w: 2 }, { k: 'me descuentan', w: 4 }, { k: 'sueldo', w: 1 }, { k: 'salario', w: 1 }],
     respuesta: 'Su patrono debe pagarle completo, a tiempo y nunca menos del salario mínimo. Solo puede descontarle lo que manda la ley o lo que usted aceptó por escrito. Lo que ya trabajó se lo deben aunque usted renuncie o lo despidan.',
     aplica: [0, 4],
     pasos: ['Anote las fechas y montos que le deben.', 'Guarde colillas, depósitos y mensajes.', 'Reclame en la Secretaría de Trabajo: puede pedir una inspección sin dar su nombre.'],
@@ -62,6 +62,13 @@ export const SITUACIONES: Situacion[] = [
     respuesta: 'La jornada normal de día es de 8 horas y 44 a la semana. Las horas de más se pagan aparte y con recargo, igual que el día de descanso o el feriado trabajado.',
     aplica: [4],
     pasos: ['Anote cada día la hora en que entra y sale.', 'Guarde mensajes donde le piden quedarse.', 'Reclame en la Secretaría de Trabajo.'],
+  },
+  {
+    id: 'vacaciones', cat: 'laboral', titulo: 'No me dan vacaciones', quien: 'afectado', rol: 'Usted es el trabajador',
+    senales: [{ k: 'vacaciones', w: 5 }, { k: 'sin vacaciones', w: 6 }, { k: 'no me dan vacaciones', w: 7 }, { k: 'no me pagan vacaciones', w: 7 }, { k: 'pagar las vacaciones', w: 6 }],
+    respuesta: 'Tiene derecho a vacaciones pagadas cada año: 10 días hábiles después del primer año, 12 después del segundo, 15 después del tercero y 20 desde el cuarto. Si se va o lo despiden sin haberlas tomado, se las deben pagar.',
+    aplica: [4],
+    pasos: ['Pida sus vacaciones por escrito y guarde la respuesta.', 'Anote cuántos años lleva sin tomarlas.', 'Si se las niegan, reclame en la Secretaría de Trabajo.'],
   },
   {
     id: 'renuncia', cat: 'laboral', titulo: 'Quiero renunciar o ya renuncié', quien: 'afectado', rol: 'Usted es el trabajador',
@@ -124,6 +131,13 @@ export const SITUACIONES: Situacion[] = [
     plazo: 'Dejar de pagar la pensión fijada por un juez tiene consecuencias serias. Pida la revisión antes.',
   },
   {
+    id: 'matrimonio', cat: 'familia', titulo: 'Nos queremos casar o vivimos juntos', quien: 'afectado', rol: 'Usted es parte de la pareja',
+    senales: [{ k: 'casar', w: 5 }, { k: 'casarnos', w: 6 }, { k: 'me quiero casar', w: 7 }, { k: 'matrimonio civil', w: 6 }, { k: 'union libre', w: 6 }, { k: 'union de hecho', w: 6 }, { k: 'vivimos juntos', w: 5 }, { k: 'acompanados', w: 4 }],
+    respuesta: 'El matrimonio civil se hace ante el alcalde o un notario, con el DNI y la partida de nacimiento de los dos. Si viven juntos sin casarse, pueden pedir que se reconozca la unión de hecho, que da derechos parecidos a los del matrimonio.',
+    aplica: [2, 0],
+    pasos: ['Tengan a mano el DNI y la partida de nacimiento de los dos.', 'Pregunten en su municipalidad o a un notario los requisitos y la fecha.', 'Si ya viven juntos, pregunten cómo reconocer la unión de hecho.'],
+  },
+  {
     id: 'divorcio', cat: 'familia', titulo: 'Me quiero divorciar o separar', quien: 'afectado', rol: 'Usted quiere separarse',
     senales: [{ k: 'divorc', w: 5 }, { k: 'separar', w: 3 }, { k: 'separarme', w: 5 }, { k: 'separacion', w: 4 }, { k: 'ya no quiero vivir', w: 4 }, { k: 'quiere divorciarse', w: 5 }],
     respuesta: 'Puede divorciarse de mutuo acuerdo, que es más rápido, o pedirlo por una causa que señala la ley, como el maltrato o el abandono. En el divorcio también se arreglan la pensión, la custodia de los hijos y los bienes.',
@@ -139,7 +153,7 @@ export const SITUACIONES: Situacion[] = [
   },
   {
     id: 'custodia', cat: 'familia', titulo: 'Quiero que mis hijos vivan conmigo', quien: 'afectado', rol: 'Usted quiere la custodia',
-    senales: [{ k: 'custodia', w: 5 }, { k: 'quedarme con mis hijos', w: 6 }, { k: 'quedarme con los ninos', w: 6 }, { k: 'quitar mis hijos', w: 5 }, { k: 'quitar a mis hijos', w: 5 }, { k: 'quitar al nino', w: 5 }, { k: 'tenencia', w: 4 }],
+    senales: [{ k: 'quitarle los hijos', w: 6 }, { k: 'quitarle la nina', w: 6 }, { k: 'quitarle el nino', w: 6 }, { k: 'quitarle hijos', w: 6 }, { k: 'custodia', w: 5 }, { k: 'quedarme con mis hijos', w: 6 }, { k: 'quedarme con los ninos', w: 6 }, { k: 'quitar mis hijos', w: 5 }, { k: 'quitar a mis hijos', w: 5 }, { k: 'quitar al nino', w: 5 }, { k: 'tenencia', w: 4 }],
     respuesta: 'La custodia la decide el juez pensando en lo mejor para el niño, no en quién gana más. Se toma en cuenta quién lo ha cuidado, su estabilidad y, según su edad, lo que el niño opina.',
     aplica: [3, 0],
     pasos: ['Junte pruebas de que usted ha cuidado al niño: escuela, médico, fotos.', 'No se lleve al niño a escondidas: eso puede perjudicarle.', 'Un abogado de familia le ayuda a pedir la custodia.'],
@@ -161,7 +175,7 @@ export const SITUACIONES: Situacion[] = [
   },
   {
     id: 'reconocer', cat: 'familia', titulo: 'El papá no quiere reconocer a mi hijo', quien: 'afectado', rol: 'Usted pide el reconocimiento',
-    senales: [{ k: 'no lo quiere reconocer', w: 6 }, { k: 'no quiere reconocer', w: 6 }, { k: 'reconocer', w: 3 }, { k: 'reconocimiento', w: 3 }, { k: 'paternidad', w: 5 }, { k: 'adn', w: 5 }, { k: 'apellido', w: 3 }, { k: 'no es mi hijo', w: 5 }, { k: 'dice que no es su hijo', w: 6 }],
+    senales: [{ k: 'de el apellido', w: 6 }, { k: 'darle apellido', w: 6 }, { k: 'le de apellido', w: 6 }, { k: 'no lo quiere reconocer', w: 6 }, { k: 'no quiere reconocer', w: 6 }, { k: 'reconocer', w: 3 }, { k: 'reconocimiento', w: 3 }, { k: 'paternidad', w: 5 }, { k: 'adn', w: 5 }, { k: 'apellido', w: 3 }, { k: 'no es mi hijo', w: 5 }, { k: 'dice que no es su hijo', w: 6 }],
     respuesta: 'Todo hijo tiene derecho al apellido de su padre. Si el padre no lo reconoce, se puede pedir al juez, que puede ordenar una prueba de ADN. Después se puede pedir también la pensión.',
     aplica: [1, 0],
     pasos: ['Tenga la partida de nacimiento del niño.', 'Junte mensajes, fotos o testigos de la relación.', 'Pida el reconocimiento en el Juzgado de Familia.'],
@@ -170,7 +184,7 @@ export const SITUACIONES: Situacion[] = [
   // ── Policía y justicia ───────────────────────────────────
   {
     id: 'familiar-detenido', cat: 'penal', titulo: 'Detuvieron a alguien de mi familia', quien: 'familiar', rol: 'Le pasó a un familiar o conocido',
-    senales: [{ k: 'detuvieron pariente', w: 7 }, { k: 'agarraron pariente', w: 7 }, { k: 'capturaron pariente', w: 7 }, { k: 'arrestaron pariente', w: 7 }, { k: 'llevaron pariente', w: 6 }, { k: 'se llevaron pariente', w: 6 }, { k: 'pariente preso', w: 7 }, { k: 'pariente detenido', w: 7 }, { k: 'pariente detenida', w: 7 }, { k: 'pariente capturado', w: 7 }, { k: 'pariente posta', w: 5 }, { k: 'pariente carcel', w: 6 }, { k: 'tienen preso', w: 5 }, { k: 'lo agarraron', w: 5 }, { k: 'lo detuvieron', w: 6 }, { k: 'la detuvieron', w: 6 }, { k: 'se lo llevaron', w: 6 }],
+    senales: [{ k: 'llevo pariente', w: 6 }, { k: 'policia llevo', w: 5 }, { k: 'policia se llevo', w: 6 }, { k: 'pariente esta preso', w: 7 }, { k: 'sin orden', w: 2 }, { k: 'detuvieron pariente', w: 7 }, { k: 'agarraron pariente', w: 7 }, { k: 'capturaron pariente', w: 7 }, { k: 'arrestaron pariente', w: 7 }, { k: 'llevaron pariente', w: 6 }, { k: 'se llevaron pariente', w: 6 }, { k: 'pariente preso', w: 7 }, { k: 'pariente detenido', w: 7 }, { k: 'pariente detenida', w: 7 }, { k: 'pariente capturado', w: 7 }, { k: 'pariente posta', w: 5 }, { k: 'pariente carcel', w: 6 }, { k: 'tienen preso', w: 5 }, { k: 'lo agarraron', w: 5 }, { k: 'lo detuvieron', w: 6 }, { k: 'la detuvieron', w: 6 }, { k: 'se lo llevaron', w: 6 }],
     respuesta: 'Debe ser presentado ante un juez en 24 horas como máximo y tiene derecho a un abogado desde ya. No está obligado a declarar en su contra. Si la familia no puede pagar abogado, el Estado le da uno gratis.',
     aplica: [0, 4, 2, 3],
     pasos: ['Averigüe a qué posta lo llevaron, a qué hora y por qué.', 'Lleve su DNI y el de la persona detenida, si lo tiene.', 'Pida que lo atienda un abogado o la Defensa Pública.', 'No pague a nadie que prometa "sacarlo" sin un proceso legal.'],
@@ -194,7 +208,7 @@ export const SITUACIONES: Situacion[] = [
   },
   {
     id: 'estafa', cat: 'penal', titulo: 'Me estafaron', quien: 'afectado', rol: 'Usted es la víctima',
-    senales: [{ k: 'estafa', w: 5 }, { k: 'me estafaron', w: 6 }, { k: 'estafaron', w: 5 }, { k: 'fraude', w: 4 }, { k: 'me engan', w: 4 }, { k: 'pague y no', w: 4 }, { k: 'por internet', w: 2 }, { k: 'transferi', w: 2 }, { k: 'deposite', w: 2 }, { k: 'pagina falsa', w: 5 }, { k: 'perfil falso', w: 5 }],
+    senales: [{ k: 'hackearon', w: 6 }, { k: 'hackeo', w: 5 }, { k: 'me clonaron', w: 6 }, { k: 'suplant', w: 5 }, { k: 'whatsapp', w: 2 }, { k: 'facebook', w: 2 }, { k: 'salio robado', w: 6 }, { k: 'estafa', w: 5 }, { k: 'me estafaron', w: 6 }, { k: 'estafaron', w: 5 }, { k: 'fraude', w: 4 }, { k: 'me engan', w: 4 }, { k: 'pague y no', w: 4 }, { k: 'por internet', w: 2 }, { k: 'transferi', w: 2 }, { k: 'deposite', w: 2 }, { k: 'pagina falsa', w: 5 }, { k: 'perfil falso', w: 5 }],
     respuesta: 'La estafa es un delito. Denúnciela pronto con todas las pruebas: capturas, número de cuenta, mensajes y comprobantes de pago. Si pagó por banco, avise a su banco el mismo día.',
     aplica: [],
     pasos: ['Llame a su banco y pida que revisen la transferencia.', 'Tome capturas de todo antes de que lo borren.', 'Ponga la denuncia en el Ministerio Público.', 'No pague "para recuperar" su dinero: suele ser otra estafa.'],
@@ -272,23 +286,23 @@ export const SITUACIONES: Situacion[] = [
 
   // ── Terrenos, casas y herencias ──────────────────────────
   {
-    id: 'invasion', cat: 'inmuebles', titulo: 'Se metieron en mi terreno', quien: 'afectado', rol: 'Usted es el dueño',
-    senales: [{ k: 'invad', w: 6 }, { k: 'se metieron terreno', w: 6 }, { k: 'se metio terreno', w: 6 }, { k: 'metieron terreno', w: 6 }, { k: 'ocuparon', w: 4 }, { k: 'usurp', w: 6 }, { k: 'quitar terreno', w: 5 }, { k: 'quieren quitar terreno', w: 6 }, { k: 'construyendo en mi', w: 5 }],
+    id: 'invasion', cat: 'inmuebles', titulo: 'Se metieron o me quieren quitar mi terreno o casa', quien: 'afectado', rol: 'Usted es el dueño',
+    senales: [{ k: 'quitar mi casa', w: 4 }, { k: 'quieren quitar mi casa', w: 5 }, { k: 'invad', w: 6 }, { k: 'se metieron terreno', w: 6 }, { k: 'se metio terreno', w: 6 }, { k: 'metieron terreno', w: 6 }, { k: 'ocuparon', w: 4 }, { k: 'usurp', w: 6 }, { k: 'quitar terreno', w: 5 }, { k: 'quieren quitar terreno', w: 6 }, { k: 'construyendo en mi', w: 5 }],
     respuesta: 'Meterse en un terreno ajeno es un delito (usurpación). Denúncielo y demuestre que es suyo con la escritura o los papeles que tenga. No intente sacar a nadie a la fuerza.',
     aplica: [3, 0],
     pasos: ['Tome fotos y videos con fecha.', 'Ponga la denuncia en el Ministerio Público.', 'Pida una constancia en el Instituto de la Propiedad.', 'Hable con un abogado para recuperar el terreno.'],
   },
   {
     id: 'herencia', cat: 'inmuebles', titulo: 'Murió un familiar y quedó una herencia', quien: 'familiar', rol: 'Usted puede ser heredero',
-    senales: [{ k: 'herencia', w: 5 }, { k: 'heredar', w: 5 }, { k: 'herede', w: 5 }, { k: 'heredero', w: 5 }, { k: 'testamento', w: 5 }, { k: 'sucesion', w: 5 }, { k: 'pariente murio', w: 5 }, { k: 'pariente fallecio', w: 5 }, { k: 'murio', w: 2 }, { k: 'fallecio', w: 3 }, { k: 'repartir', w: 3 }, { k: 'mis hermanos no quieren', w: 4 }],
+    senales: [{ k: 'vendio la casa', w: 4 }, { k: 'vendio el terreno', w: 4 }, { k: 'casa de mi mama', w: 3 }, { k: 'casa de mi papa', w: 3 }, { k: 'herencia', w: 5 }, { k: 'heredar', w: 5 }, { k: 'herede', w: 5 }, { k: 'heredero', w: 5 }, { k: 'testamento', w: 5 }, { k: 'sucesion', w: 5 }, { k: 'pariente murio', w: 5 }, { k: 'pariente fallecio', w: 5 }, { k: 'murio', w: 2 }, { k: 'fallecio', w: 3 }, { k: 'repartir', w: 3 }, { k: 'mis hermanos no quieren', w: 4 }],
     respuesta: 'Si la persona murió sin testamento, sus hijos y su pareja, o sus padres si no tuvo hijos, pueden pedir la declaratoria de herederos ante un juez o un notario. Mientras no se haga, nadie debería vender ni repartir los bienes por su cuenta.',
     aplica: [1, 0],
     pasos: ['Pida la partida de defunción en el RNP.', 'Junte las partidas de nacimiento de los herederos.', 'Busque la escritura y papeles de los bienes.', 'Un abogado o notario hace la declaratoria de herederos.'],
   },
   {
-    id: 'inquilino', cat: 'inmuebles', titulo: 'Me quieren sacar de la casa que alquilo', quien: 'afectado', rol: 'Usted alquila',
-    senales: [{ k: 'me quieren sacar', w: 5 }, { k: 'sacar de la casa', w: 5 }, { k: 'desalojo', w: 4 }, { k: 'desalojar', w: 4 }, { k: 'alquilo', w: 3 }, { k: 'alquiler', w: 3 }, { k: 'me cortaron el agua', w: 6 }, { k: 'me cortaron la luz', w: 6 }, { k: 'deposito', w: 3 }, { k: 'no me devuelve el deposito', w: 6 }, { k: 'casero', w: 4 }, { k: 'dueno de la casa', w: 4 }, { k: 'cambio la chapa', w: 5 }],
-    respuesta: 'No lo pueden sacar a la fuerza, cambiarle la chapa ni cortarle el agua o la luz para que se vaya. El desalojo lo ordena un juez. Si se va, tiene derecho a que le devuelvan el depósito, menos los daños que haya.',
+    id: 'inquilino', cat: 'inmuebles', titulo: 'Me quieren sacar de la casa donde vivo', quien: 'afectado', rol: 'Usted vive en la casa',
+    senales: [{ k: 'dueno del cuarto', w: 5 }, { k: 'me saco mis cosas', w: 6 }, { k: 'saco mis cosas', w: 5 }, { k: 'me quiere sacar', w: 5 }, { k: 'me quieren sacar', w: 5 }, { k: 'sacar de la casa', w: 5 }, { k: 'desalojo', w: 4 }, { k: 'desalojar', w: 4 }, { k: 'alquilo', w: 3 }, { k: 'alquiler', w: 3 }, { k: 'me cortaron el agua', w: 6 }, { k: 'me cortaron la luz', w: 6 }, { k: 'deposito', w: 3 }, { k: 'no me devuelve el deposito', w: 6 }, { k: 'casero', w: 4 }, { k: 'dueno de la casa', w: 4 }, { k: 'cambio la chapa', w: 5 }],
+    respuesta: 'No lo pueden sacar a la fuerza, sacarle sus cosas, cambiarle la chapa ni cortarle el agua o la luz para que se vaya, aunque no tenga contrato escrito. El desalojo lo ordena un juez. Si alquila y se va, tiene derecho a que le devuelvan el depósito, menos los daños que haya.',
     aplica: [2],
     pasos: ['Guarde el contrato y todos los recibos de alquiler.', 'Siga pagando y pida recibo, o deposite y guarde el comprobante.', 'Si le cortan servicios o lo sacan a la fuerza, denúncielo.'],
   },
@@ -305,6 +319,13 @@ export const SITUACIONES: Situacion[] = [
     respuesta: 'Antes de pagar, confirme en el Instituto de la Propiedad quién es el dueño y que no tenga deudas ni embargos. La compra se hace con escritura ante notario y se inscribe; una carta de venta sola no le hace dueño.',
     aplica: [0],
     pasos: ['Pida la constancia de dominio en el Instituto de la Propiedad.', 'Vea el terreno y sus linderos en persona.', 'No pague todo sin escritura firmada ante notario.', 'Inscriba la escritura a su nombre.'],
+  },
+  {
+    id: 'doble-venta', cat: 'inmuebles', titulo: 'Me vendieron un terreno con problemas', quien: 'afectado', rol: 'Usted compró',
+    senales: [{ k: 'ya estaba vendido', w: 7 }, { k: 'me vendieron terreno', w: 6 }, { k: 'me vendieron un terreno', w: 6 }, { k: 'me vendieron casa', w: 6 }, { k: 'no era del que', w: 5 }, { k: 'no era dueno', w: 6 }, { k: 'lo vendieron dos veces', w: 7 }, { k: 'pague el terreno', w: 4 }, { k: 'no me da la escritura', w: 6 }],
+    respuesta: 'Si le vendieron un terreno que ya era de otra persona, o el vendedor no era el dueño, puede ser una estafa. Revise en el Instituto de la Propiedad a nombre de quién está inscrito. Puede denunciar y reclamar que le devuelvan su dinero.',
+    aplica: [0, 3],
+    pasos: ['Pida en el Instituto de la Propiedad una constancia de quién es el dueño.', 'Junte el contrato o carta de venta, recibos y mensajes con el vendedor.', 'Ponga la denuncia en el Ministerio Público si hubo engaño.', 'Un abogado le ayuda a recuperar su dinero o el terreno.'],
   },
   {
     id: 'linderos', cat: 'inmuebles', titulo: 'Tengo problemas de límites con el vecino', quien: 'afectado', rol: 'Usted es el dueño',
@@ -331,7 +352,7 @@ export const SITUACIONES: Situacion[] = [
   },
   {
     id: 'dni-partida', cat: 'tramites', titulo: 'Necesito una partida o mi DNI', quien: 'afectado', rol: 'Usted hace el trámite',
-    senales: [{ k: 'dni', w: 4 }, { k: 'identidad', w: 3 }, { k: 'se me perdio', w: 3 }, { k: 'perdi', w: 2 }, { k: 'reponer', w: 4 }, { k: 'partida de nacimiento', w: 5 }, { k: 'partida', w: 3 }, { k: 'inscribir', w: 4 }, { k: 'asentar', w: 5 }, { k: 'recien nacido', w: 4 }],
+    senales: [{ k: 'partida de mi', w: 5 }, { k: 'necesito la partida', w: 6 }, { k: 'dni', w: 4 }, { k: 'identidad', w: 3 }, { k: 'se me perdio', w: 3 }, { k: 'perdi', w: 2 }, { k: 'reponer', w: 4 }, { k: 'partida de nacimiento', w: 5 }, { k: 'partida', w: 3 }, { k: 'inscribir', w: 4 }, { k: 'asentar', w: 5 }, { k: 'recien nacido', w: 4 }],
     respuesta: 'La partida y el DNI los da el Registro Nacional de las Personas (RNP). Para un recién nacido, inscríbalo pronto con la constancia del hospital y el DNI de los padres.',
     aplica: [0],
     pasos: ['Vaya a la oficina del RNP más cercana con su DNI o partida.', 'Si perdió el DNI, pida la reposición.', 'No pague a tramitadores en la calle.'],
@@ -361,7 +382,7 @@ export const SITUACIONES: Situacion[] = [
   // ── Negocios ─────────────────────────────────────────────
   {
     id: 'negocio', cat: 'mercantil', titulo: 'Quiero abrir o formalizar mi negocio', quien: 'afectado', rol: 'Usted es el emprendedor',
-    senales: [{ k: 'abrir negocio', w: 6 }, { k: 'poner negocio', w: 6 }, { k: 'abrir un negocio', w: 6 }, { k: 'poner una pulperia', w: 6 }, { k: 'formalizar', w: 5 }, { k: 'emprend', w: 4 }, { k: 'pulperia', w: 3 }, { k: 'rtn', w: 4 }, { k: 'permiso de operacion', w: 6 }, { k: 'facturar', w: 4 }],
+    senales: [{ k: 'registrar negocio', w: 6 }, { k: 'registrar mi negocio', w: 6 }, { k: 'abrir negocio', w: 6 }, { k: 'poner negocio', w: 6 }, { k: 'abrir un negocio', w: 6 }, { k: 'poner una pulperia', w: 6 }, { k: 'formalizar', w: 5 }, { k: 'emprend', w: 4 }, { k: 'pulperia', w: 3 }, { k: 'rtn', w: 4 }, { k: 'permiso de operacion', w: 6 }, { k: 'facturar', w: 4 }],
     respuesta: 'Para empezar formal: saque el RTN en el SAR, pida el permiso de operación en su municipalidad y, si hace falta, inscríbase en el Registro Mercantil. Con eso ya puede facturar.',
     aplica: [0, 1, 2],
     pasos: ['Saque su RTN en el SAR.', 'Pida el permiso de operación en su municipalidad.', 'Pida su autorización para emitir facturas.'],
