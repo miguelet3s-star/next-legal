@@ -1,6 +1,7 @@
 import { BookOpenText, Briefcase, CalendarBlank, CheckCircle, ClipboardText, CreditCard, LockSimple, SealCheck, ShieldCheck, UserCircle, VideoCamera, Warning } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { BORRADOR_CASO } from '../lib/contexto'
 import { getLawyer } from '../data/mock'
 import { Avatar, EmptyState, PageHead, categoryName } from '../components/ui'
 import { newId, useApp } from '../lib/app'
@@ -34,7 +35,8 @@ export default function Booking() {
   const preDay = params.get('dia'), preSlot = params.get('hora')
   const [step, setStep] = useState(0)
   const [mode, setMode] = useState<Mode | null>(null)
-  const [relato, setRelato] = useState('')
+  // Si viene de «Sus derechos», lo que ya escribió llega aquí para no contarlo dos veces.
+  const [relato, setRelato] = useState(() => { try { return localStorage.getItem(BORRADOR_CASO) ?? '' } catch { return '' } })
   const [desde, setDesde] = useState<string | null>(null)
   const [meta, setMeta] = useState<string | null>(null)
   const [papeles, setPapeles] = useState<string[]>([])
@@ -75,6 +77,7 @@ export default function Booking() {
     try {
       update((d) => bookConsultation(d, { ...ids, clientId: me.userId, lawyerId: lawyer.id, date: theDay, time: theSlot, mode: theMode, topic, price: s.price, method: CARD, today: ref }))
       setPaid(true)
+      try { localStorage.removeItem(BORRADOR_CASO) } catch { /* sin almacenamiento */ }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo agendar. Intente de nuevo.')
       setSlot(null)

@@ -2062,3 +2062,22 @@ html { scroll-padding-top: 84px; }
   .lx-reader .lx-arcbg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lx-arcbg i, .lx-story-arcs i { animation: none; } }
+
+/* ── Por qué: contra otros bufetes (27-nov) ── */
+.lx-compare .lx-compare-row { grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); }
+.lx-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 22px; }
+.lx-vs-col { border-radius: 20px; padding: 22px 24px; background: #fff; border: 1px solid var(--rule); }
+.lx-vs-col.is-us { background: #0E1F47; border-color: #0E1F47; color: #fff; box-shadow: 0 18px 40px -24px rgba(14, 31, 71, .6); }
+.lx-vs-k { font-size: 14px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; }
+.lx-vs-col.is-us .lx-vs-k { color: #17B3D6; }
+.lx-vs-col ol { list-style: none; counter-reset: p; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lx-vs-col li { counter-increment: p; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.lx-vs-col li::before { content: counter(p); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--paper); color: var(--mute); }
+.lx-vs-col.is-us li { color: #fff; }
+.lx-vs-col.is-us li::before { background: linear-gradient(135deg, #1E5BFF, #17B3D6); color: #fff; }
+@media (max-width: 720px) {
+  .lx-vs { grid-template-columns: 1fr; gap: 12px; }
+  .lx-vs-col { padding: 18px; border-radius: 16px; }
+  .lx-compare .lx-compare-head { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .lx-compare .lx-compare-row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}

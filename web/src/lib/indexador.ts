@@ -151,7 +151,7 @@ function distancia(a: string, b: string): number {
 }
 
 /** ¿La palabra escrita corresponde a la raíz? Exacta, empieza igual o con una o dos letras equivocadas. */
-function coincide(palabra: string, raiz: string): boolean {
+export function coincide(palabra: string, raiz: string): boolean {
   if (palabra === raiz) return true
   if (raiz.length <= 3) return false
   if (raiz.length === 4) return palabra === raiz + 's' // "casa" no debe pescar "casado"
@@ -166,7 +166,7 @@ function coincide(palabra: string, raiz: string): boolean {
 }
 
 /** Parte el texto en palabras ya pasadas por el filtro fonético. Las palabras pegadas ("mecorrieron") se revisan aparte. */
-function palabras(texto: string): string[] {
+export function palabras(texto: string): string[] {
   return limpiar(texto).split(' ').filter(Boolean).map(sonido)
 }
 

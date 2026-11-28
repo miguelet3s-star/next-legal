@@ -667,15 +667,21 @@ function useHashScroll() {
 
 /* ---------- Comparación ---------- */
 type Mark = 'si' | 'no' | 'parcial'
-const compareCols = ['Next Legal', 'Recomendación de un conocido', 'App de un solo bufete', 'Portal de leyes']
+const compareCols = ['Next Legal', 'Bufete tradicional', 'Bufete con página web']
 const compareRows: { label: string; marks: Mark[] }[] = [
-  { label: 'Colegiación verificada antes de elegir', marks: ['si', 'no', 'parcial', 'no'] },
-  { label: 'Precio visible antes de agendar', marks: ['si', 'no', 'si', 'no'] },
-  { label: 'Varios abogados para comparar', marks: ['si', 'no', 'no', 'no'] },
-  { label: 'Opiniones de otros clientes', marks: ['si', 'parcial', 'no', 'no'] },
-  { label: 'Avances del caso en el celular', marks: ['si', 'no', 'parcial', 'no'] },
-  { label: 'Atención en los 18 departamentos', marks: ['si', 'no', 'si', 'si'] },
+  { label: 'Ve el precio de la consulta antes de ir', marks: ['si', 'no', 'parcial'] },
+  { label: 'Aprende sus derechos gratis, sin cita', marks: ['si', 'no', 'parcial'] },
+  { label: 'Elige entre varios abogados verificados', marks: ['si', 'no', 'no'] },
+  { label: 'Lee opiniones de otros clientes', marks: ['si', 'no', 'parcial'] },
+  { label: 'Agenda desde el celular, a cualquier hora', marks: ['si', 'no', 'parcial'] },
+  { label: 'Consulta por videollamada desde su departamento', marks: ['si', 'parcial', 'parcial'] },
+  { label: 'Ve los avances y documentos de su caso', marks: ['si', 'no', 'parcial'] },
 ]
+// El camino de siempre contra el de Next Legal, paso por paso.
+const caminos = {
+  antes: ['Pedir el nombre de un abogado a un conocido', 'Llamar para preguntar cuánto cobra', 'Ir en persona y esperar turno', 'Llamar otra vez para saber cómo va su caso'],
+  nl: ['Escribir lo que le pasó, con sus palabras', 'Comparar abogados verificados y sus precios', 'Agendar y pagar desde el celular', 'Seguir su caso en la app'],
+}
 const markText: Record<Mark, string> = { si: 'Sí', no: 'No', parcial: 'En parte' }
 function MarkIcon({ m }: { m: Mark }) {
   if (m === 'si') return <CheckCircle weight="fill" size={22} className="lx-mk lx-mk-si" aria-label={markText.si} />
@@ -688,8 +694,18 @@ function CompareSection() {
     <section className="lx-section lx-paper" id="por-que">
       <div className="lx-wrap">
         <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Por qué Next Legal" /></h2>
-        <p className="lx-sub" data-reveal>Hoy casi todos buscan abogado por recomendación. Así se compara con las otras opciones.</p>
-        <div className="lx-compare" data-reveal role="table" aria-label="Comparación de Next Legal con otras opciones">
+        <p className="lx-sub" data-reveal>Lo mismo que un buen bufete, sin las vueltas de siempre.</p>
+        <div className="lx-vs" data-reveal>
+          <div className="lx-vs-col">
+            <p className="lx-vs-k">En un bufete tradicional</p>
+            <ol>{caminos.antes.map((x) => <li key={x}>{x}</li>)}</ol>
+          </div>
+          <div className="lx-vs-col is-us">
+            <p className="lx-vs-k">Con Next Legal</p>
+            <ol>{caminos.nl.map((x) => <li key={x}>{x}</li>)}</ol>
+          </div>
+        </div>
+        <div className="lx-compare" data-reveal role="table" aria-label="Comparación de Next Legal con otros bufetes">
           <div className="lx-compare-row lx-compare-head" role="row">
             <span role="columnheader"><span className="lx-sr">Qué ofrece</span></span>
             {compareCols.map((c, i) => <span key={c} role="columnheader" className={i === 0 ? 'is-us' : ''}>{c}</span>)}
@@ -705,7 +721,7 @@ function CompareSection() {
             </div>
           ))}
         </div>
-        <p className="lx-compare-note">Comparación general con los servicios disponibles en Honduras a noviembre de 2026.</p>
+        <p className="lx-compare-note">Comparación general con la forma de trabajar de la mayoría de bufetes en Honduras, a noviembre de 2026. Cada bufete es distinto.</p>
       </div>
     </section>
   )
