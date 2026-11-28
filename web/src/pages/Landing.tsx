@@ -39,6 +39,7 @@ function TeamSection() {
   const abogados = ABOGADOS_EQUIPO.map((id) => getLawyer(id)).filter((l): l is Lawyer => !!l)
   return (
     <section className="lx-section lx-paper lx-team" id="equipo">
+      <ArcBg />
       <div className="lx-wrap">
         <p className="lx-kicker"><UsersThree weight="fill" size={18} /> Las personas detrás del proyecto</p>
         <h2 className="lx-h2 lx-wsplit" data-reveal><Words text="Conozca al equipo de Next Legal" /></h2>
@@ -329,14 +330,13 @@ function RightsSection() {
         </div>
 
         <div className="lx-reader" data-reveal aria-live="polite">
-          <div className="lx-radar" aria-hidden="true"><i /><i /><i /><span className="lx-radar-sweep" /></div>
+          <ArcBg />
           {g ? (
             <div className="lx-reader-card lx-hud" key={g.id}>
-              <span className="lx-hud-c tl" /><span className="lx-hud-c tr" /><span className="lx-hud-c bl" /><span className="lx-hud-c br" />
-              <span className="lx-hud-scan" key={text} aria-hidden="true" />
-              <div className="lx-hud-top"><span>Análisis del caso</span><span className="lx-hud-live"><i /> {ejemplo ? 'Ejemplo' : 'En vivo'}</span></div>
+              <svg className="lx-nl-arc" viewBox="0 0 400 120" aria-hidden="true"><path d="M10 110 C 120 10, 290 -5, 395 40 C 290 18, 130 30, 10 110 Z" /></svg>
+              {ejemplo && <span className="lx-nl-tag">Ejemplo</span>}
               <div className="lx-reader-head">
-                <span className="lx-reader-ic lx-hex"><Icon size={30} weight="fill" /><i className="lx-hex-ring" aria-hidden="true" /></span>
+                <span className="lx-reader-ic lx-hex"><Icon size={30} weight="fill" /></span>
                 <div><small>{ejemplo ? 'Su caso sería de' : 'Su caso es de'}</small><b>{categoryName(g.id)}</b></div>
               </div>
               <div className="lx-meter" aria-label={`Pistas encontradas: ${pistas} de 5`}>
@@ -358,7 +358,6 @@ function RightsSection() {
             </div>
           ) : (
             <div className="lx-reader-card lx-hud lx-reader-empty" key="vacio">
-              <span className="lx-hud-c tl" /><span className="lx-hud-c tr" /><span className="lx-hud-c bl" /><span className="lx-hud-c br" />
               <span className="lx-reader-ic"><Scales size={30} weight="fill" /></span>
               <b>{text.trim() ? 'Siga contando…' : 'Cuéntenos qué le pasó'}</b>
               <small>Por ejemplo: «{EJEMPLOS[1]}»</small>
@@ -415,7 +414,7 @@ function HeroStory() {
   const l = getLawyer(story.abogado)
   return (
     <div className="lx-story" aria-label="Así funciona Next Legal">
-      <div className="lx-story-floor" aria-hidden="true"><div /></div>
+      <div className="lx-story-arcs" aria-hidden="true"><i /><i /><i /></div>
       <div className="lx-story-glow" aria-hidden="true" />
       <span className="lx-story-ring" key={`r${h}-${scene}`} aria-hidden="true" />
       <span className="lx-story-ring two" key={`q${h}-${scene}`} aria-hidden="true" />
@@ -542,6 +541,7 @@ function Manifesto() {
   const words = MANIFIESTO.split(' ')
   return (
     <section className="lx-manifesto" id="nosotros" ref={ref} style={{ ['--n' as string]: words.length }}>
+      <ArcBg />
       <div className="lx-wrap">
         <p className="lx-kicker"><Scales weight="fill" size={18} /> El derecho al derecho</p>
         <p className="lx-manifesto-text">
@@ -572,6 +572,11 @@ function StickyJoin({ hidden, launched }: { hidden: boolean; launched: boolean }
   return launched
     ? <Link to="/entrar" className={`lx-sticky ${on ? 'on' : ''}`} tabIndex={on ? 0 : -1}><SignIn weight="fill" size={20} /> Iniciar sesión</Link>
     : <button type="button" className={`lx-sticky ${on ? 'on' : ''}`} tabIndex={on ? 0 : -1} onClick={() => openJoin('correo')}><EnvelopeSimple weight="fill" size={20} /> Crear mi cuenta gratis</button>
+}
+
+/** Arcos del logo, grandes y lentos: el elemento gráfico propio de Next Legal para fondos. */
+function ArcBg() {
+  return <div className="lx-arcbg" aria-hidden="true"><i /><i /><i /></div>
 }
 
 /* ---------- Movimiento ---------- */

@@ -1924,3 +1924,141 @@ html { scroll-padding-top: 84px; }
 @media (max-width: 720px) { .lx-hud.lx-reader-card { padding: 22px 20px; } }
 @media (max-width: 720px) { .lx-radar { width: 330px; height: 330px; margin: -165px 0 0 -165px; } }
 @media (max-width: 720px) { .lx-radar { display: none; } }
+
+/* ================= IDENTIDAD NEXT LEGAL (27-nov, 7) =================
+   Guía de marca: Tinta #0E1F47 60 % · Azul Next #1E5BFF 25 % · Turquesa #17B3D6 10 % · Verde Sello #1F7A50 5 % (solo verificado).
+   Fondos neutros: blanco y Papel #F2F4F8. Elemento gráfico propio: el ARCO del logo. Nada de neón, cuadrículas ni letra de consola. */
+.lx { background: #fff !important; }
+.lx-manifesto::before, #abogados::before, #por-que::before, .lx-team::before, #preguntas::before, .lx-rights::before,
+.lx-manifesto::after, #abogados::after, #por-que::after, .lx-team::after, #preguntas::after { content: none !important; }
+
+/* Secciones Tinta */
+.lx-rights, #abogados, .lx-team { background: radial-gradient(900px 500px at 85% 0%, rgba(30,91,255,.28), transparent 65%), var(--ink) !important; color: #fff; }
+.lx-hero { background: radial-gradient(1000px 600px at 75% 40%, rgba(30,91,255,.32), transparent 65%), var(--ink) !important; }
+/* Secciones claras */
+.lx-manifesto { background: #fff !important; color: var(--ink); }
+#por-que { background: var(--paper) !important; color: var(--ink); }
+#preguntas { background: #fff !important; color: var(--ink); }
+.lx-manifesto h2, #por-que h2, #preguntas h2, .lx-manifesto .lx-h2, #por-que .lx-h2, #preguntas .lx-h2 { color: var(--ink) !important; text-shadow: none !important; }
+#abogados h2, .lx-team h2, .lx-rights h2 { text-shadow: none !important; }
+.lx-manifesto .lx-sub, #por-que .lx-sub, #preguntas .lx-sub, .lx-compare-note { color: var(--mute) !important; }
+.lx-manifesto .lx-kicker { color: var(--blue) !important; }
+.lx-team .lx-kicker { color: #8fd8ea !important; }
+
+/* Arco de marca como fondo animado (solo giro: liviano) */
+.lx-arcbg { position: absolute; z-index: 0; right: -18%; top: -30%; width: 900px; height: 900px; pointer-events: none; }
+.lx-arcbg i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: rgba(23,179,214,.55); border-right-color: rgba(30,91,255,.35); animation: lx-spin 40s linear infinite; }
+.lx-arcbg i:nth-child(2) { inset: 90px; border-top-color: rgba(30,91,255,.5); border-right-color: transparent; border-left-color: rgba(23,179,214,.25); animation-duration: 28s; animation-direction: reverse; }
+.lx-arcbg i:nth-child(3) { inset: 190px; border-width: 1.5px; border-top-color: rgba(23,179,214,.35); border-right-color: transparent; animation-duration: 55s; }
+.lx-manifesto .lx-arcbg i { border-top-color: rgba(30,91,255,.25); border-right-color: rgba(23,179,214,.2); }
+.lx-manifesto > .lx-wrap, .lx-team > .lx-wrap, .lx-rights > .lx-wrap, .lx-rights > .lx-facts { position: relative; z-index: 1; }
+
+/* Manifiesto en blanco */
+.lx-manifesto-text { color: var(--ink) !important; }
+.lx-manifesto-text span.k { background: linear-gradient(90deg, var(--blue), var(--turq)) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+.lx-manifesto-sub { color: var(--mute) !important; }
+.lx-stats > div { background: var(--paper) !important; border: 1px solid var(--rule) !important; box-shadow: none !important; }
+.lx-stats dd { background: linear-gradient(90deg, var(--ink), var(--blue)) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+.lx-stats dt { color: var(--mute) !important; }
+
+/* Pasos sobre Tinta */
+#abogados .lx-steps-x > li > button { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.14) !important; box-shadow: none !important; }
+#abogados .lx-steps-x > li.on > button { background: var(--blue) !important; border-color: var(--blue) !important; box-shadow: 0 24px 50px -24px rgba(30,91,255,.8) !important; }
+#abogados .lx-steps-x > li.on .lx-step-n { background: #fff !important; color: var(--blue) !important; }
+#abogados .lx-steps-x > li > button p, #abogados .lx-steps-x > li > button li { color: #c9d4ee !important; }
+#abogados .lx-steps-x .lx-step-icon { color: #8fd8ea; }
+
+/* Fichas de abogados: blancas, con el degradado de marca en la foto */
+.lx-lcard { background: #fff !important; color: var(--ink) !important; border: 0 !important; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55) !important; }
+.lx-lcard:hover { box-shadow: 0 0 0 3px var(--turq), 0 30px 60px -30px rgba(0,0,0,.55) !important; }
+.lx-lcard-media { background: linear-gradient(135deg, var(--blue), var(--turq)) !important; }
+.lx-lcard-media::before { content: '' !important; background: none !important; mask-image: none !important; position: absolute; width: 380px; height: 380px; left: -40px; top: 40px; border-radius: 50%; border: 10px solid rgba(255,255,255,.18); border-right-color: transparent; border-bottom-color: transparent; transform: rotate(10deg); }
+.lx-lcard-media::after { content: none !important; }
+.lx-lcard-badge, .lx-mate-tag { background: #fff !important; color: var(--seal) !important; border: 0 !important; }
+.lx-lcard-price { background: var(--ink) !important; color: #fff !important; }
+.lx-lcard h3 { color: var(--ink) !important; }
+.lx-lcard-area { color: var(--blue) !important; }
+.lx-lcard-meta { color: var(--mute) !important; }
+.lx-lcard-meta svg { color: var(--blue) !important; }
+.lx-lcard-stats div { background: var(--paper) !important; border: 0 !important; }
+.lx-lcard-stats dt { color: var(--mute) !important; }
+.lx-lcard-stats dd { color: var(--ink); }
+.lx-lcard-cta { background: var(--blue) !important; box-shadow: 0 10px 24px -10px rgba(30,91,255,.7) !important; }
+.lx-lcard-link { color: var(--blue) !important; }
+.lx-rail-nav button { background: rgba(255,255,255,.08) !important; color: #fff !important; border-color: rgba(255,255,255,.25) !important; }
+.lx-rail-nav button:hover { background: #fff !important; color: var(--ink) !important; }
+
+/* Equipo: tarjetas blancas */
+.lx-mate { background: #fff !important; color: var(--ink) !important; border: 0 !important; }
+.lx-mate:hover { box-shadow: 0 0 0 3px var(--turq) !important; }
+.lx-mate-media { background: linear-gradient(135deg, var(--blue), var(--turq)) !important; }
+.lx-mate-media::after { content: none !important; }
+.lx-mate-body { margin-top: 0 !important; }
+.lx-mate-body b { color: var(--ink) !important; }
+.lx-mate-body small { color: var(--blue) !important; }
+.lx-mate-body p { color: var(--mute) !important; }
+.lx-mate-body a { color: var(--blue) !important; }
+.lx-mate-initials { background: linear-gradient(135deg, var(--blue), var(--turq)) !important; }
+
+/* Tabla y preguntas sobre claro: sin halos de neón */
+.lx-compare, .lx-faq details { box-shadow: 0 1px 0 var(--rule), 0 20px 40px -30px rgba(14,31,71,.3) !important; }
+.lx-faq details[open] { box-shadow: 0 0 0 2px var(--blue) !important; }
+
+/* Sus derechos sobre Tinta, con tarjeta blanca */
+.lx-case-search { background: #fff !important; border: 2px solid transparent !important; box-shadow: 0 24px 50px -20px rgba(0,0,0,.55) !important; }
+.lx-case-search:focus-within { border-color: var(--turq) !important; box-shadow: 0 24px 50px -20px rgba(0,0,0,.55) !important; }
+.lx-case-search input { color: var(--ink) !important; }
+.lx-case-search input::placeholder { color: #7d89a6 !important; }
+.lx-case-search > svg { color: var(--blue) !important; }
+.lx-case-search .btn { background: var(--blue) !important; box-shadow: none !important; }
+.lx-tryit button { border-color: rgba(255,255,255,.28) !important; background: rgba(255,255,255,.06) !important; color: #fff !important; }
+.lx-tryit button::before { content: none !important; }
+.lx-tryit button:hover { border-color: #fff !important; }
+.lx-tryit button.on { background: #fff !important; color: var(--ink) !important; border-color: #fff !important; }
+.lx-hud.lx-reader-card { background: #fff !important; color: var(--ink) !important; border: 0 !important; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6) !important; position: relative; overflow: hidden; }
+.lx-nl-arc { position: absolute; right: -40px; top: -6px; width: 260px; height: auto; fill: url(#none); fill: var(--paper); opacity: 1; pointer-events: none; }
+.lx-nl-arc path { fill: rgba(30,91,255,.08); }
+.lx-nl-tag { position: absolute; right: 18px; top: 18px; padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--mute); font-size: 12px; font-weight: 800; }
+.lx-hud .lx-reader-head small { color: var(--mute) !important; }
+.lx-hud .lx-reader-head b { color: var(--ink) !important; }
+.lx-hex { background: linear-gradient(135deg, var(--blue), var(--turq)) !important; box-shadow: none !important; }
+.lx-meter { background: var(--paper) !important; border: 0 !important; }
+.lx-meter small { color: var(--mute) !important; }
+.lx-meter i { background: #dde3ef !important; }
+.lx-meter i.on { background: linear-gradient(90deg, var(--blue), var(--turq)) !important; box-shadow: none !important; }
+.lx-hud .lx-reader-tags small { color: var(--mute) !important; }
+.lx-hud .lx-reader-tags span { background: #e8f0ff !important; color: var(--blue) !important; border: 0 !important; }
+.lx-hud-n { background: var(--blue) !important; color: #fff !important; box-shadow: none !important; font-family: inherit !important; font-weight: 800 !important; border-radius: 50% !important; }
+.lx-hud .lx-reader-list b { color: var(--ink) !important; }
+.lx-hud .lx-reader-list small { color: var(--mute) !important; }
+.lx-hud .lx-reader-go { color: var(--blue) !important; }
+.lx-hud.lx-reader-empty b { color: var(--ink) !important; }
+.lx-hud.lx-reader-empty small { color: var(--mute) !important; }
+.lx-hud.lx-reader-empty .lx-reader-ic { background: #e8f0ff !important; color: var(--blue) !important; }
+.lx-reader .lx-arcbg { right: -30%; top: -25%; width: 640px; height: 640px; z-index: -1; }
+.lx-fact { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.16) !important; }
+.lx-fact svg { color: #8fd8ea !important; }
+
+/* Portada: arcos del logo en lugar del piso de cuadrícula; brillo con el degradado de marca */
+.lx-story-arcs { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.lx-story-arcs i { position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--turq); border-right-color: rgba(30,91,255,.7); animation: lx-spin 14s linear infinite; }
+.lx-story-arcs i:nth-child(2) { width: 430px; height: 430px; border-width: 2px; border-top-color: rgba(255,255,255,.45); border-right-color: transparent; border-left-color: rgba(23,179,214,.5); animation-duration: 10s; animation-direction: reverse; }
+.lx-story-arcs i:nth-child(3) { width: 610px; height: 610px; border-width: 1.5px; border-top-color: rgba(30,91,255,.5); border-right-color: transparent; animation-duration: 22s; }
+.lx-orbit::before { border: 1px dashed rgba(255,255,255,.18) !important; box-shadow: none !important; }
+.lx-orbit li span { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.16) !important; color: #8fd8ea !important; }
+.lx-orbit li.on span { background: var(--blue) !important; color: #fff !important; box-shadow: 0 0 0 6px rgba(30,91,255,.25) !important; }
+.lx-phone-wrap .lx-phone-holo { background: linear-gradient(135deg, var(--blue), var(--turq)) !important; opacity: .55; }
+.lx-story-ring { border-color: rgba(255,255,255,.35) !important; }
+.lx-story-ring.two { border-color: rgba(23,179,214,.5) !important; }
+.lx-float { background: #fff !important; color: var(--ink) !important; border: 0 !important; box-shadow: 0 18px 36px -16px rgba(0,0,0,.6) !important; }
+.lx-float svg { color: var(--blue) !important; }
+.lx-float.f1 svg { color: var(--seal) !important; }
+.lx-story-glow { background: radial-gradient(closest-side, rgba(30,91,255,.45), rgba(23,179,214,.15) 60%, transparent) !important; }
+.lx-spot { background: radial-gradient(closest-side, rgba(30,91,255,.18), transparent 70%) !important; }
+.lx-nav-fixed.is-scrolled { background: rgba(14,31,71,.97) !important; }
+@media (max-width: 720px) {
+  .lx-arcbg { width: 560px; height: 560px; right: -60%; top: -10%; }
+  .lx-story-arcs i { width: 380px; height: 380px; } .lx-story-arcs i:nth-child(2) { width: 320px; height: 320px; } .lx-story-arcs i:nth-child(3) { width: 440px; height: 440px; }
+  .lx-reader .lx-arcbg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-arcbg i, .lx-story-arcs i { animation: none; } }
